@@ -52,16 +52,40 @@ const { guide } = Astro.props;
           <div style="width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; color: #ffffff; flex-shrink: 0; box-shadow: 0 0 16px rgba(6, 182, 212, 0.35);">
             {idx + 1}
           </div>
-          <div>
+          <div style="flex: 1;">
             <h3 style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.4rem;">{step.title}</h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">{step.detail}</p>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 0.75rem;">{step.detail}</p>
+            
+            <!-- In-Step Contextual Actions -->
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              {(step.title.toLowerCase().includes('eject') || step.detail.toLowerCase().includes('165hz') || step.title.toLowerCase().includes('tone')) && (
+                <a href="#companion-tool" class="glass-pill" style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); text-decoration: none; padding: 0.3rem 0.65rem; border-color: rgba(6, 182, 212, 0.35);">
+                  ▶ Jump to 165Hz Acoustic Tool ↓
+                </a>
+              )}
+              {(step.title.toLowerCase().includes('dry') || step.detail.toLowerCase().includes('hour') || step.detail.toLowerCase().includes('silica')) && (
+                <a href="/drying-time-calculator" class="glass-pill" style="font-size: 0.75rem; font-weight: 700; color: #34d399; text-decoration: none; padding: 0.3rem 0.65rem; border-color: rgba(16, 185, 129, 0.35);">
+                  ⏱️ Calculate Exact Safe Drying Time →
+                </a>
+              )}
+              {(step.title.toLowerCase().includes('diagnose') || step.detail.toLowerCase().includes('balance') || step.detail.toLowerCase().includes('sound')) && (
+                <a href="/speaker-test" class="glass-pill" style="font-size: 0.75rem; font-weight: 700; color: #60a5fa; text-decoration: none; padding: 0.3rem 0.65rem; border-color: rgba(59, 130, 246, 0.35);">
+                  🔊 Run L/R Stereo Audio Check →
+                </a>
+              )}
+              {(step.title.toLowerCase().includes('airpods') || step.detail.toLowerCase().includes('earbuds')) && (
+                <a href="/remove-water-from-airpods" class="glass-pill" style="font-size: 0.75rem; font-weight: 700; color: #c084fc; text-decoration: none; padding: 0.3rem 0.65rem; border-color: rgba(168, 85, 247, 0.35);">
+                  🎧 Open 850Hz Earbuds Ejector →
+                </a>
+              )}
+            </div>
           </div>
         </div>
       ))}
     </div>
 
     <!-- Interactive Speaker Cleaner Companion Tool -->
-    <div style="text-align: center; margin-bottom: 2rem;">
+    <div id="companion-tool" style="text-align: center; margin-bottom: 2rem; scroll-margin-top: 5rem;">
       <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-subtle); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; margin-bottom: 0.75rem;">
         Companion Tool
       </div>
@@ -85,6 +109,29 @@ const { guide } = Astro.props;
           </li>
         ))}
       </ul>
+    </div>
+
+    <!-- Related Emergency Protocols Silo (Bi-directional Linking) -->
+    <div style="margin-top: 4rem;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 0.5rem;">
+          Emergency Knowledge Base
+        </div>
+        <h2 style="font-size: 1.75rem; font-weight: 800;">Related Liquid Damage &amp; Repair Protocols</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+        {guides.filter(g => g.slug !== guide.slug).slice(0, 4).map(rel => (
+          <a href={`/guide/${rel.slug}`} class="glass-card" style="padding: 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem; transition: transform 0.2s, border-color 0.2s;">
+            <div style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon);">{rel.badge}</div>
+            <h4 style="font-size: 0.98rem; color: #ffffff; margin: 0; line-height: 1.35;">{rel.title}</h4>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.4;">{rel.summary}</p>
+            <div style="margin-top: auto; padding-top: 0.5rem; font-size: 0.78rem; font-weight: 700; color: #38bdf8;">
+              Read Protocol →
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
 
     <!-- Device directory -->
