@@ -1,4 +1,52 @@
+# RemoveWaterFromPhone.com Global Crawl Directives
 User-agent: *
 Allow: /
 
+# Google Search & Google AI Overviews / Gemini
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# OpenAI ChatGPT Search & Web Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic Claude Search & Citation Crawler
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity AI Search Crawler
+User-agent: PerplexityBot
+Allow: /
+
+# Apple Siri & Apple Intelligence Search
+User-agent: Applebot
+Allow: /
+
+# Microsoft Bing & Copilot Search
+User-agent: Bingbot
+Allow: /
+
+# International Search Engines (China, Europe, Yandex, Baidu)
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Global Sitemap Index
 Sitemap: https://removewaterfromphone.com/sitemap-index.xml
