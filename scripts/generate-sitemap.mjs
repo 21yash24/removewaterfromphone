@@ -16,6 +16,7 @@ const core = [
   { url: '/dust-cleaner', p: '0.8', f: 'weekly' },
   { url: '/earbuds-cleaner', p: '0.8', f: 'weekly' },
   { url: '/speaker-test', p: '0.8', f: 'weekly' },
+  { url: '/how-to-remove-water-from-phone', p: '0.95', f: 'weekly' },
   { url: '/about', p: '0.7', f: 'monthly' },
   { url: '/contact', p: '0.7', f: 'monthly' },
   { url: '/privacy-policy', p: '0.5', f: 'monthly' },

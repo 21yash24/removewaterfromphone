@@ -848,5 +848,76 @@
     "optimalFreq": 160,
     "waterRating": "IP68",
     "ejectTips": "Rotate tablet along each edge while 160Hz tone plays."
+  },
+  {
+    "slug": "google-pixel-9-pro-fold",
+    "name": "Google Pixel 9 Pro Fold",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Spatial Stereo Speakers (Foldable)",
+    "optimalFreq": 165,
+    "waterRating": "IPX8 (1.5m up to 30 mins)",
+    "ejectTips": "Unfold device into tent mode and run 165Hz tone with bottom grilles facing down."
+  },
+  {
+    "slug": "oneplus-open",
+    "name": "OnePlus Open",
+    "brand": "OnePlus",
+    "category": "Phone",
+    "speakerType": "Triple Spatial Speakers with Reality Sound",
+    "optimalFreq": 165,
+    "waterRating": "IPX4",
+    "ejectTips": "Stand unfolded device vertically and trigger 165Hz water ejection."
+  },
+  {
+    "slug": "samsung-galaxy-s24-fe",
+    "name": "Samsung Galaxy S24 FE",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Hold vertically with bottom port pointing down over paper towel."
+  },
+  {
+    "slug": "xiaomi-14-civi",
+    "name": "Xiaomi 14 Civi",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Stereo Dual Speakers with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Play 165Hz tone at max volume for 60 seconds."
+  },
+  {
+    "slug": "vivo-x100-ultra",
+    "name": "Vivo X100 Ultra",
+    "brand": "Vivo",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68 & IP69 (High Pressure Water)",
+    "ejectTips": "Position bottom speaker port down over a dry towel and run 2 cycles."
+  },
+  {
+    "slug": "realme-13-pro-plus",
+    "name": "Realme 13 Pro+",
+    "brand": "Realme",
+    "category": "Phone",
+    "speakerType": "Hi-Res Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP65",
+    "ejectTips": "Tilt phone vertically and let haptics pulse liquid out."
+  },
+  {
+    "slug": "motorola-edge-50-fusion",
+    "name": "Motorola Edge 50 Fusion",
+    "brand": "Motorola",
+    "category": "Phone",
+    "speakerType": "Dolby Atmos Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Stand phone vertically and trigger water ejection mode."
   }
 ]
+
