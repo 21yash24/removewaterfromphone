@@ -86,6 +86,16 @@ const faqSchema = {
   <meta name="description" content={description}>
   <link rel="canonical" href={fullCanonical}>
   
+  <!-- Google tag (gtag.js) Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTJ5DC2R1M"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-VTJ5DC2R1M');
+  </script>
+
   <!-- OpenGraph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content={fullCanonical}>
