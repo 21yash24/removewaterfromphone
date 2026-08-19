@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AudioEjector from '../components/AudioEjector.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import DeviceGrid from '../components/DeviceGrid.astro';
+---
+
+<BaseLayout
+  title="Fix My Speakers | Free Web Tool to Fix Water & Dust in Speakers"
+  description="Fix your phone speakers easily online. Generates high-frequency and low-frequency sonic tones with haptic vibration to dislodge water and fix muffled sound."
+  canonicalUrl="/fix-my-speakers"
+>
+  <div class="container-custom" style="max-width: 860px; padding: 1.5rem 1rem 4rem;">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">Fix My Speakers</span>
+    </nav>
+
+    <!-- Header / Hero -->
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 0.75rem;">
+        <span>🔧</span>
+        <span>Hardware Repair Alternative</span>
+      </div>
+
+      <h1 style="font-size: clamp(1.9rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 0.75rem;">
+        <span class="gradient-text-cyan">Fix My Speakers</span> Online (100% Free)
+      </h1>
+
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto;">
+        Restore clear audio and eject trapped moisture from your mobile speakers without paying for expensive repair shops.
+      </p>
+    </div>
+
+    <!-- Master Interactive Audio Tool -->
+    <div style="margin-bottom: 3.5rem;">
+      <AudioEjector />
+    </div>
+
+    <!-- Deep SEO Content -->
+    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
+      <h2 style="font-size: 1.5rem; color: #ffffff;">How to Fix Water in Phone Speakers</h2>
+      <p>
+        If your phone was submerged or splashed with liquid, the speaker membrane cannot vibrate freely, resulting in muffled, low, or distorted volume.
+      </p>
+      <p>
+        Using our <strong>Fix My Speakers</strong> web utility, you can play calibrated acoustic sound waves that mechanically displace liquid and restore factory audio clarity in under 60 seconds.
+      </p>
+    </div>
+
+    <HowItWorks />
+    <DeviceGrid />
+    <FaqSection />
+  </div>
+</BaseLayout>

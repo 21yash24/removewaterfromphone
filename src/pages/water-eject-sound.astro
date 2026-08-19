@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AudioEjector from '../components/AudioEjector.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import DeviceGrid from '../components/DeviceGrid.astro';
+---
+
+<BaseLayout
+  title="Water Eject Sound | Free 165Hz Acoustic Tone to Eject Water from Speakers"
+  description="Play the original 165Hz water eject sound online. Generates high-pressure sonic sound waves to expel trapped moisture from iPhone & Android speakers in seconds."
+  canonicalUrl="/water-eject-sound"
+>
+  <div class="container-custom" style="max-width: 860px; padding: 1.5rem 1rem 4rem;">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">Water Eject Sound</span>
+    </nav>
+
+    <!-- Header / Hero -->
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 0.75rem;">
+        <span>🔊</span>
+        <span>165Hz Pure Oscillator Sound</span>
+      </div>
+
+      <h1 style="font-size: clamp(1.9rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 0.75rem;">
+        Play <span class="gradient-text-cyan">Water Eject Sound</span> (Free)
+      </h1>
+
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto;">
+        Trigger the official 165Hz acoustic ejection tone. No downloads or apps needed—works instantly in your browser on iOS, Android, and Apple Watch.
+      </p>
+    </div>
+
+    <!-- Master Interactive Audio Tool -->
+    <div style="margin-bottom: 3.5rem;">
+      <AudioEjector />
+    </div>
+
+    <!-- Deep SEO Content -->
+    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
+      <h2 style="font-size: 1.5rem; color: #ffffff;">How the Water Eject Sound Works</h2>
+      <p>
+        The <strong>water eject sound</strong> works on the scientific principle of acoustic resonance and fluid displacement. When played at 100% volume, our specialized 165Hz sine-sawtooth hybrid waveform causes the phone's internal speaker diaphragm to oscillate at maximum mechanical amplitude.
+      </p>
+      <p>
+        This continuous vibration creates high-velocity air pulses behind the micro-mesh grille, breaking the surface tension of water drops and propelling them outward before corrosion can form on internal audio coils.
+      </p>
+
+      <h3 style="font-size: 1.25rem; color: #ffffff; margin-top: 0.5rem;">Why 165Hz is the Ideal Frequency</h3>
+      <p>
+        Smartphone speakers have tiny acoustic chambers. Higher frequencies (like 5,000Hz) don't create enough physical air displacement, while ultra-low frequencies (under 40Hz) cannot be reproduced efficiently by miniaturized mobile drivers. <strong>165Hz is the exact sweet spot</strong> engineered to move maximum physical air without risking voice-coil thermal overload.
+      </p>
+    </div>
+
+    <HowItWorks />
+    <DeviceGrid />
+    <FaqSection />
+  </div>
+</BaseLayout>
