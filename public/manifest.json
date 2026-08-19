@@ -1,0 +1,17 @@
+{
+  "name": "Remove Water From Phone",
+  "short_name": "Water Eject",
+  "description": "Eject trapped water and dust from phone speakers with calibrated 165Hz sound waves and vibration.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040711",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
