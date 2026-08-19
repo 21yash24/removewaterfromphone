@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AudioEjector from '../../components/AudioEjector.astro';
 import HowItWorks from '../../components/HowItWorks.astro';
 import FaqSection from '../../components/FaqSection.astro';
+import RelatedDevices from '../../components/RelatedDevices.astro';
 import DeviceGrid from '../../components/DeviceGrid.astro';
 import devices from '../../data/devices.json';
 
@@ -31,6 +32,8 @@ const pageDescription = `How to remove trapped water and fix muffled audio on ${
       <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
       <span>/</span>
       <a href="/#devices" style="color: var(--cyan-neon); text-decoration: none;">Devices</a>
+      <span>/</span>
+      <span style="color: var(--cyan-neon);">{device.brand}</span>
       <span>/</span>
       <span style="color: var(--text-muted);">{device.name}</span>
     </nav>
@@ -80,10 +83,13 @@ const pageDescription = `How to remove trapped water and fix muffled audio on ${
       </div>
     </div>
 
+    <!-- Related Devices from same brand/category (Silo Linking) -->
+    <RelatedDevices currentSlug={device.slug} brand={device.brand} category={device.category} />
+
     <!-- Step-By-Step Emergency Guide -->
     <HowItWorks />
 
-    <!-- Explore other devices -->
+    <!-- Explore all other devices -->
     <DeviceGrid />
 
     <!-- FAQ -->

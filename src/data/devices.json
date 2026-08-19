@@ -4,7 +4,7 @@
     "name": "iPhone 16 Pro Max",
     "brand": "Apple",
     "category": "Phone",
-    "speakerType": "Spatial Stereo Audio (Bottom & Earpiece)",
+    "speakerType": "Spatial Audio Stereo (Bottom Port & Top Earpiece)",
     "optimalFreq": 165,
     "waterRating": "IP68 (6m up to 30 mins)",
     "ejectTips": "Stand iPhone vertically with USB-C and speaker ports facing downward on a paper towel. Run 60s Water Eject at 100% volume."
@@ -20,6 +20,16 @@
     "ejectTips": "Tilt at 45-degree angle. Let the haptic vibration pulse loosen droplets trapped behind the bottom acoustic mesh."
   },
   {
+    "slug": "iphone-16-plus",
+    "name": "iPhone 16 Plus",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Spatial Stereo Audio",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Turn media volume to 100%. Keep phone vertical over a cloth while running 2 cycles."
+  },
+  {
     "slug": "iphone-16",
     "name": "iPhone 16",
     "brand": "Apple",
@@ -27,7 +37,7 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68 (6m up to 30 mins)",
-    "ejectTips": "Turn volume to 100%. Avoid plugging in USB-C cable until the moisture sensor warning disappears."
+    "ejectTips": "Avoid plugging in USB-C cable until the moisture sensor alert clears."
   },
   {
     "slug": "iphone-15-pro-max",
@@ -47,7 +57,17 @@
     "speakerType": "Spatial Audio Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68 (6m up to 30 mins)",
-    "ejectTips": "Gently tap the back glass while tone is playing to help dislodge liquid surface tension."
+    "ejectTips": "Gently tap the titanium frame while tone plays to break water surface tension."
+  },
+  {
+    "slug": "iphone-15-plus",
+    "name": "iPhone 15 Plus",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Prop upright in front of a cool fan while playing 165Hz ejection pulses."
   },
   {
     "slug": "iphone-15",
@@ -67,7 +87,7 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68 (6m up to 30 mins)",
-    "ejectTips": "Position upright so gravity pulls ejected moisture out of the bottom Lightning/Speaker cavity."
+    "ejectTips": "Position upright so gravity pulls ejected moisture out of the bottom Lightning cavity."
   },
   {
     "slug": "iphone-14-pro",
@@ -77,7 +97,7 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68 (6m up to 30 mins)",
-    "ejectTips": "Use Mode 1 (Water Eject) followed by Mode 4 (Stereo Balance Check) to ensure both channels are crystal clear."
+    "ejectTips": "Use Mode 1 (Water Eject) followed by Mode 4 (Stereo Balance Check) to ensure clarity."
   },
   {
     "slug": "iphone-14",
@@ -87,7 +107,7 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68",
-    "ejectTips": "Do not blow into speaker holes with compressed air. Play the 165Hz tone 3 times."
+    "ejectTips": "Do not blow compressed air. Play the 165Hz tone 3 times."
   },
   {
     "slug": "iphone-13-pro-max",
@@ -97,7 +117,7 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68",
-    "ejectTips": "Dry the outer rim first, place on a paper towel, and run continuous 165Hz pulses."
+    "ejectTips": "Dry outer rim first, place on paper towel, and run continuous 165Hz pulses."
   },
   {
     "slug": "iphone-13-pro",
@@ -117,7 +137,17 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68",
-    "ejectTips": "Keep device vertical during ejection cycle to allow droplets to clear the micro-grille."
+    "ejectTips": "Keep device vertical during ejection cycle to allow droplets to clear micro-grille."
+  },
+  {
+    "slug": "iphone-13-mini",
+    "name": "iPhone 13 mini",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Compact acoustic chamber requires 2 full cleaning cycles."
   },
   {
     "slug": "iphone-12-pro-max",
@@ -127,7 +157,17 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68",
-    "ejectTips": "Clean bottom right speaker port with 165Hz pulses. Repeat if sound remains muffled."
+    "ejectTips": "Clean bottom right speaker port with 165Hz pulses. Repeat if audio remains muffled."
+  },
+  {
+    "slug": "iphone-12-pro",
+    "name": "iPhone 12 Pro",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Gently wipe bottom port openings with a dry tissue between cycles."
   },
   {
     "slug": "iphone-12",
@@ -137,7 +177,7 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68",
-    "ejectTips": "Ensure silence mode is switched off so browser sound plays at full gain."
+    "ejectTips": "Ensure silent switch is off and volume is at 100%."
   },
   {
     "slug": "iphone-11-pro-max",
@@ -147,7 +187,7 @@
     "speakerType": "Dolby Atmos Stereo",
     "optimalFreq": 165,
     "waterRating": "IP68 (4m up to 30 mins)",
-    "ejectTips": "Older seals may weaken over time. Run 165Hz tone immediately after water exposure."
+    "ejectTips": "Older seals may weaken. Run 165Hz tone immediately after water exposure."
   },
   {
     "slug": "iphone-11",
@@ -158,6 +198,26 @@
     "optimalFreq": 165,
     "waterRating": "IP68 (2m up to 30 mins)",
     "ejectTips": "Stand phone vertically and run 2 cycles of 60s water removal sound."
+  },
+  {
+    "slug": "iphone-se-3",
+    "name": "iPhone SE (3rd Gen)",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Stereo Speaker System",
+    "optimalFreq": 165,
+    "waterRating": "IP67",
+    "ejectTips": "Single bottom-firing port requires vertical orientation during tone playback."
+  },
+  {
+    "slug": "iphone-xr",
+    "name": "iPhone XR",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Wide Stereo Playback",
+    "optimalFreq": 165,
+    "waterRating": "IP67",
+    "ejectTips": "Dry Lightning port and speaker holes, run tone 3 times."
   },
   {
     "slug": "airpods-pro-2",
@@ -197,7 +257,7 @@
     "speakerType": "Dual Acoustic Ports",
     "optimalFreq": 800,
     "waterRating": "Not Water Resistant",
-    "ejectTips": "Dry immediately with cloth. Play 800Hz tone at maximum volume to vibrate delicate speaker cone."
+    "ejectTips": "Dry immediately with cloth. Play 800Hz tone at maximum volume."
   },
   {
     "slug": "airpods-max",
@@ -207,7 +267,7 @@
     "speakerType": "40mm Dynamic Driver",
     "optimalFreq": 180,
     "waterRating": "Not Water Resistant",
-    "ejectTips": "Remove magnetic ear cushions. Lay earcups flat facing downward and run 180Hz acoustic tone."
+    "ejectTips": "Remove magnetic ear cushions. Lay earcups flat facing downward and run 180Hz tone."
   },
   {
     "slug": "apple-watch-ultra-2",
@@ -217,7 +277,17 @@
     "speakerType": "Dual Speakers (86dB Siren Capable)",
     "optimalFreq": 165,
     "waterRating": "100m Water Resistant",
-    "ejectTips": "Position watch with left speaker grille facing down. Activate 165Hz tone to purge trapped moisture."
+    "ejectTips": "Position watch with left speaker grille facing down. Activate 165Hz tone."
+  },
+  {
+    "slug": "apple-watch-series-10",
+    "name": "Apple Watch Series 10",
+    "brand": "Apple",
+    "category": "Smartwatch",
+    "speakerType": "Micro Acoustic Media Speaker",
+    "optimalFreq": 165,
+    "waterRating": "50m Water Resistant",
+    "ejectTips": "Hold watch with side speaker slot facing down over a towel."
   },
   {
     "slug": "apple-watch-series-9",
@@ -257,7 +327,7 @@
     "speakerType": "AKG Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68",
-    "ejectTips": "Set volume to 100%, disable Dolby Atmos volume leveler temporarily, and play 165Hz sound."
+    "ejectTips": "Set volume to 100%, disable Dolby Atmos temporarily, and play 165Hz sound."
   },
   {
     "slug": "samsung-galaxy-s23-ultra",
@@ -270,6 +340,26 @@
     "ejectTips": "Eject S-Pen and dry slot if submerged. Run 165Hz tone with speaker facing downward."
   },
   {
+    "slug": "samsung-galaxy-s23-fe",
+    "name": "Samsung Galaxy S23 FE",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Stand phone vertically. Play 165Hz tone at max volume."
+  },
+  {
+    "slug": "samsung-galaxy-s22-ultra",
+    "name": "Samsung Galaxy S22 Ultra",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "AKG Dual Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Wipe S-Pen slot and bottom speaker port, run 2 full cycles."
+  },
+  {
     "slug": "samsung-galaxy-z-fold-6",
     "name": "Samsung Galaxy Z Fold 6",
     "brand": "Samsung",
@@ -277,7 +367,7 @@
     "speakerType": "Dual Symmetrical Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP48",
-    "ejectTips": "Open device in half-folded tent mode with bottom speaker grilles facing down during cycle."
+    "ejectTips": "Open device in half-folded tent mode with bottom speaker grilles facing down."
   },
   {
     "slug": "samsung-galaxy-z-flip-6",
@@ -290,14 +380,44 @@
     "ejectTips": "Keep device open, speaker ports facing downward over a cloth, run 2 cycles."
   },
   {
-    "slug": "galaxy-buds-2-pro",
-    "name": "Samsung Galaxy Buds 2 Pro",
+    "slug": "samsung-galaxy-a55-5g",
+    "name": "Samsung Galaxy A55 5G",
     "brand": "Samsung",
-    "category": "Earbuds",
-    "speakerType": "Coaxial 2-Way Speaker",
-    "optimalFreq": 850,
-    "waterRating": "IPX7",
-    "ejectTips": "Remove rubber tips. Place speaker nozzle downward and trigger 850Hz Earbuds mode."
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP67",
+    "ejectTips": "Hold phone upright over a tissue. Run 165Hz tone for 60 seconds."
+  },
+  {
+    "slug": "samsung-galaxy-a35-5g",
+    "name": "Samsung Galaxy A35 5G",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP67",
+    "ejectTips": "Tilt speaker downward. Run 2 cycles at 100% volume."
+  },
+  {
+    "slug": "samsung-galaxy-a15-5g",
+    "name": "Samsung Galaxy A15 5G",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Bottom Mono Speaker",
+    "optimalFreq": 170,
+    "waterRating": "Not Water Resistant",
+    "ejectTips": "Dry immediately. Position bottom single speaker port downward over paper towel."
+  },
+  {
+    "slug": "samsung-galaxy-m34-5g",
+    "name": "Samsung Galaxy M34 5G",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Single Down-Firing Speaker",
+    "optimalFreq": 170,
+    "waterRating": "Splash Proof",
+    "ejectTips": "Hold phone vertically and run 170Hz tone 3 times."
   },
   {
     "slug": "galaxy-buds-3-pro",
@@ -308,6 +428,26 @@
     "optimalFreq": 900,
     "waterRating": "IP57",
     "ejectTips": "Position blade stems upright, speaker mesh downward, run 900Hz cleaning sweep."
+  },
+  {
+    "slug": "galaxy-buds-2-pro",
+    "name": "Samsung Galaxy Buds 2 Pro",
+    "brand": "Samsung",
+    "category": "Earbuds",
+    "speakerType": "Coaxial 2-Way Speaker",
+    "optimalFreq": 850,
+    "waterRating": "IPX7",
+    "ejectTips": "Remove rubber tips. Place speaker nozzle downward and trigger 850Hz Earbuds mode."
+  },
+  {
+    "slug": "galaxy-watch-7",
+    "name": "Samsung Galaxy Watch 7",
+    "brand": "Samsung",
+    "category": "Smartwatch",
+    "speakerType": "Acoustic Micro Transducer",
+    "optimalFreq": 165,
+    "waterRating": "5ATM + IP68",
+    "ejectTips": "Hold watch sideways with speaker opening facing down."
   },
   {
     "slug": "google-pixel-9-pro-xl",
@@ -337,7 +477,17 @@
     "speakerType": "Stereo Speakers",
     "optimalFreq": 165,
     "waterRating": "IP68",
-    "ejectTips": "Play 165Hz tone at 100% volume with vibration enabled for maximum droplet expulsion."
+    "ejectTips": "Play 165Hz tone at 100% volume with vibration enabled for maximum expulsion."
+  },
+  {
+    "slug": "google-pixel-8a",
+    "name": "Google Pixel 8a",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP67",
+    "ejectTips": "Stand phone vertically and run 2 cycles of 165Hz water removal sound."
   },
   {
     "slug": "google-pixel-8-pro",
@@ -350,6 +500,16 @@
     "ejectTips": "Keep device vertical. Tap water eject button and allow full 60 seconds to finish."
   },
   {
+    "slug": "google-pixel-7a",
+    "name": "Google Pixel 7a",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP67",
+    "ejectTips": "Dry outer edges and run 165Hz tone at full volume."
+  },
+  {
     "slug": "pixel-buds-pro-2",
     "name": "Google Pixel Buds Pro 2",
     "brand": "Google",
@@ -357,7 +517,17 @@
     "speakerType": "11mm Dynamic Speaker Driver",
     "optimalFreq": 850,
     "waterRating": "IP54",
-    "ejectTips": "Remove stabilizer fin and ear tip. Position mesh downward and trigger 850Hz sound."
+    "ejectTips": "Remove ear tips, point acoustic nozzle down, run 850Hz tone."
+  },
+  {
+    "slug": "pixel-watch-3",
+    "name": "Google Pixel Watch 3",
+    "brand": "Google",
+    "category": "Smartwatch",
+    "speakerType": "Side Acoustic Vent",
+    "optimalFreq": 165,
+    "waterRating": "50m Water Resistant",
+    "ejectTips": "Position side speaker slot downward during cycle."
   },
   {
     "slug": "oneplus-12",
@@ -370,6 +540,46 @@
     "ejectTips": "Aqua Touch screen allows touch even when wet. Stand phone up and run 165Hz tone."
   },
   {
+    "slug": "oneplus-12r",
+    "name": "OnePlus 12R",
+    "brand": "OnePlus",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP64",
+    "ejectTips": "Wipe USB-C port, point bottom speakers down, run 2 cycles."
+  },
+  {
+    "slug": "oneplus-nord-4",
+    "name": "OnePlus Nord 4",
+    "brand": "OnePlus",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP65",
+    "ejectTips": "All-metal unibody: keep phone upright while tone plays."
+  },
+  {
+    "slug": "oneplus-nord-ce-4",
+    "name": "OnePlus Nord CE 4",
+    "brand": "OnePlus",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Prop against a wall with bottom speaker pointing down."
+  },
+  {
+    "slug": "oneplus-buds-pro-3",
+    "name": "OnePlus Buds Pro 3",
+    "brand": "OnePlus",
+    "category": "Earbuds",
+    "speakerType": "Dual Drivers (Dynaudio)",
+    "optimalFreq": 850,
+    "waterRating": "IP55",
+    "ejectTips": "Remove silicone tips, place mesh downward, run 850Hz mode."
+  },
+  {
     "slug": "xiaomi-14-ultra",
     "name": "Xiaomi 14 Ultra",
     "brand": "Xiaomi",
@@ -380,6 +590,216 @@
     "ejectTips": "Turn volume up to 100%, point bottom speaker openings downward, run 2 cycles."
   },
   {
+    "slug": "xiaomi-14",
+    "name": "Xiaomi 14",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Stand phone vertical and trigger 165Hz water ejection."
+  },
+  {
+    "slug": "redmi-note-13-pro-plus",
+    "name": "Redmi Note 13 Pro+",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Position bottom speaker port down over a dry towel."
+  },
+  {
+    "slug": "redmi-note-13-pro",
+    "name": "Redmi Note 13 Pro 5G",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Wipe 3.5mm jack and speaker grille, run tone 3 times."
+  },
+  {
+    "slug": "poco-x6-pro",
+    "name": "POCO X6 Pro 5G",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Turn volume to max, place on towel, run 60s cycle."
+  },
+  {
+    "slug": "poco-f6-pro",
+    "name": "POCO F6 Pro",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Hold phone vertically and run 165Hz tone 2 times."
+  },
+  {
+    "slug": "vivo-x100-pro",
+    "name": "Vivo X100 Pro",
+    "brand": "Vivo",
+    "category": "Phone",
+    "speakerType": "Stereo Dual Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Position camera module up and bottom ports down."
+  },
+  {
+    "slug": "vivo-v30-pro",
+    "name": "Vivo V30 Pro",
+    "brand": "Vivo",
+    "category": "Phone",
+    "speakerType": "Single Bottom Speaker",
+    "optimalFreq": 170,
+    "waterRating": "IP54",
+    "ejectTips": "Single speaker port requires full vertical tilt during playback."
+  },
+  {
+    "slug": "iqoo-12",
+    "name": "iQOO 12 5G",
+    "brand": "iQOO",
+    "category": "Phone",
+    "speakerType": "Symmetrical Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP64",
+    "ejectTips": "Gaming dual speakers: clean both bottom and top ports."
+  },
+  {
+    "slug": "iqoo-neo-9-pro",
+    "name": "iQOO Neo 9 Pro",
+    "brand": "iQOO",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Play 165Hz tone at 100% volume for 60 seconds."
+  },
+  {
+    "slug": "realme-gt-6",
+    "name": "Realme GT 6",
+    "brand": "Realme",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP65",
+    "ejectTips": "Stand phone vertically and trigger water ejection mode."
+  },
+  {
+    "slug": "realme-12-pro-plus",
+    "name": "Realme 12 Pro+",
+    "brand": "Realme",
+    "category": "Phone",
+    "speakerType": "Dolby Atmos Dual Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP65",
+    "ejectTips": "Position bottom speaker holes downward on a cloth."
+  },
+  {
+    "slug": "oppo-find-x7-ultra",
+    "name": "Oppo Find X7 Ultra",
+    "brand": "Oppo",
+    "category": "Phone",
+    "speakerType": "Stereo Dual Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Tilt phone vertically and let haptics pulse liquid out."
+  },
+  {
+    "slug": "oppo-reno-12-pro",
+    "name": "Oppo Reno 12 Pro",
+    "brand": "Oppo",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP65",
+    "ejectTips": "Splash-proof body: run 165Hz tone 2 times."
+  },
+  {
+    "slug": "moto-edge-50-ultra",
+    "name": "Motorola Edge 50 Ultra",
+    "brand": "Motorola",
+    "category": "Phone",
+    "speakerType": "Dolby Atmos Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Stand phone vertically over paper towel."
+  },
+  {
+    "slug": "moto-edge-50-pro",
+    "name": "Motorola Edge 50 Pro",
+    "brand": "Motorola",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Run 2 cycles of 60s water removal sound."
+  },
+  {
+    "slug": "moto-g84-5g",
+    "name": "Motorola Moto G84 5G",
+    "brand": "Motorola",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers with Spatial Sound",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Hold phone upright and play 165Hz tone at max volume."
+  },
+  {
+    "slug": "motorola-razr-50-ultra",
+    "name": "Motorola Razr 50 Ultra",
+    "brand": "Motorola",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers with Spatial Sound",
+    "optimalFreq": 165,
+    "waterRating": "IPX8",
+    "ejectTips": "Unfold device, place bottom speaker down, run 60s cycle."
+  },
+  {
+    "slug": "nothing-phone-2",
+    "name": "Nothing Phone (2)",
+    "brand": "Nothing",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Keep Glyph back glass facing up and bottom speaker down."
+  },
+  {
+    "slug": "nothing-phone-2a",
+    "name": "Nothing Phone (2a)",
+    "brand": "Nothing",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Tilt bottom port downward and run 165Hz tone."
+  },
+  {
+    "slug": "cmf-phone-1",
+    "name": "CMF Phone 1 by Nothing",
+    "brand": "Nothing",
+    "category": "Phone",
+    "speakerType": "Single Downward Speaker",
+    "optimalFreq": 170,
+    "waterRating": "IP52",
+    "ejectTips": "Hold vertical over a dry towel and run 2 cycles."
+  },
+  {
+    "slug": "nothing-ear-2024",
+    "name": "Nothing Ear (2024)",
+    "brand": "Nothing",
+    "category": "Earbuds",
+    "speakerType": "11mm Ceramic Driver",
+    "optimalFreq": 850,
+    "waterRating": "IP54",
+    "ejectTips": "Remove silicone ear tips, position mesh down, run 850Hz mode."
+  },
+  {
     "slug": "sony-xperia-1-vi",
     "name": "Sony Xperia 1 VI",
     "brand": "Sony",
@@ -387,7 +807,27 @@
     "speakerType": "Full-Stage Front-Facing Stereo",
     "optimalFreq": 170,
     "waterRating": "IP68",
-    "ejectTips": "Front-firing stereo speakers require laying phone face down on a towel while tone plays."
+    "ejectTips": "Front-firing stereo: lay phone face down on a towel while tone plays."
+  },
+  {
+    "slug": "sony-wf-1000xm5",
+    "name": "Sony WF-1000XM5",
+    "brand": "Sony",
+    "category": "Earbuds",
+    "speakerType": "Dynamic Driver X (8.4mm)",
+    "optimalFreq": 850,
+    "waterRating": "IPX4",
+    "ejectTips": "Remove foam tips, position nozzle down, play 850Hz tone."
+  },
+  {
+    "slug": "asus-rog-phone-8-pro",
+    "name": "ASUS ROG Phone 8 Pro",
+    "brand": "ASUS",
+    "category": "Phone",
+    "speakerType": "5-Magnet Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Gaming high-output stereo: clean both top and bottom grilles."
   },
   {
     "slug": "ipad-pro-m4",
@@ -398,5 +838,15 @@
     "optimalFreq": 160,
     "waterRating": "Not Water Resistant",
     "ejectTips": "Hold iPad on each of its 4 edges sequentially while 160Hz quad-speaker sound plays."
+  },
+  {
+    "slug": "samsung-galaxy-tab-s9-ultra",
+    "name": "Samsung Galaxy Tab S9 Ultra",
+    "brand": "Samsung",
+    "category": "Tablet",
+    "speakerType": "Quad AKG Speakers",
+    "optimalFreq": 160,
+    "waterRating": "IP68",
+    "ejectTips": "Rotate tablet along each edge while 160Hz tone plays."
   }
 ]
