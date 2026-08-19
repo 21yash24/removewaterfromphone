@@ -163,40 +163,39 @@ const howToSchema = {
 </head>
 <body>
   <!-- Header with Global Language Switcher & Crisp SVG Logo -->
-  <header style="border-bottom: 1px solid var(--border-subtle); background: rgba(4, 7, 17, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 50;">
+  <header>
     <div class="container-custom" style="display: flex; align-items: center; justify-content: space-between; height: 3.75rem;">
-      <a href="/" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
-        <div style="width: 2.2rem; height: 2.2rem; border-radius: 0.65rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 16px rgba(6, 182, 212, 0.45); flex-shrink: 0;">
+      <a href="/" style="display: flex; align-items: center; gap: 0.6rem; text-decoration: none; flex-shrink: 0;">
+        <div style="width: 2.25rem; height: 2.25rem; border-radius: 0.65rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 16px rgba(6, 182, 212, 0.4); flex-shrink: 0;">
           <img src="/favicon.svg" alt="RemoveWaterFromPhone Logo" width="22" height="22" style="display: block;" />
         </div>
-        <div style="display: flex; flex-direction: column;">
-          <span class="logo-title" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; color: #ffffff; letter-spacing: -0.02em; line-height: 1.1;">
+        <div style="display: flex; align-items: baseline; gap: 0.25rem;">
+          <span class="logo-title" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #ffffff; letter-spacing: -0.025em; line-height: 1;">
             Remove<span style="color: var(--cyan-neon);">Water</span>
           </span>
-          <span style="font-size: 0.65rem; color: var(--text-dim); font-weight: 600;">Speaker Cleaner</span>
         </div>
       </a>
       
       <div style="display: flex; align-items: center; gap: 0.5rem;">
-        <!-- Language Switcher -->
+        <!-- Compact Language Switcher -->
         <div style="position: relative;">
           <select 
             class="lang-select"
             onchange="if(this.value) window.location.href = this.value" 
             aria-label="Select Language"
-            style="background: rgba(22, 33, 58, 0.85); border: 1px solid var(--border-subtle); color: var(--text-main); padding: 0.35rem 0.55rem; border-radius: 0.5rem; font-size: 0.75rem; outline: none; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s;"
           >
-            <option value="/" selected={activeLang === ''}>🌐 English</option>
+            <option value="/" selected={activeLang === ''}>🌐 EN</option>
             {languages.map(l => (
-              <option value={`/${l.code}`} selected={activeLang === l.code}>{l.flag} {l.name}</option>
+              <option value={`/${l.code}`} selected={activeLang === l.code}>{l.flag} {l.code.toUpperCase()}</option>
             ))}
           </select>
         </div>
 
         <!-- Navigation Links (hidden on tiny mobile, visible on desktop) -->
-        <nav class="desktop-nav" style="display: flex; align-items: center; gap: 0.35rem;">
-          <a href="/#guides" class="glass-pill" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 600; text-decoration: none;">Alerts</a>
-          <a href="/#devices" class="glass-pill" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 600; text-decoration: none;">Devices</a>
+        <nav class="desktop-nav" style="display: flex; align-items: center; gap: 0.4rem;">
+          <a href="/remove-water-from-airpods" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; text-decoration: none; color: #c084fc;">AirPods</a>
+          <a href="/#guides" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; text-decoration: none;">Alerts</a>
+          <a href="/#devices" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; text-decoration: none;">Devices</a>
         </nav>
 
         <!-- Theme Toggle Button -->
@@ -205,7 +204,6 @@ const howToSchema = {
           type="button"
           title="Toggle light / dark mode (D)"
           aria-label="Toggle theme"
-          style="width: 2.1rem; height: 2.1rem; border-radius: 0.5rem; background: rgba(22, 33, 58, 0.6); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--text-main); cursor: pointer; transition: all 0.2s;"
         >
           <span id="themeIcon">🌙</span>
         </button>
