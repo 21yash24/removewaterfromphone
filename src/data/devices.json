@@ -770,6 +770,106 @@
     "ejectTips": "Wipe 3.5mm jack and speaker grille, run tone 3 times."
   },
   {
+    "slug": "redmi-note-13-5g",
+    "name": "Redmi Note 13 5G",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Stereo Speaker",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Hold phone upright with bottom port facing down over dry cloth."
+  },
+  {
+    "slug": "redmi-note-12-pro-plus",
+    "name": "Redmi Note 12 Pro+",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "IP53",
+    "ejectTips": "Run 2 cycles of 165Hz tone at max volume to clear moisture."
+  },
+  {
+    "slug": "redmi-note-12-pro",
+    "name": "Redmi Note 12 Pro",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP53",
+    "ejectTips": "Position bottom speaker facing down while tone plays."
+  },
+  {
+    "slug": "redmi-note-12",
+    "name": "Redmi Note 12",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Single Down-Firing Loudspeaker",
+    "optimalFreq": 165,
+    "waterRating": "IP53",
+    "ejectTips": "Stand vertically over a paper towel and play water eject tone."
+  },
+  {
+    "slug": "redmi-note-11-pro",
+    "name": "Redmi Note 11 Pro",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers with JBL Audio Tuning",
+    "optimalFreq": 165,
+    "waterRating": "IP53",
+    "ejectTips": "Run 60s water eject sound at 100% volume."
+  },
+  {
+    "slug": "redmi-13c",
+    "name": "Redmi 13C",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Single Bottom Loudspeaker",
+    "optimalFreq": 165,
+    "waterRating": "Splash Resistant",
+    "ejectTips": "Hold vertically with bottom port pointing down."
+  },
+  {
+    "slug": "redmi-12-5g",
+    "name": "Redmi 12 5G",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Bottom Loudspeaker",
+    "optimalFreq": 165,
+    "waterRating": "IP53",
+    "ejectTips": "Trigger 165Hz sound for 60 seconds."
+  },
+  {
+    "slug": "redmi-k70-pro",
+    "name": "Redmi K70 Pro",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Stereo Dual Speakers with Hi-Res Audio",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Run 2 cycles of 165Hz tone at max volume."
+  },
+  {
+    "slug": "poco-f6",
+    "name": "POCO F6",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP64",
+    "ejectTips": "Position phone vertically and trigger water ejection."
+  },
+  {
+    "slug": "poco-m6-pro",
+    "name": "POCO M6 Pro",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP54",
+    "ejectTips": "Play 165Hz frequency at full volume."
+  },
+  {
     "slug": "poco-x6-pro",
     "name": "POCO X6 Pro 5G",
     "brand": "Xiaomi",
