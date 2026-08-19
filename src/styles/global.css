@@ -63,6 +63,11 @@ h1, h2, h3, h4, h5, h6 {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.device-item-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 120px;
+}
+
 .glass-card:hover {
   border-color: var(--border-active);
   box-shadow: 0 16px 40px -10px rgba(6, 182, 212, 0.25);
