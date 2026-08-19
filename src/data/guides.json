@@ -64,6 +64,68 @@
     ]
   },
   {
+    "slug": "what-to-do-if-phone-fell-in-toilet-or-pool",
+    "title": "What to Do If Your Phone Fell in the Toilet or Swimming Pool",
+    "metaDesc": "Dropped your iPhone or Android in the toilet, sink, or pool? Emergency sanitation, drying, and acoustic speaker drainage first-aid steps.",
+    "searchQuery": "what to do if phone fell in toilet",
+    "monthlyVolume": "90,000/mo",
+    "badge": "🚽 Toilet & Pool Emergency",
+    "summary": "Toilet and pool water contains chlorine, bacteria, and minerals. Follow this critical sanitation and drying protocol immediately.",
+    "steps": [
+      {
+        "title": "Retrieve and Power Down Instantly",
+        "detail": "Fish the phone out immediately. Press and hold power to turn it completely off to prevent short circuits. Do not test buttons or open apps."
+      },
+      {
+        "title": "Sanitize & Rinse with Alcohol Wipe (Not Faucet)",
+        "detail": "Wipe the exterior thoroughly with a 70% isopropyl alcohol disinfectant wipe to sanitize pathogens. Do NOT submerge in disinfectant."
+      },
+      {
+        "title": "Eject Pool Chlorine & Liquid from Speakers",
+        "detail": "Stand phone vertically. Power on briefly to trigger our 165Hz Water Eject tone 3 times to blow out trapped chlorinated liquid before it crystallizes."
+      },
+      {
+        "title": "Leave to Air-Dry Vertically",
+        "detail": "Prop phone against a wall with bottom ports facing a paper towel in a breezy room for 4 hours."
+      }
+    ],
+    "whatNotToDo": [
+      "Do NOT shake frantically (pushes toilet water into micro-gaskets).",
+      "Do NOT put in rice or heated air."
+    ]
+  },
+  {
+    "slug": "what-to-do-if-phone-speaker-crackles",
+    "title": "What to Do If Phone Speaker Sounds Crackly, Static, or Distorted",
+    "metaDesc": "Fix crackling, buzzing, or muffled phone speaker sound. Learn how to remove trapped micro-droplets, iron filings, and pocket lint.",
+    "searchQuery": "phone speaker crackles after water",
+    "monthlyVolume": "65,000/mo",
+    "badge": "🔊 Crackling Sound Fix",
+    "summary": "A crackling speaker occurs when dried liquid residue or metallic dust particles adhere to the voice coil magnet.",
+    "steps": [
+      {
+        "title": "Diagnose Left vs Right Channel",
+        "detail": "Run our 'Stereo Balance Check' mode to determine if the crackle is isolated to the bottom speaker or top earpiece."
+      },
+      {
+        "title": "Run 60Hz Dust & Debris Shaker",
+        "detail": "Switch to '💨 Dust Shaker (60Hz)' mode on our tool. The deep sub-bass vibration physically dislodges loose particulate matter."
+      },
+      {
+        "title": "Brush Mesh Gently with Dry Soft Bristles",
+        "detail": "Take a clean, dry toothbrush and gently brush the outer mesh at an angle to sweep out loosened dry crust."
+      },
+      {
+        "title": "Run 165Hz Acoustic Polish",
+        "detail": "Follow with 2 cycles of 165Hz water ejection to restore clean acoustic diaphragm movement."
+      }
+    ],
+    "whatNotToDo": [
+      "Do NOT use compressed air cans directly on speaker grilles (blows the speaker cone off its suspension).",
+      "Do NOT insert metallic safety pins."
+    ]
+  },
+  {
     "slug": "phone-dropped-in-salt-water",
     "title": "What to Do If You Dropped Your Phone in Salt Water or Sea Ocean",
     "metaDesc": "Dropped your phone in ocean or salt water? Act immediately. Salt causes rapid corrosive damage. Follow this emergency salvage protocol.",
