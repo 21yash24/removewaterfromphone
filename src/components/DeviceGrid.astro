@@ -1,7 +1,7 @@
 ---
 import devices from '../data/devices.json';
 
-const popularBrands = ["All", "Apple", "Samsung", "Google", "OnePlus", "Xiaomi", "Vivo", "Nothing", "Motorola", "Earbuds", "Watch"];
+const popularBrands = ["All", "🎧 Earbuds & AirPods", "Apple", "Samsung", "Google", "OnePlus", "Xiaomi", "Vivo", "Nothing", "Motorola", "Watch"];
 ---
 
 <section id="devices" style="margin-top: 4.5rem;">
@@ -111,7 +111,7 @@ const popularBrands = ["All", "Apple", "Samsung", "Google", "OnePlus", "Xiaomi",
         const matchesQuery = query === '' || name.includes(query) || brand.toLowerCase().includes(query);
         let matchesBrand = currentBrand === 'All';
 
-        if (currentBrand === 'Earbuds') {
+        if (currentBrand.includes('Earbuds')) {
           matchesBrand = category === 'Earbuds';
         } else if (currentBrand === 'Watch') {
           matchesBrand = category === 'Watch';
