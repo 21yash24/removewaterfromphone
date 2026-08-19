@@ -91,22 +91,20 @@ const faqSchema = {
   <meta name="description" content={description}>
   <link rel="canonical" href={fullCanonical}>
   
-  <!-- Multilingual Hreflang SEO Tags for Global Google Indexing -->
+  <!-- Multilingual Hreflang SEO Tags -->
   <link rel="alternate" hreflang="x-default" href="https://removewaterfromphone.com/" />
   <link rel="alternate" hreflang="en" href="https://removewaterfromphone.com/" />
   {languages.map(l => (
     <link rel="alternate" hreflang={l.code} href={`https://removewaterfromphone.com/${l.code}`} />
   ))}
 
-  <!-- Google tag (gtag.js) Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTJ5DC2R1M"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-VTJ5DC2R1M');
-  </script>
+  <!-- Performance: Preconnect & Non-Blocking Async Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+  </noscript>
 
   <!-- OpenGraph / Facebook -->
   <meta property="og:type" content="website">
@@ -120,9 +118,6 @@ const faqSchema = {
   <meta name="twitter:url" content={fullCanonical}>
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
@@ -144,11 +139,11 @@ const faqSchema = {
       </a>
       
       <div style="display: flex; align-items: center; gap: 0.5rem;">
-        <!-- Language Switcher Pill -->
+        <!-- Language Switcher -->
         <div style="position: relative;">
           <select 
             onchange="if(this.value) window.location.href = this.value" 
-            aria-label="Language Selection"
+            aria-label="Select Language"
             style="background: rgba(22, 33, 58, 0.85); border: 1px solid var(--border-subtle); color: #fff; padding: 0.3rem 0.5rem; border-radius: 0.5rem; font-size: 0.75rem; outline: none; cursor: pointer;"
           >
             <option value="/">🌐 English</option>
@@ -199,7 +194,7 @@ const faqSchema = {
         </div>
 
         <div>
-          <h4 style="font-size: 0.9rem; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Emergency Guides</h4>
+          <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Emergency Guides</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem;">
             <li><a href="/guide/liquid-detected-in-lightning-connector" style="color: var(--text-muted); text-decoration: none;">iPhone Liquid Detected</a></li>
             <li><a href="/guide/moisture-detected-samsung-usb-port" style="color: var(--text-muted); text-decoration: none;">Samsung Moisture Alert</a></li>
@@ -210,7 +205,7 @@ const faqSchema = {
         </div>
 
         <div>
-          <h4 style="font-size: 0.9rem; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Top Devices</h4>
+          <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Top Devices</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem;">
             <li><a href="/clean/iphone-16-pro-max" style="color: var(--text-muted); text-decoration: none;">iPhone 16 Pro Max</a></li>
             <li><a href="/clean/iphone-15-pro" style="color: var(--text-muted); text-decoration: none;">iPhone 15 Pro</a></li>
@@ -221,7 +216,7 @@ const faqSchema = {
         </div>
 
         <div>
-          <h4 style="font-size: 0.9rem; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Legal & Contact</h4>
+          <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Legal & Contact</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem;">
             <li><a href="/about" style="color: var(--text-muted); text-decoration: none;">About Us</a></li>
             <li><a href="/contact" style="color: var(--text-muted); text-decoration: none;">Contact & Feedback</a></li>
@@ -238,5 +233,26 @@ const faqSchema = {
       </div>
     </div>
   </footer>
+
+  <!-- Deferred Non-Blocking Google Analytics (0ms TBT) -->
+  <script is:inline>
+    function loadGA() {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-VTJ5DC2R1M';
+      document.head.appendChild(script);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VTJ5DC2R1M');
+    }
+
+    if (window.requestIdleCallback) {
+      requestIdleCallback(loadGA);
+    } else {
+      window.addEventListener('load', loadGA);
+    }
+  </script>
 </body>
 </html>
