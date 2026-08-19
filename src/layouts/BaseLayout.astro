@@ -20,11 +20,10 @@ const {
 const siteUrl = "https://removewaterfromphone.com";
 const fullCanonical = canonicalUrl.startsWith('http') ? canonicalUrl : `${siteUrl}${canonicalUrl}`;
 
-// JSON-LD Structured Data Schema
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Water Eject & Phone Speaker Cleaner Studio",
+  "name": "RemoveWaterFromPhone.com",
   "url": fullCanonical,
   "description": description,
   "applicationCategory": "UtilitiesApplication",
@@ -109,101 +108,90 @@ const faqSchema = {
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   
-  <!-- Performance preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 </head>
 <body>
-  <!-- Header -->
-  <header style="border-bottom: 1px solid var(--border-subtle); background: rgba(7, 11, 20, 0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 50;">
-    <div class="container-custom" style="display: flex; align-items: center; justify-content: space-between; height: 4.5rem;">
-      <a href="/" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
-        <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-          </svg>
+  <!-- Header with Brand Name -->
+  <header style="border-bottom: 1px solid var(--border-subtle); background: rgba(4, 7, 17, 0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 50;">
+    <div class="container-custom" style="display: flex; align-items: center; justify-content: space-between; height: 3.75rem;">
+      <a href="/" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+        <div style="width: 2.1rem; height: 2.1rem; border-radius: 0.6rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 16px rgba(6, 182, 212, 0.45); flex-shrink: 0;">
+          <span style="font-size: 1.1rem;">💧</span>
         </div>
-        <div>
-          <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; color: #ffffff; letter-spacing: -0.02em;">Sonic<span style="color: var(--cyan-neon);">Wave</span></span>
-          <span style="display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); font-weight: 700;">Water & Dust Ejector</span>
+        <div style="display: flex; flex-direction: column;">
+          <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; color: #ffffff; letter-spacing: -0.02em; line-height: 1.1;">
+            Remove<span style="color: var(--cyan-neon);">Water</span>
+          </span>
+          <span style="font-size: 0.65rem; color: var(--text-dim); font-weight: 600;">Speaker Cleaner</span>
         </div>
       </a>
       
-      <nav style="display: flex; align-items: center; gap: 0.85rem;">
-        <a href="/#how-it-works" class="glass-pill" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Guide</a>
-        <a href="/#guides" class="glass-pill" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Alerts</a>
-        <a href="/#devices" class="glass-pill" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Devices</a>
-        <a href="/about" class="glass-pill" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">About</a>
-        <div style="display: flex; align-items: center; gap: 0.35rem; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; color: #34d399; font-weight: 600;">
-          <span style="width: 6px; height: 6px; border-radius: 50%; background: #34d399; display: inline-block;"></span>
-          100% Free
-        </div>
+      <nav style="display: flex; align-items: center; gap: 0.4rem;">
+        <a href="/#how-it-works" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-decoration: none;">Guide</a>
+        <a href="/#guides" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-decoration: none;">Alerts</a>
+        <a href="/#devices" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-decoration: none;">Devices</a>
       </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main style="flex: 1; padding: 2.5rem 0 4rem;">
+  <main style="flex: 1; padding: 1.25rem 0 3.5rem;">
     <slot />
   </main>
 
   <!-- Footer -->
-  <footer style="border-top: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.95); padding: 3.5rem 0 2rem; margin-top: auto;">
+  <footer style="border-top: 1px solid var(--border-subtle); background: rgba(6, 10, 20, 0.98); padding: 3rem 0 2rem; margin-top: auto;">
     <div class="container-custom">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; margin-bottom: 2.5rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
         <div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-            <div style="width: 2rem; height: 2rem; border-radius: 0.5rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-              </svg>
-            </div>
-            <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; color: #ffffff;">Sonic<span style="color: var(--cyan-neon);">Wave</span></span>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <span style="font-size: 1.25rem;">💧</span>
+            <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #ffffff;">RemoveWaterFromPhone</span>
           </div>
-          <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.6;">The world's most advanced browser acoustic cleaner. Expels water, dirt, and debris using calibrated 165Hz resonance and mobile haptics.</p>
+          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">The 100% free browser-based acoustic water ejector. Safely clears moisture and dust using calibrated 165Hz sound waves and mobile vibration.</p>
         </div>
 
         <div>
-          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Emergency Guides</h4>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+          <h4 style="font-size: 0.9rem; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Emergency Guides</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem;">
             <li><a href="/guide/liquid-detected-in-lightning-connector" style="color: var(--text-muted); text-decoration: none;">iPhone Liquid Detected</a></li>
-            <li><a href="/guide/moisture-detected-samsung-usb-port" style="color: var(--text-muted); text-decoration: none;">Samsung Moisture Detected</a></li>
+            <li><a href="/guide/moisture-detected-samsung-usb-port" style="color: var(--text-muted); text-decoration: none;">Samsung Moisture Alert</a></li>
+            <li><a href="/guide/what-to-do-if-phone-fell-in-toilet-or-pool" style="color: var(--text-muted); text-decoration: none;">Dropped in Toilet / Pool</a></li>
+            <li><a href="/guide/what-to-do-if-phone-speaker-crackles" style="color: var(--text-muted); text-decoration: none;">Fix Crackling Speaker</a></li>
             <li><a href="/guide/phone-dropped-in-salt-water" style="color: var(--text-muted); text-decoration: none;">Salt Water Emergency</a></li>
-            <li><a href="/guide/how-to-clean-earwax-out-of-airpods" style="color: var(--text-muted); text-decoration: none;">Clean Earwax from AirPods</a></li>
-            <li><a href="/guide/phone-dropped-in-water-wont-turn-on" style="color: var(--text-muted); text-decoration: none;">Phone Won't Turn On</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Device Cleaners</h4>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+          <h4 style="font-size: 0.9rem; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Top Devices</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem;">
             <li><a href="/clean/iphone-16-pro-max" style="color: var(--text-muted); text-decoration: none;">iPhone 16 Pro Max</a></li>
             <li><a href="/clean/iphone-15-pro" style="color: var(--text-muted); text-decoration: none;">iPhone 15 Pro</a></li>
             <li><a href="/clean/samsung-galaxy-s24-ultra" style="color: var(--text-muted); text-decoration: none;">Samsung S24 Ultra</a></li>
+            <li><a href="/clean/redmi-note-13-pro-plus" style="color: var(--text-muted); text-decoration: none;">Redmi Note 13 Pro+</a></li>
             <li><a href="/clean/airpods-pro-2" style="color: var(--text-muted); text-decoration: none;">AirPods Pro 2</a></li>
-            <li><a href="/clean/apple-watch-ultra-2" style="color: var(--text-muted); text-decoration: none;">Apple Watch Ultra 2</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Company & Legal</h4>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
-            <li><a href="/about" style="color: var(--text-muted); text-decoration: none;">About Our Research</a></li>
-            <li><a href="/contact" style="color: var(--text-muted); text-decoration: none;">Contact Support</a></li>
+          <h4 style="font-size: 0.9rem; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Legal & Contact</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem;">
+            <li><a href="/about" style="color: var(--text-muted); text-decoration: none;">About Us</a></li>
+            <li><a href="/contact" style="color: var(--text-muted); text-decoration: none;">Contact & Feedback</a></li>
             <li><a href="/privacy-policy" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a></li>
             <li><a href="/terms-of-service" style="color: var(--text-muted); text-decoration: none;">Terms of Service</a></li>
-            <li><a href="/disclaimer" style="color: var(--text-muted); text-decoration: none;">Hardware Disclaimer</a></li>
+            <li><a href="/disclaimer" style="color: var(--text-muted); text-decoration: none;">Disclaimer</a></li>
           </ul>
         </div>
       </div>
 
-      <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.8rem; color: var(--text-dim);">
-        <p>© 2026 RemoveWaterFromPhone.com. All rights reserved. 100% Free Client-Side Utility.</p>
-        <p>Built for instant mobile recovery. Hardware-safe frequency oscillator.</p>
+      <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.75rem; color: var(--text-dim);">
+        <p>© 2026 RemoveWaterFromPhone.com. All rights reserved.</p>
+        <p>100% Free Hardware-Safe Frequency Oscillator.</p>
       </div>
     </div>
   </footer>
