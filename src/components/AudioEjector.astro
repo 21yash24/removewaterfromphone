@@ -237,11 +237,7 @@ const {
       }
 
       if (timeLeft <= 0) {
-        stopSound();
-        statusOverlay.textContent = '[ CYCLE COMPLETE ]';
-        setTimeout(() => {
-          statusOverlay.textContent = `[ READY: ${currentFreq}Hz ]`;
-        }, 3000);
+        handleCleanComplete();
       }
     }, 1000);
   }
@@ -286,6 +282,14 @@ const {
     }
   }
 
+  function handleCleanComplete() {
+    stopSound();
+    const finishModal = document.getElementById('finishModal');
+    if (finishModal) {
+      finishModal.style.display = 'flex';
+    }
+  }
+
   ejectBtn.addEventListener('click', () => {
     if (isPlaying) {
       stopSound();
@@ -294,7 +298,7 @@ const {
     }
   });
 
-  modeTabs.forEach(tab => {
+  modeTabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
       if (isPlaying) stopSound();
       modeTabs.forEach(t => t.classList.remove('active'));
@@ -306,4 +310,58 @@ const {
       btnText.textContent = currentMode === 'water' ? 'EJECT WATER' : (currentMode === 'dust' ? 'SHAKE DUST' : (currentMode === 'earbuds' ? 'CLEAN EARBUDS' : 'TEST STEREO'));
     });
   });
+
+  // Global Keyboard Shortcuts (Space, 1, 2, 3, 4)
+  window.addEventListener('keydown', (e) => {
+    if (['input', 'textarea'].includes(document.activeElement?.tagName?.toLowerCase())) return;
+
+    if (e.code === 'Space' || e.key === ' ') {
+      e.preventDefault();
+      if (isPlaying) stopSound();
+      else startSound();
+    } else if (e.key === '1' && modeTabs[0]) {
+      modeTabs[0].click();
+    } else if (e.key === '2' && modeTabs[1]) {
+      modeTabs[1].click();
+    } else if (e.key === '3' && modeTabs[2]) {
+      modeTabs[2].click();
+    } else if (e.key === '4' && modeTabs[3]) {
+      modeTabs[3].click();
+    }
+  });
 </script>
+
+<!-- Keyboard Shortcuts Legend (Desktop) -->
+<div class="hidden sm:flex" style="justify-content: center; gap: 1rem; margin-top: 1rem; font-size: 0.75rem; color: var(--text-dim);">
+  <span><kbd style="background: rgba(255,255,255,0.08); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border-subtle); color: #ffffff;">Space</kbd> Start/Stop</span>
+  <span><kbd style="background: rgba(255,255,255,0.08); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border-subtle); color: #ffffff;">1-4</kbd> Switch Modes</span>
+</div>
+
+<!-- Cleaning Complete Viral Modal -->
+<div id="finishModal" style="display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 1rem;">
+  <div class="glass-card" style="max-width: 440px; width: 100%; padding: 2rem 1.5rem; text-align: center; border: 1px solid var(--cyan-neon); box-shadow: 0 0 40px rgba(6,182,212,0.3); border-radius: 1.25rem;">
+    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎉</div>
+    <h3 style="font-size: 1.4rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;">Cleaning Cycle Complete!</h3>
+    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.5rem;">
+      Wipe the expelled water droplets from your speaker grille with a dry cloth. Test your audio to confirm crisp, clear sound.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <button 
+        id="shareWhatsappBtn"
+        onclick="window.open('https://api.whatsapp.com/send?text=Fix%20water%20in%20your%20phone%20speaker%20for%20free%20using%20this%20165Hz%20sound%20tool%3A%20https%3A%2F%2Fremovewaterfromphone.com', '_blank')"
+        style="background: #25D366; color: #ffffff; border: none; padding: 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;"
+      >
+        <span>📱</span> Share on WhatsApp
+      </button>
+
+      <button 
+        onclick="document.getElementById('finishModal').style.display='none';"
+        style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid var(--border-subtle); padding: 0.65rem; border-radius: 9999px; font-weight: 600; font-size: 0.85rem; cursor: pointer;"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+

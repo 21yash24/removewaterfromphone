@@ -73,6 +73,41 @@ const faqSchema = {
     }
   ]
 };
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Remove Water from Phone Speaker",
+  "description": "Step-by-step physical acoustic ejection guide to remove trapped liquid from mobile speakers using 165Hz sound waves and vibration.",
+  "totalTime": "PT2M",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "0"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Set Volume to 100%",
+      "text": "Turn your device media volume to maximum (100%) so the internal speaker driver generates maximum acoustic air displacement."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Position Phone Facing Downward",
+      "text": "Stand the phone vertically with the bottom speaker port and USB-C/Lightning connector pointing down onto a paper towel."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Trigger 165Hz Acoustic Water Eject",
+      "text": "Press the Eject Water button to play the calibrated 165Hz sine wave with synchronized haptic motor pulses for 60 seconds."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Wipe Ejected Moisture",
+      "text": "Wipe away expelled water droplets using a dry microfiber cloth and repeat if necessary until sound is crystal clear."
+    }
+  ]
+};
 ---
 
 <!DOCTYPE html>
@@ -113,6 +148,7 @@ const faqSchema = {
   
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)}></script>
 </head>
 <body>
   <!-- Header with Global Language Switcher & Crisp SVG Logo -->
