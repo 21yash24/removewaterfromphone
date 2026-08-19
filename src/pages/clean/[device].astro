@@ -86,6 +86,54 @@ const pageDescription = `How to remove trapped water and fix muffled audio on ${
     <!-- Related Devices from same brand/category (Silo Linking) -->
     <RelatedDevices currentSlug={device.slug} brand={device.brand} category={device.category} />
 
+    <!-- Contextual Emergency Guides Linking Silo -->
+    <div class="glass-card" style="padding: 1.5rem; max-width: 780px; margin: 2rem auto 0; border: 1px solid var(--border-subtle); border-radius: 1rem;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
+        <span>📖</span> Recommended Guides for {device.brand} Users
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+        {device.brand === 'Apple' && (
+          <>
+            <a href="/guide/liquid-detected-in-lightning-connector" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              ⚡ Liquid Detected in Connector Fix →
+            </a>
+            <a href="/guide/iphone-speaker-low-volume-after-water" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              🍎 iPhone Low Volume Recovery →
+            </a>
+          </>
+        )}
+        {device.brand === 'Samsung' && (
+          <>
+            <a href="/guide/moisture-detected-samsung-usb-port" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              💧 Moisture Detected Samsung USB Fix →
+            </a>
+            <a href="/guide/samsung-speaker-not-working-after-water" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              📱 Samsung Speaker Recovery Protocol →
+            </a>
+          </>
+        )}
+        {device.category === 'earbuds' ? (
+          <>
+            <a href="/guide/how-to-clean-earwax-out-of-airpods" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              🎧 Earwax & Muffled Earbuds Cleaning →
+            </a>
+            <a href="/remove-water-from-airpods" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              🌊 Dedicated 850Hz Earbuds Ejector →
+            </a>
+          </>
+        ) : (
+          <>
+            <a href="/guide/how-to-get-water-out-of-charging-port" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              🔌 How to Dry Charging Port Safely →
+            </a>
+            <a href="/guide/fix-muffled-phone-speaker" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              🔊 Fix Distorted/Muffled Speaker →
+            </a>
+          </>
+        )}
+      </div>
+    </div>
+
     <!-- Step-By-Step Emergency Guide -->
     <HowItWorks />
 

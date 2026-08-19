@@ -217,5 +217,238 @@
       "Do NOT put in the microwave or oven (destroys the battery and causes fire).",
       "Do NOT shake violently (spreads liquid from outer edges into the central processor shield)."
     ]
+  },
+  {
+    "slug": "how-to-get-water-out-of-charging-port",
+    "title": "How to Get Water Out of Charging Port (iPhone & Android)",
+    "metaDesc": "Water in your charging port triggering alerts? Follow this step-by-step protocol to safely dry your USB-C or Lightning port and resume charging.",
+    "searchQuery": "how to get water out of charging port",
+    "monthlyVolume": "90,000/mo",
+    "badge": "🔌 Charging Port Emergency",
+    "summary": "A wet charging port is detected by moisture sensors and immediately blocks charging to prevent corrosion on gold connector pins. This guide walks you through the safest drying method without damaging your connector.",
+    "steps": [
+      {
+        "title": "Disconnect All Cables & Accessories",
+        "detail": "Remove USB-C, Lightning, or any wired headphones immediately. Do not attempt to charge even on 'Emergency Override' unless your life literally depends on it — each override attempt deposits corrosive mineral scale on the gold pins."
+      },
+      {
+        "title": "Point the Port Downward & Gently Tap",
+        "detail": "Hold the phone with the charging port facing straight down. Gently tap the back of the phone with your palm 10–15 times. This uses gravity to drain pooled water from the port cavity."
+      },
+      {
+        "title": "Wave Gently in a Figure-8 Pattern",
+        "detail": "Hold your phone lightly and wave it in a slow figure-8 motion for 20 seconds with the port facing downward. Centripetal force flings stubborn droplets out of the deep cavity."
+      },
+      {
+        "title": "Air-Dry Near a Fan for 30 Minutes",
+        "detail": "Set the phone face-up with the port elevated on a folded towel, positioned near a table fan on low/medium cool air. Airflow accelerates evaporation 3× faster than still air. Do NOT use a hair dryer."
+      },
+      {
+        "title": "Test Charging After 30–60 Minutes",
+        "detail": "After at least 30 minutes of fan-drying, try plugging in your cable. If the liquid detected alert clears, you're safe to charge. If it persists, dry for another 2 hours before attempting again."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER insert cotton swabs or paper towels into the port (fibers get permanently lodged inside and absorb more moisture).",
+      "NEVER use compressed air cans (liquid propellant sprays from the can into your port).",
+      "NEVER use a hair dryer or heat gun (melts the plastic port housing and warps the gold pins).",
+      "NEVER charge wirelessly as a workaround while port is wet (Qi coils generate heat that bakes moisture into circuit traces)."
+    ]
+  },
+  {
+    "slug": "fix-muffled-phone-speaker",
+    "title": "How to Fix a Muffled, Quiet, or Distorted Phone Speaker",
+    "metaDesc": "Phone speaker sounding muffled, quiet, or tinny? Diagnose and fix the issue — whether it's trapped water, dust, lint, or a software bug — with this expert protocol.",
+    "searchQuery": "fix muffled phone speaker",
+    "monthlyVolume": "80,000/mo",
+    "badge": "🔊 Speaker Sound Restoration",
+    "summary": "A muffled speaker has one of four causes: trapped liquid, compacted dust/lint in the grille mesh, a blown speaker cone, or a software audio routing bug. This guide diagnoses and fixes all four.",
+    "steps": [
+      {
+        "title": "Diagnose: Water or Dust?",
+        "detail": "Listen to the sound character. Water muffling sounds like someone holding a pillow over the speaker — soft and hollow. Dust muffling sounds like a crackling or 'scratchy' distortion. Each has a different fix."
+      },
+      {
+        "title": "For Water: Run 165Hz Acoustic Ejection",
+        "detail": "Set volume to maximum. Use our Water Eject tool at 165Hz for 30–60 seconds with the speaker facing downward. The vibration breaks liquid surface tension and forces water droplets out."
+      },
+      {
+        "title": "For Dust/Lint: Brush and Vacuum",
+        "detail": "Using a clean, dry soft-bristled toothbrush, gently brush the speaker grille at a 45° angle in short strokes. Vacuum briefly with a low-suction hose held 2cm from the grille. Then run the 60Hz Dust Shaker mode."
+      },
+      {
+        "title": "For Software Bug: Reset Audio & Toggle Bluetooth",
+        "detail": "Turn Bluetooth ON, then OFF. This forces the audio stack to re-route. On iPhone: Settings → Accessibility → Audio/Visual → check Balance slider is centered. On Android: clear the 'Phone' app cache in Settings → Apps."
+      },
+      {
+        "title": "Check Volume Limits & EQ Settings",
+        "detail": "On iPhone go to Settings → Music → EQ and toggle it OFF. On Samsung go to Settings → Sound → Sound Quality and Effects. Make sure no 'Voice Isolation' or 'Dolby Atmos' setting is compressing your output."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER insert toothpicks or needles into the speaker grille (punctures the membrane).",
+      "NEVER use liquid cleaners or isopropyl alcohol on the speaker mesh (wicks into the voice coil gap).",
+      "NEVER continuously play audio at max volume for extended periods while attempting repair (risks thermal damage to the voice coil)."
+    ]
+  },
+  {
+    "slug": "samsung-speaker-not-working-after-water",
+    "title": "Samsung Galaxy Speaker Not Working or Muffled After Water Damage",
+    "metaDesc": "Samsung Galaxy speaker muffled, quiet, or dead after water exposure? Use Samsung's built-in Speaker Cleaner plus this 4-step acoustic recovery protocol.",
+    "searchQuery": "samsung speaker not working after water",
+    "monthlyVolume": "55,000/mo",
+    "badge": "📱 Samsung Water Recovery",
+    "summary": "Samsung Galaxy phones (S series, A series) have an IP rating but trapped water in the bottom speaker grille still causes muffling. Samsung has a built-in Speaker Cleaner feature, but here's a superior protocol.",
+    "steps": [
+      {
+        "title": "Use Samsung's Built-In Speaker Cleaner",
+        "detail": "On Samsung Galaxy: go to Settings → Battery and Device Care → Device Care → Speaker Cleaner. Tap 'Clean Now'. Samsung plays its own water-eject tone sequence. Run this first as it's calibrated specifically for Samsung speaker drivers."
+      },
+      {
+        "title": "Run Our 165Hz Acoustic Ejection Tool",
+        "detail": "After Samsung's tool, run our 165Hz Water Eject for an additional 30 seconds. Hold the phone with speaker grill pointing straight down over a paper towel to catch ejected droplets."
+      },
+      {
+        "title": "Dismiss Moisture Detected Alert",
+        "detail": "If you see 'Moisture Detected in USB Port' — plug in a cable briefly to trigger the alert, then unplug and let the port air-dry for 30 minutes. Samsung sensors auto-clear once internal humidity drops below threshold."
+      },
+      {
+        "title": "Test Sound in Safe Mode",
+        "detail": "Hold Power → tap 'Safe Mode'. If the speaker sounds clear in Safe Mode, a third-party audio app (equalizer, music player) is causing the muffling. Uninstall recent audio apps to identify the culprit."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER remove the Samsung Galaxy back panel to dry it with a heat gun (voids warranty and causes screen damage).",
+      "NEVER use compressed air (Samsung speaker grilles are small — compressed air pushes water through the membrane).",
+      "NEVER assume IP68 means waterproof — IP68 certifications degrade over time as rubber gaskets age."
+    ]
+  },
+  {
+    "slug": "iphone-speaker-low-volume-after-water",
+    "title": "iPhone Speaker Low Volume or Muffled After Water Exposure",
+    "metaDesc": "iPhone speaker suddenly quiet or muffled after rain, sweat, or water? Use Apple's Water Eject shortcut and this acoustic recovery guide to restore full volume.",
+    "searchQuery": "iphone speaker low volume after water",
+    "monthlyVolume": "50,000/mo",
+    "badge": "🍎 iPhone Speaker Fix",
+    "summary": "Water trapped behind the iPhone speaker grille damps the speaker membrane's oscillation, reducing perceived volume by up to 60%. Apple Watch has had a built-in Water Eject since watchOS 2 — iPhones need this tool.",
+    "steps": [
+      {
+        "title": "Try Apple's Built-In Water Eject (via Siri Shortcut)",
+        "detail": "Open Shortcuts app → search 'Water Eject' in the Gallery → add it → run it. Siri plays a low-frequency tone sequence. This is Apple's recommended approach on Apple Watch and works on iPhone via audio output."
+      },
+      {
+        "title": "Run Our Calibrated 165Hz Tool at Max Volume",
+        "detail": "Set your iPhone ringer and media volume to maximum using the side volume buttons. Play our 165Hz ejection tone for 30 seconds with the bottom speaker pointing down over a paper towel."
+      },
+      {
+        "title": "Disable & Re-Enable Headphone Safety Limit",
+        "detail": "Go to Settings → Sounds & Haptics → Headphone Safety → turn OFF 'Reduce Loud Sounds'. This sometimes gets triggered by water exposure and artificially caps your speaker output at 50% volume."
+      },
+      {
+        "title": "Check Audio Routing in Control Center",
+        "detail": "Open Control Center → long-press the volume slider → check if audio is accidentally being routed to Bluetooth speakers or AirPlay. Tap iPhone to force local speaker output."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER run the iPhone under tap water to 'rinse it' — even IP68 iPhones lose their water seal rating over time.",
+      "NEVER put in rice — apple officially advises against this as rice dust clogs Lightning and USB-C ports.",
+      "NEVER charge with a wireless MagSafe charger while the phone is wet (generates heat that accelerates internal corrosion)."
+    ]
+  },
+  {
+    "slug": "water-under-phone-screen",
+    "title": "Water Under Phone Screen or Behind Display — What to Do",
+    "metaDesc": "Seeing water droplets, cloudy patches, or a rainbow tint under your phone screen? Act quickly with this protocol to prevent permanent LCD or OLED damage.",
+    "searchQuery": "water under phone screen",
+    "monthlyVolume": "45,000/mo",
+    "badge": "📲 Screen Water Damage",
+    "summary": "Water behind the display panel causes white cloudy spots, rainbow oil-slick patterns, or black dead zones. OLED screens are especially vulnerable — the organic compounds degrade within hours of sustained moisture exposure.",
+    "steps": [
+      {
+        "title": "Power Off the Device Immediately",
+        "detail": "Turn off the phone the moment you notice moisture under the screen. Pixel current flowing through wet OLED organic layers causes irreversible electrochemical burn-in within minutes."
+      },
+      {
+        "title": "Place Under Direct Sunlight (Screen Facing Down)",
+        "detail": "Lay the phone face-down in direct sunlight for 30 minutes. Sunlight generates gentle warmth (35–45°C) that evaporates display moisture through the glass — the same principle as defrosting a car windshield."
+      },
+      {
+        "title": "Use Silica Gel — 48-Hour Desiccant Treatment",
+        "detail": "Place the phone in a sealed ziplock bag with 15–20 silica gel packs (the white bead packets from shoeboxes). Seal tightly. Leave for 48 hours in a warm, dry room. Silica absorbs up to 40% of its weight in vapor."
+      },
+      {
+        "title": "Power On After 48 Hours and Assess",
+        "detail": "Power on the phone. Cloudy patches from condensation usually disappear once fully dried. Dark spots or dead pixels indicate OLED layer corrosion — at this stage, professional screen replacement is required."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER use a hair dryer on the screen (rapid heat expansion causes display delamination and screen crack).",
+      "NEVER power on to 'test' while still wet (pixelates OLED organics permanently within seconds).",
+      "NEVER press firmly on the wet area (pressure wicks moisture laterally into the backlight or digitizer layers)."
+    ]
+  },
+  {
+    "slug": "headphone-jack-water-damage",
+    "title": "Water in Headphone Jack — How to Dry & Prevent Corrosion",
+    "metaDesc": "Water in your 3.5mm headphone jack causing crackling or phantom headphone detection? Clean and dry it safely with this step-by-step guide.",
+    "searchQuery": "headphone jack water damage",
+    "monthlyVolume": "35,000/mo",
+    "badge": "🎵 Headphone Jack Rescue",
+    "summary": "The 3.5mm headphone jack is a deep, narrow metal-lined cavity that traps water longer than any other port. Moisture triggers a 'headphone detected' state that routes audio away from the speaker entirely.",
+    "steps": [
+      {
+        "title": "Understand Why Speaker Is Silent: Headphone Mode",
+        "detail": "When water bridges the tip and ring contacts inside the 3.5mm jack, your phone thinks headphones are plugged in and routes all audio to the 'headphone' output instead of the speaker. This is the #1 reason for a 'dead' speaker after water."
+      },
+      {
+        "title": "Insert and Withdraw a Dry Toothpick Slowly",
+        "detail": "Cut a wooden toothpick in half. Insert the blunt (cut) end gently into the headphone jack about 1cm. Slowly rotate it in a full circle and withdraw. The wood naturally wicks moisture. Repeat 3–4 times with dry sections."
+      },
+      {
+        "title": "Blow Compressed Air From a Distance",
+        "detail": "Hold a can of compressed air 10–15cm away from the headphone jack and give 2–3 short, 1-second bursts at an angle. Do NOT insert the straw nozzle into the jack — angled distance blowing dries without blasting liquid deeper."
+      },
+      {
+        "title": "Leave in Silica Gel Overnight",
+        "detail": "Place the phone in a sealed bag with silica gel packets for 8–12 hours with the headphone jack pointing downward. The desiccant draws residual vapor out of the metal barrel."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER use a cotton swab — cotton fibers shed and permanently lodge in the jack's contact spring, preventing reliable headphone detection forever.",
+      "NEVER insert metal pins or paperclips (scratches the gold contact ring contacts).",
+      "NEVER assume wireless Bluetooth solves the problem — the phone still registers as 'headphone mode' and may affect call audio routing."
+    ]
+  },
+  {
+    "slug": "how-long-to-dry-phone-after-water-damage",
+    "title": "How Long Should You Wait to Dry a Phone After Water Damage?",
+    "metaDesc": "Wondering how long to dry your phone after it got wet? The answer depends on submersion depth, water type, and IP rating. Here's the exact timing guide.",
+    "searchQuery": "how long to dry phone after water damage",
+    "monthlyVolume": "30,000/mo",
+    "badge": "⏱️ Drying Time Guide",
+    "summary": "Drying time depends on four factors: water exposure depth, water type (fresh vs. salt vs. soapy), your phone's IP rating, and ambient temperature. Here's the science-based timing breakdown.",
+    "steps": [
+      {
+        "title": "Quick Splash or Rain (< 5 Seconds): 30 Minutes",
+        "detail": "If your phone got briefly splashed or rained on, 30 minutes near a fan is sufficient for phones with IP67 or IP68 ratings. Non-rated phones should wait 60 minutes minimum. Pat dry first with a microfiber cloth."
+      },
+      {
+        "title": "Submerged Under 1 Meter (5–30 Seconds): 2–4 Hours",
+        "detail": "If your phone went under shallow water for up to 30 seconds, air-dry for a minimum of 2–4 hours with the USB port facing downward. Silica gel will accelerate this to 2 hours."
+      },
+      {
+        "title": "Deep Submersion or Won't Power On: 24–48 Hours",
+        "detail": "If your phone fell in a pool, toilet, or sink and was submerged for more than 30 seconds, or if it won't power on, you MUST wait a full 24–48 hours in silica gel before attempting power-on. This allows internal vapor to fully escape."
+      },
+      {
+        "title": "Salt Water or Chlorinated Pool: Add Extra 12 Hours",
+        "detail": "Salt and chlorine are corrosive. After the standard drying period, add an extra 12 hours. First rinse the exterior with fresh tap water (gently), dry, then begin the silica gel treatment. Salt crystallization inside ports happens fast."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER rush the drying process by using a hair dryer or oven — heat above 40°C damages the battery chemistry and warps internal PCB components.",
+      "NEVER power on to 'check' if it works during the drying window — every power-on attempt while wet risks frying the power management IC.",
+      "NEVER assume it's dry just because the exterior feels dry — internal moisture can persist for 24 hours after the outside appears completely dry."
+    ]
   }
 ]
