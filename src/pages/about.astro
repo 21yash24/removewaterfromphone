@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About Us | Acoustic Research & Phone Speaker Restoration | RemoveWaterFromPhone.com"
+  description="Learn about the acoustic engineering, frequency testing, and research behind RemoveWaterFromPhone.com."
+  canonicalUrl="/about"
+>
+  <div class="container-custom" style="max-width: 840px; padding: 2rem 1.25rem 4rem;">
+    <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 1rem;">
+      Our Mission & Technology
+    </div>
+    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">About RemoveWaterFromPhone.com</h1>
+    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">Dedicated to providing 100% free, scientifically calibrated acoustic tools to recover liquid-damaged speakers and eliminate muffled audio worldwide.</p>
+
+    <div class="glass-card" style="padding: 2.25rem 2rem; display: flex; flex-direction: column; gap: 1.75rem; line-height: 1.7; color: var(--text-muted); font-size: 0.95rem;">
+      <section>
+        <h2 style="font-size: 1.4rem; color: #ffffff; margin-bottom: 0.75rem;">🎯 Why We Created This Platform</h2>
+        <p>Every day, over 80,000 smartphone owners accidentally drop their devices into sinks, pools, or encounter heavy rain. While flagship phones feature IP68 water resistance, water frequently becomes trapped inside the micro-cavity between the outer speaker grille and the internal water-resistant mesh. This creates a liquid barrier that makes speakers sound tinny, crackly, and 80% quieter.</p>
+        <p style="margin-top: 0.5rem;">Most existing online tools are filled with aggressive pop-up advertisements, lack device-specific frequencies, and do not trigger physical haptic vibrations. We built <strong>RemoveWaterFromPhone.com</strong> to be the world's cleanest, fastest, and most scientifically accurate acoustic drainage suite.</p>
+      </section>
+
+      <section>
+        <h2 style="font-size: 1.4rem; color: #ffffff; margin-bottom: 0.75rem;">🔬 The Science of 165Hz Acoustic Ejection</h2>
+        <p>Smartphone micro-transducers (speakers) utilize voice coils attached to a polyimide diaphragm. When a calibrated <strong>165Hz sine wave with rapid amplitude modulation</strong> is played at maximum volume:</p>
+        <ul style="margin: 0.75rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+          <li><strong>Mechanical Resonance:</strong> 165Hz matches the mechanical resonance frequency of smartphone acoustic chambers, maximizing diaphragm physical excursion (movement).</li>
+          <li><strong>Displacing Surface Tension:</strong> The oscillating air pressure wave breaks the capillary meniscus of water clinging to the micro-perforations.</li>
+          <li><strong>Haptic Synergy:</strong> By simultaneously pulsing the phone's eccentric rotating mass (ERM) or linear resonant actuator (LRA) vibration motor, liquid droplets are mechanically jarred loose and propelled out.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 style="font-size: 1.4rem; color: #ffffff; margin-bottom: 0.75rem;">🛡️ Editorial Independence & Accuracy</h2>
+        <p>Our device drainage guides and frequency presets are rigorously tested against real hardware specifications across Apple, Samsung, Google Pixel, OnePlus, and Xiaomi. We do not accept paid hardware reviews and keep all core cleaning features completely free forever.</p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

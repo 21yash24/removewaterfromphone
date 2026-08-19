@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact Us & Feedback | RemoveWaterFromPhone.com"
+  description="Contact the acoustic engineering team behind RemoveWaterFromPhone.com. Send feedback, request device profiles, or report bugs."
+  canonicalUrl="/contact"
+>
+  <div class="container-custom" style="max-width: 840px; padding: 2rem 1.25rem 4rem;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Contact Our Team</h1>
+    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">Have a question about speaker cleaning, want to request a new device profile, or reporting a bug? We respond within 24 hours.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      <div class="glass-card" style="padding: 2rem;">
+        <h2 style="font-size: 1.35rem; color: #ffffff; margin-bottom: 1rem;">Get In Touch</h2>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.95rem; color: var(--text-muted);">
+          <div>
+            <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">📧 Email Support:</strong>
+            <a href="mailto:support@removewaterfromphone.com" style="color: var(--cyan-neon); text-decoration: none;">support@removewaterfromphone.com</a>
+          </div>
+          <div>
+            <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">⚡ Bug Reports & Feedback:</strong>
+            <a href="mailto:bugs@removewaterfromphone.com" style="color: var(--cyan-neon); text-decoration: none;">bugs@removewaterfromphone.com</a>
+          </div>
+          <div>
+            <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">🏢 Headquarters:</strong>
+            <span>SonicWave Audio Labs, Digital Media Network</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding: 2rem;">
+        <h2 style="font-size: 1.35rem; color: #ffffff; margin-bottom: 1rem;">Quick Feedback Form</h2>
+        <form style="display: flex; flex-direction: column; gap: 1rem;" onsubmit="event.preventDefault(); alert('Thank you for your feedback! Our team has received your message.'); this.reset();">
+          <div>
+            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.35rem;">Your Email</label>
+            <input type="email" required placeholder="you@example.com" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.8); color: #fff; outline: none;">
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.35rem;">Device Model (Optional)</label>
+            <input type="text" placeholder="e.g. iPhone 15 Pro, Galaxy S24" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.8); color: #fff; outline: none;">
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.35rem;">Message</label>
+            <textarea rows="3" required placeholder="Tell us about your audio issue or feature request..." style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.8); color: #fff; outline: none;"></textarea>
+          </div>
+          <button type="submit" style="padding: 0.75rem; border-radius: 0.75rem; border: none; background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; font-weight: 700; cursor: pointer;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

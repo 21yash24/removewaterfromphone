@@ -123,12 +123,13 @@ const faqSchema = {
         </div>
       </a>
       
-      <nav style="display: flex; align-items: center; gap: 1rem;">
-        <a href="#how-it-works" class="glass-pill" style="padding: 0.45rem 0.95rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Guide</a>
-        <a href="#devices" class="glass-pill" style="padding: 0.45rem 0.95rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Devices</a>
-        <a href="#faq" class="glass-pill" style="padding: 0.45rem 0.95rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">FAQ</a>
+      <nav style="display: flex; align-items: center; gap: 0.85rem;">
+        <a href="/#how-it-works" class="glass-pill" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Guide</a>
+        <a href="/#guides" class="glass-pill" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Alerts</a>
+        <a href="/#devices" class="glass-pill" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Devices</a>
+        <a href="/about" class="glass-pill" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">About</a>
         <div style="display: flex; align-items: center; gap: 0.35rem; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; color: #34d399; font-weight: 600;">
-          <span style="width: 6px; height: 6px; border-radius: 50%; background: #34d399; display: inline-block; animation: pulseGlow 1.5s infinite;"></span>
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #34d399; display: inline-block;"></span>
           100% Free
         </div>
       </nav>
@@ -141,9 +142,9 @@ const faqSchema = {
   </main>
 
   <!-- Footer -->
-  <footer style="border-top: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.95); padding: 3rem 0 2rem; margin-top: auto;">
+  <footer style="border-top: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.95); padding: 3.5rem 0 2rem; margin-top: auto;">
     <div class="container-custom">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; margin-bottom: 2.5rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; margin-bottom: 2.5rem;">
         <div>
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
             <div style="width: 2rem; height: 2rem; border-radius: 0.5rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center;">
@@ -153,33 +154,46 @@ const faqSchema = {
             </div>
             <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; color: #ffffff;">Sonic<span style="color: var(--cyan-neon);">Wave</span></span>
           </div>
-          <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.6;">The world's most advanced browser acoustic cleaner. Expels water, dirt, and debris using synchronized 165Hz frequency resonance and mobile haptic oscillations.</p>
+          <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.6;">The world's most advanced browser acoustic cleaner. Expels water, dirt, and debris using calibrated 165Hz resonance and mobile haptics.</p>
         </div>
 
         <div>
-          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Popular Phone Cleaners</h4>
+          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Emergency Guides</h4>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
-            <li><a href="/clean/iphone-16-pro-max" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">iPhone 16 Pro Max Water Eject</a></li>
-            <li><a href="/clean/iphone-15-pro" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">iPhone 15 Pro Speaker Cleaner</a></li>
-            <li><a href="/clean/samsung-galaxy-s24-ultra" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Samsung S24 Ultra Speaker Fix</a></li>
-            <li><a href="/clean/airpods-pro-2" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">AirPods Pro 2 Water Removal</a></li>
+            <li><a href="/guide/liquid-detected-in-lightning-connector" style="color: var(--text-muted); text-decoration: none;">iPhone Liquid Detected</a></li>
+            <li><a href="/guide/moisture-detected-samsung-usb-port" style="color: var(--text-muted); text-decoration: none;">Samsung Moisture Detected</a></li>
+            <li><a href="/guide/phone-dropped-in-salt-water" style="color: var(--text-muted); text-decoration: none;">Salt Water Emergency</a></li>
+            <li><a href="/guide/how-to-clean-earwax-out-of-airpods" style="color: var(--text-muted); text-decoration: none;">Clean Earwax from AirPods</a></li>
+            <li><a href="/guide/phone-dropped-in-water-wont-turn-on" style="color: var(--text-muted); text-decoration: none;">Phone Won't Turn On</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Sonic Cleaning Modes</h4>
+          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Device Cleaners</h4>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
-            <li><span style="color: var(--text-muted);">💧 165Hz Water Ejection Pulses</span></li>
-            <li><span style="color: var(--text-muted);">💨 60Hz Dust & Lint Sub-Bass</span></li>
-            <li><span style="color: var(--text-muted);">🎧 850Hz Earbuds Ultrasonic Sweep</span></li>
-            <li><span style="color: var(--text-muted);">🔊 Stereo Left / Right Channel Check</span></li>
+            <li><a href="/clean/iphone-16-pro-max" style="color: var(--text-muted); text-decoration: none;">iPhone 16 Pro Max</a></li>
+            <li><a href="/clean/iphone-15-pro" style="color: var(--text-muted); text-decoration: none;">iPhone 15 Pro</a></li>
+            <li><a href="/clean/samsung-galaxy-s24-ultra" style="color: var(--text-muted); text-decoration: none;">Samsung S24 Ultra</a></li>
+            <li><a href="/clean/airpods-pro-2" style="color: var(--text-muted); text-decoration: none;">AirPods Pro 2</a></li>
+            <li><a href="/clean/apple-watch-ultra-2" style="color: var(--text-muted); text-decoration: none;">Apple Watch Ultra 2</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Company & Legal</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+            <li><a href="/about" style="color: var(--text-muted); text-decoration: none;">About Our Research</a></li>
+            <li><a href="/contact" style="color: var(--text-muted); text-decoration: none;">Contact Support</a></li>
+            <li><a href="/privacy-policy" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a></li>
+            <li><a href="/terms-of-service" style="color: var(--text-muted); text-decoration: none;">Terms of Service</a></li>
+            <li><a href="/disclaimer" style="color: var(--text-muted); text-decoration: none;">Hardware Disclaimer</a></li>
           </ul>
         </div>
       </div>
 
       <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.8rem; color: var(--text-dim);">
-        <p>© 2026 SonicWave Studio. All rights reserved. 100% Free Client-Side Utility.</p>
-        <p>Disclaimer: Not affiliated with Apple, Samsung, or Google. Hardware-safe audio oscillator.</p>
+        <p>© 2026 RemoveWaterFromPhone.com. All rights reserved. 100% Free Client-Side Utility.</p>
+        <p>Built for instant mobile recovery. Hardware-safe frequency oscillator.</p>
       </div>
     </div>
   </footer>
