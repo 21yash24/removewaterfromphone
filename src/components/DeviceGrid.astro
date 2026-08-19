@@ -1,26 +1,64 @@
 ---
 import devices from '../data/devices.json';
 
-const brands = ["Apple", "Samsung", "Google", "Xiaomi", "OnePlus", "Sony"];
+const popularBrands = ["All", "Apple", "Samsung", "Google", "OnePlus", "Xiaomi", "Vivo", "Nothing", "Motorola", "Earbuds", "Watch"];
 ---
 
-<section id="devices" style="margin-top: 4rem;">
+<section id="devices" style="margin-top: 4.5rem;">
   <div style="text-align: center; margin-bottom: 2.5rem;">
     <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-subtle); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
-      Device-Specific Profiles
+      <span>📱</span>
+      <span>100+ Device-Specific Profiles</span>
     </div>
-    <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;">Select Your Device for Calibrated Ejection</h2>
-    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem;">Choose your specific smartphone, earbuds, or smartwatch model for tailored frequency resonance and drainage instructions.</p>
+    <h2 style="font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; margin-bottom: 0.75rem;">
+      Select Your Device for <span class="gradient-text-cyan">Calibrated Ejection</span>
+    </h2>
+    <p style="color: var(--text-muted); max-width: 620px; margin: 0 auto; font-size: 0.95rem;">
+      Search your specific smartphone, smartwatch, or earbuds model for hardware-calibrated frequency resonance and custom physical drainage tips.
+    </p>
+
+    <!-- Instant Search Bar -->
+    <div style="max-width: 480px; margin: 1.75rem auto 1rem; position: relative;">
+      <input 
+        type="text" 
+        id="deviceSearchInput" 
+        placeholder="🔍 Type model (e.g. iPhone 17, S25, Pixel, AirPods)..."
+        aria-label="Search phone models"
+        style="width: 100%; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); color: #ffffff; padding: 0.85rem 1.25rem; border-radius: 9999px; font-size: 0.9rem; outline: none; box-shadow: 0 4px 20px rgba(0,0,0,0.3); transition: border-color 0.2s, box-shadow 0.2s;"
+      />
+    </div>
+
+    <!-- Brand Filter Pills -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; max-width: 750px; margin: 0 auto 2rem;">
+      {popularBrands.map(b => (
+        <button 
+          type="button"
+          class={`brand-filter-pill ${b === 'All' ? 'active' : ''}`}
+          data-brand={b}
+          style="background: rgba(22, 33, 58, 0.6); border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;"
+        >
+          {b}
+        </button>
+      ))}
+    </div>
   </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
+  <!-- Device Cards Grid -->
+  <div id="deviceCardsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
     {devices.map((dev) => (
-      <a href={`/clean/${dev.slug}`} class="glass-card" style="padding: 1.25rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem; transition: transform 0.2s, border-color 0.2s;">
+      <a 
+        href={`/clean/${dev.slug}`} 
+        class="glass-card device-item-card" 
+        data-name={dev.name.toLowerCase()} 
+        data-brand={dev.brand}
+        data-category={dev.category}
+        style="padding: 1.25rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem; transition: transform 0.2s, border-color 0.2s;"
+      >
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <span style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em;">{dev.brand}</span>
           <span style="font-size: 0.7rem; background: rgba(255, 255, 255, 0.06); padding: 0.2rem 0.5rem; border-radius: 9999px; color: var(--text-dim);">{dev.optimalFreq}Hz</span>
         </div>
-        <h4 style="font-size: 1rem; color: #ffffff; margin: 0;">{dev.name}</h4>
+        <div style="font-size: 1rem; font-weight: 700; color: #ffffff; margin: 0;">{dev.name}</div>
         <span style="font-size: 0.75rem; color: var(--text-muted);">{dev.waterRating}</span>
         <div style="margin-top: auto; padding-top: 0.5rem; display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #38bdf8;">
           <span>Clean {dev.name}</span>
@@ -29,4 +67,74 @@ const brands = ["Apple", "Samsung", "Google", "Xiaomi", "OnePlus", "Sony"];
       </a>
     ))}
   </div>
+
+  <div id="noDeviceResults" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+    <p style="font-size: 1.1rem; color: #ffffff; margin-bottom: 0.5rem;">No specific device found matching your query.</p>
+    <p style="font-size: 0.9rem;">You can safely use the universal 165Hz Water Eject tool at the top for any device!</p>
+  </div>
 </section>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('deviceSearchInput');
+    const brandPills = document.querySelectorAll('.brand-filter-pill');
+    const cards = document.querySelectorAll('.device-item-card');
+    const noResults = document.getElementById('noDeviceResults');
+    let currentBrand = 'All';
+
+    function filterDevices() {
+      const query = (searchInput?.value || '').toLowerCase().trim();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name') || '';
+        const brand = card.getAttribute('data-brand') || '';
+        const category = card.getAttribute('data-category') || '';
+
+        const matchesQuery = query === '' || name.includes(query) || brand.toLowerCase().includes(query);
+        let matchesBrand = currentBrand === 'All';
+
+        if (currentBrand === 'Earbuds') {
+          matchesBrand = category === 'Earbuds';
+        } else if (currentBrand === 'Watch') {
+          matchesBrand = category === 'Watch';
+        } else if (currentBrand !== 'All') {
+          matchesBrand = brand.toLowerCase().includes(currentBrand.toLowerCase());
+        }
+
+        if (matchesQuery && matchesBrand) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (noResults) {
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', filterDevices);
+    }
+
+    brandPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        brandPills.forEach(p => {
+          p.classList.remove('active');
+          p.style.background = 'rgba(22, 33, 58, 0.6)';
+          p.style.color = 'var(--text-muted)';
+          p.style.borderColor = 'var(--border-subtle)';
+        });
+        pill.classList.add('active');
+        pill.style.background = 'linear-gradient(135deg, rgba(6, 182, 212, 0.3) 0%, rgba(59, 130, 246, 0.25) 100%)';
+        pill.style.color = '#38bdf8';
+        pill.style.borderColor = 'var(--cyan-neon)';
+
+        currentBrand = pill.getAttribute('data-brand') || 'All';
+        filterDevices();
+      });
+    });
+  });
+</script>
