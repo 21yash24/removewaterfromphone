@@ -5,6 +5,7 @@ const today = new Date().toISOString().split('T')[0];
 
 const devices = JSON.parse(fs.readFileSync('src/data/devices.json', 'utf8'));
 const guides = JSON.parse(fs.readFileSync('src/data/guides.json', 'utf8'));
+const languages = JSON.parse(fs.readFileSync('src/data/languages.json', 'utf8'));
 
 let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
@@ -26,6 +27,11 @@ core.forEach(c => {
   xml += `  <url>\n    <loc>${baseUrl}${c.url}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${c.f}</changefreq>\n    <priority>${c.p}</priority>\n  </url>\n`;
 });
 
+// Languages
+languages.forEach(l => {
+  xml += `  <url>\n    <loc>${baseUrl}/${l.code}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.95</priority>\n  </url>\n`;
+});
+
 // Guides
 guides.forEach(g => {
   xml += `  <url>\n    <loc>${baseUrl}/guide/${g.slug}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>\n`;
@@ -39,4 +45,4 @@ devices.forEach(d => {
 xml += `</urlset>\n`;
 
 fs.writeFileSync('public/sitemap-index.xml', xml);
-console.log(`Generated sitemap with ${core.length + guides.length + devices.length} URLs!`);
+console.log(`Generated sitemap with ${core.length + languages.length + guides.length + devices.length} URLs!`);
