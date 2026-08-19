@@ -1,5 +1,155 @@
 [
   {
+    "slug": "iphone-17-pro-max",
+    "name": "iPhone 17 Pro Max",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Spatial Audio Next-Gen Stereo (Bottom USB-C & Top Earpiece)",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (6m up to 30 mins)",
+    "ejectTips": "Position iPhone 17 Pro Max vertically with bottom speaker port facing down. Run 165Hz tone at 100% volume."
+  },
+  {
+    "slug": "iphone-17-pro",
+    "name": "iPhone 17 Pro",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Spatial Audio Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (6m up to 30 mins)",
+    "ejectTips": "Stand vertically over a clean cloth. Trigger 60s water eject cycle with haptic vibration."
+  },
+  {
+    "slug": "iphone-17-air",
+    "name": "iPhone 17 Air",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Ultra-Slim Acoustic Micro-Driver",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Ultra-slim chassis: hold upright with bottom acoustic port facing down over paper towel."
+  },
+  {
+    "slug": "iphone-17",
+    "name": "iPhone 17",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Run 2 cycles of 165Hz tone at maximum volume to expel water droplets."
+  },
+  {
+    "slug": "iphone-se-4",
+    "name": "iPhone SE 4",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Stereo Speaker System",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Position phone vertically and play water ejection tone."
+  },
+  {
+    "slug": "samsung-galaxy-s25-ultra",
+    "name": "Samsung Galaxy S25 Ultra",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers with Dolby Atmos & AKG Tuning",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Stand Galaxy S25 Ultra vertically on a towel with USB-C and speaker grille facing down."
+  },
+  {
+    "slug": "samsung-galaxy-s25-plus",
+    "name": "Samsung Galaxy S25 Plus",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Turn volume to max and play 165Hz tone for 60 seconds."
+  },
+  {
+    "slug": "samsung-galaxy-s25",
+    "name": "Samsung Galaxy S25",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Hold phone upright and let vibration pulse trapped liquid out."
+  },
+  {
+    "slug": "google-pixel-10-pro",
+    "name": "Google Pixel 10 Pro",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Spatial Stereo Audio",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Stand Pixel 10 Pro vertically with bottom speaker pointing down."
+  },
+  {
+    "slug": "google-pixel-10",
+    "name": "Google Pixel 10",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Run 60s water eject cycle at full volume."
+  },
+  {
+    "slug": "oneplus-13",
+    "name": "OnePlus 13",
+    "brand": "OnePlus",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "IP68 & IP69 (High Pressure Water)",
+    "ejectTips": "Position phone vertically and trigger 165Hz water ejection tone."
+  },
+  {
+    "slug": "xiaomi-15-pro",
+    "name": "Xiaomi 15 Pro",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Stereo Dual Speakers with Harman Kardon & Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Run 2 cycles of 165Hz water eject sound at 100% volume."
+  },
+  {
+    "slug": "xiaomi-15",
+    "name": "Xiaomi 15",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Stereo Dual Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Hold phone upright over a towel while playing frequency."
+  },
+  {
+    "slug": "vivo-x200-pro",
+    "name": "Vivo X200 Pro",
+    "brand": "Vivo",
+    "category": "Phone",
+    "speakerType": "Hi-Res Dual Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68 & IP69",
+    "ejectTips": "Tilt vertically with speaker pointing down."
+  },
+  {
+    "slug": "nothing-phone-3",
+    "name": "Nothing Phone (3)",
+    "brand": "Nothing",
+    "category": "Phone",
+    "speakerType": "Dual High-Definition Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Stand phone vertically and trigger water eject mode."
+  },
+  {
     "slug": "iphone-16-pro-max",
     "name": "iPhone 16 Pro Max",
     "brand": "Apple",
