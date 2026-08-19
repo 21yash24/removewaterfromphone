@@ -139,8 +139,18 @@ html.light #statusOverlay {
   color: #64748b !important;
 }
 
+.card-heading {
+  color: #ffffff;
+}
+
 html.light .card-heading {
   color: #0f172a !important;
+}
+
+@media (max-width: 580px) {
+  .desktop-nav {
+    display: none !important;
+  }
 }
 
 html.light #deviceSearchInput {

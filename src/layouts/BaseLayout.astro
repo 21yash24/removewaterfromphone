@@ -193,9 +193,10 @@ const howToSchema = {
           </select>
         </div>
 
-        <nav style="display: flex; align-items: center; gap: 0.35rem;">
-          <a href="/#guides" class="glass-pill" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-decoration: none;">Alerts</a>
-          <a href="/#devices" class="glass-pill" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-decoration: none;">Devices</a>
+        <!-- Navigation Links (hidden on tiny mobile, visible on desktop) -->
+        <nav class="desktop-nav" style="display: flex; align-items: center; gap: 0.35rem;">
+          <a href="/#guides" class="glass-pill" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 600; text-decoration: none;">Alerts</a>
+          <a href="/#devices" class="glass-pill" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 600; text-decoration: none;">Devices</a>
         </nav>
 
         <!-- Theme Toggle Button -->
@@ -204,7 +205,7 @@ const howToSchema = {
           type="button"
           title="Toggle light / dark mode (D)"
           aria-label="Toggle theme"
-          style="width: 2rem; height: 2rem; border-radius: 0.5rem; background: rgba(22, 33, 58, 0.6); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--text-main); cursor: pointer; transition: all 0.2s;"
+          style="width: 2.1rem; height: 2.1rem; border-radius: 0.5rem; background: rgba(22, 33, 58, 0.6); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--text-main); cursor: pointer; transition: all 0.2s;"
         >
           <span id="themeIcon">🌙</span>
         </button>
@@ -221,12 +222,12 @@ const howToSchema = {
   <footer style="border-top: 1px solid var(--border-subtle); background: rgba(6, 10, 20, 0.98); padding: 3rem 0 2rem; margin-top: auto;">
     <div class="container-custom">
       <!-- Global Languages Bar -->
-      <div style="background: rgba(13, 20, 36, 0.6); border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+      <div class="glass-card" style="border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
         <span style="font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); display: flex; align-items: center; gap: 0.35rem;">
           <span>🌐</span> Global Editions:
         </span>
         <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.8rem;">
-          <a href="/" style="color: #ffffff; text-decoration: none;">🇺🇸 English</a>
+          <a href="/" class="card-heading" style="text-decoration: none; font-weight: 700;">🇺🇸 English</a>
           {languages.map(l => (
             <a href={`/${l.code}`} style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">
               {l.flag} {l.name}
@@ -239,13 +240,13 @@ const howToSchema = {
         <div>
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
             <img src="/favicon.svg" alt="RemoveWaterFromPhone" width="20" height="20" style="display: block;" />
-            <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #ffffff;">RemoveWaterFromPhone</span>
+            <span class="card-heading" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem;">RemoveWaterFromPhone</span>
           </div>
           <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">The 100% free browser-based acoustic water ejector. Safely clears moisture and dust using calibrated 165Hz sound waves and mobile vibration.</p>
         </div>
 
         <div>
-          <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Emergency Guides</div>
+          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Emergency Guides</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;">
             <li><a href="/guide/liquid-detected-in-lightning-connector" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone Liquid Detected</a></li>
             <li><a href="/guide/moisture-detected-samsung-usb-port" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Samsung Moisture Alert</a></li>
@@ -256,7 +257,7 @@ const howToSchema = {
         </div>
 
         <div>
-          <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Top Devices</div>
+          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Top Devices</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;">
             <li><a href="/clean/iphone-16-pro-max" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone 16 Pro Max</a></li>
             <li><a href="/clean/iphone-15-pro" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone 15 Pro</a></li>
@@ -267,7 +268,7 @@ const howToSchema = {
         </div>
 
         <div>
-          <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Legal & Contact</div>
+          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Legal & Contact</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;">
             <li><a href="/about" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">About Us</a></li>
             <li><a href="/contact" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Contact & Feedback</a></li>
