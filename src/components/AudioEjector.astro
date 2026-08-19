@@ -52,7 +52,7 @@ const {
   </div>
 
   <!-- Real-time Waveform Canvas -->
-  <div style="width: 100%; height: 50px; background: rgba(4, 7, 17, 0.8); border-radius: 0.75rem; border: 1px solid var(--border-subtle); overflow: hidden; margin-bottom: 1rem; position: relative;">
+  <div class="waveform-container" style="width: 100%; height: 50px; border-radius: 0.75rem; border: 1px solid var(--border-subtle); overflow: hidden; margin-bottom: 1rem; position: relative;">
     <canvas id="waveCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
     <div id="statusOverlay" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-dim);">
       [ READY: {defaultFreq}Hz ]
