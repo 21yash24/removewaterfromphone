@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DryingCalculator from '../components/DryingCalculator.astro';
+import AudioEjector from '../components/AudioEjector.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import DeviceGrid from '../components/DeviceGrid.astro';
+
+const title = "Phone Drying Time Calculator: How Long to Dry a Wet Phone? (2026)";
+const description = "Calculate the exact drying time and liquid damage risk for your wet iPhone, Android, or AirPods. Includes live countdown timer and fluid-specific recovery steps.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="/drying-time-calculator"
+>
+  <div class="container-custom">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">Drying Time Calculator</span>
+    </nav>
+
+    <!-- Header / Hero -->
+    <div style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; color: #34d399; margin-bottom: 1rem;">
+        <span>⏱️</span>
+        <span>Scientific Fluid Recovery &amp; Drying Algorithm</span>
+      </div>
+
+      <h1 style="font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; margin-bottom: 1rem;">
+        Phone <span class="gradient-text-cyan">Drying Time Calculator</span>
+      </h1>
+
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 640px; margin: 0 auto;">
+        Determine exactly how many hours your smartphone, smartwatch, or earbuds need to dry before it is safe to power on or plug into a charger.
+      </p>
+    </div>
+
+    <!-- The Master Interactive Drying Calculator Component -->
+    <DryingCalculator />
+
+    <!-- Companion Tool: 165Hz Acoustic Ejector -->
+    <div style="text-align: center; margin: 4rem auto 1.5rem; max-width: 600px;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-subtle); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; margin-bottom: 0.5rem;">
+        Companion Ejector
+      </div>
+      <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.5rem;">Expel Trapped Speaker Moisture Now</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Do not let standing liquid sit inside speaker grilles while waiting for the drying timer.</p>
+    </div>
+
+    <AudioEjector />
+
+    <!-- Step By Step Physical First Aid -->
+    <HowItWorks />
+
+    <!-- Explore Devices -->
+    <DeviceGrid />
+
+    <!-- FAQ -->
+    <FaqSection />
+  </div>
+</BaseLayout>

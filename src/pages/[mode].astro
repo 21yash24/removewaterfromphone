@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioEjector from '../components/AudioEjector.astro';
+import SpeakerDiagnostic from '../components/SpeakerDiagnostic.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import FaqSection from '../components/FaqSection.astro';
 import DeviceGrid from '../components/DeviceGrid.astro';
@@ -83,7 +84,18 @@ const { mode } = Astro.params;
     </div>
 
     <!-- Master Interactive Tool -->
-    <AudioEjector defaultFreq={freq} />
+    {mode === 'speaker-test' ? (
+      <>
+        <SpeakerDiagnostic />
+        <div style="text-align: center; margin: 3rem auto 1.5rem; max-width: 600px;">
+          <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Need to Eject Water First?</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Run the 165Hz sonic cleaner below before re-testing audio channels.</p>
+        </div>
+        <AudioEjector defaultFreq={freq} />
+      </>
+    ) : (
+      <AudioEjector defaultFreq={freq} />
+    )}
 
     <!-- Step-By-Step Emergency First Aid -->
     <HowItWorks />

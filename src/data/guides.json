@@ -450,5 +450,130 @@
       "NEVER power on to 'check' if it works during the drying window — every power-on attempt while wet risks frying the power management IC.",
       "NEVER assume it's dry just because the exterior feels dry — internal moisture can persist for 24 hours after the outside appears completely dry."
     ]
+  },
+  {
+    "slug": "dropped-phone-in-beer-or-soda",
+    "title": "Dropped Phone in Beer, Coffee, or Soda? How to Clean Sticky Speakers",
+    "metaDesc": "Spilled beer, coffee, tea, or soda on your phone? Learn how to clean sticky sugar syrups from speaker mesh before they harden into crust.",
+    "searchQuery": "dropped phone in beer or soda",
+    "monthlyVolume": "45,000/mo",
+    "badge": "🍺 Sticky Liquid Emergency",
+    "summary": "Sugary beverages, coffee, and beer are far more dangerous than tap water. As liquid evaporates, dissolved sugars and syrups harden into a rigid glaze that permanently binds the speaker voice coil.",
+    "steps": [
+      {
+        "title": "Wipe with Warm Damp Microfiber Instantly",
+        "detail": "Moisten a clean microfiber cloth with warm distilled water. Gently wipe the speaker grilles, USB port, and button seams to dissolve surface sugars before they dry into sticky crust."
+      },
+      {
+        "title": "Play 165Hz Sonic Ejection at Maximum Volume",
+        "detail": "Immediately trigger our 165Hz tone at 100% volume. The high-amplitude air displacement pushes liquid syrup droplets out of the speaker mesh before they adhere to the driver diaphragm."
+      },
+      {
+        "title": "Brush Mesh with Soft Dry Toothbrush",
+        "detail": "Angle a clean, soft-bristled toothbrush at 45° across the grille holes to sweep away sticky residue that has been expelled to the exterior surface."
+      },
+      {
+        "title": "Leave to Dry for 6 Hours Near Cool Breeze",
+        "detail": "Position the phone vertically with bottom ports facing down on a paper towel near an electric fan for at least 6 hours."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER submerge in water or soapy cleaning solutions (pushes dissolved syrup deeper into electronics).",
+      "NEVER use high heat or hair dryers (bakes sugars into caramelized permanent coating)."
+    ]
+  },
+  {
+    "slug": "phone-in-washing-machine",
+    "title": "Phone Left in Washing Machine? Emergency Recovery Protocol",
+    "metaDesc": "Phone went through a wash cycle? Act fast to salvage your device from laundry detergent, water pressure, and spin cycle damage.",
+    "searchQuery": "phone in washing machine",
+    "monthlyVolume": "35,000/mo",
+    "badge": "🧼 Wash Cycle Rescue",
+    "summary": "A washing machine subjects phones to detergent surfactants that dissolve rubber water seals, high mechanical spin force, and sustained submersion. Immediate protocol is vital.",
+    "steps": [
+      {
+        "title": "Do NOT Attempt to Power On",
+        "detail": "If the phone is off, leave it OFF. If it is on, immediately power down. Do not test buttons, camera, or screen touch response."
+      },
+      {
+        "title": "Eject SIM Tray & Remove Protective Case",
+        "detail": "Remove the case and pop open the SIM tray. This breaks internal vacuum pressure and opens an exit vent for laundry moisture vapor."
+      },
+      {
+        "title": "Rinse Exterior with Clean Tap Water for 3 Seconds",
+        "detail": "Gently rinse outer casing with cold tap water to wash away concentrated alkaline detergent suds from ports, then pat dry immediately."
+      },
+      {
+        "title": "Store in Sealed Silica Gel Container for 48 Hours",
+        "detail": "Place the device into a ziplock bag or airtight container with 15–25 packs of silica gel beads. Wait a full 48 hours before testing power."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER place inside a clothes dryer, oven, or microwave.",
+      "NEVER plug into a wall charger for at least 48 to 72 hours."
+    ]
+  },
+  {
+    "slug": "iphone-water-eject-shortcut",
+    "title": "How to Use Apple Water Eject Shortcut on iPhone & Apple Watch",
+    "metaDesc": "How to install and run the official Siri Water Eject Shortcut on iPhone and Apple Watch, plus online browser water ejection alternatives.",
+    "searchQuery": "iphone water eject shortcut",
+    "monthlyVolume": "110,000/mo",
+    "badge": "🍎 Apple Shortcuts Guide",
+    "summary": "Apple Watch has a built-in Water Lock feature that plays a 165Hz tone to expel moisture. Learn how to get the identical water eject capability on any iPhone using Siri Shortcuts or our browser tool.",
+    "steps": [
+      {
+        "title": "Open Apple Shortcuts App",
+        "detail": "Search for 'Shortcuts' on your iPhone (pre-installed on iOS 14+). If deleted, download it for free from the Apple App Store."
+      },
+      {
+        "title": "Add 'Water Eject' Shortcut",
+        "detail": "Open Shortcuts → Gallery → search 'Water Eject' and tap 'Add Shortcut'. Alternatively, open RemoveWaterFromPhone.com directly in Safari for instant one-tap ejection without installation."
+      },
+      {
+        "title": "Set Media & Ringer Volume to 100%",
+        "detail": "Raise iPhone media volume to maximum using the physical side buttons so the speaker coil achieves full acoustic stroke excursion."
+      },
+      {
+        "title": "Run Shortcut & Catch Expelled Droplets",
+        "detail": "Tap the Water Eject shortcut or press 'Eject Water' on our web tool. The phone will emit a 165Hz pulse wave while vibrating. Dab droplets with a cloth."
+      }
+    ],
+    "whatNotToDo": [
+      "Do NOT run Water Eject while headphones or AirPods are connected (routes audio to earbuds instead of phone speaker).",
+      "Do NOT place phone in uncooked rice (Apple official support bulletin warns rice dust clogs Lightning/USB-C ports)."
+    ]
+  },
+  {
+    "slug": "samsung-clear-speaker-setting",
+    "title": "How to Use Samsung 'Clear Speaker' & Xiaomi Speaker Cleaner Setting",
+    "metaDesc": "Find the hidden built-in 'Clear Speaker' feature in Samsung Galaxy and Xiaomi MIUI/HyperOS settings, or use calibrated online 165Hz water ejection.",
+    "searchQuery": "samsung clear speaker setting",
+    "monthlyVolume": "55,000/mo",
+    "badge": "⚙️ Android Settings Guide",
+    "summary": "Many Android devices from Samsung, Xiaomi, Redmi, and Poco include a built-in speaker cleaner tone generator inside hidden settings menus.",
+    "steps": [
+      {
+        "title": "On Xiaomi / Redmi / Poco Devices",
+        "detail": "Go to Settings → Additional Settings → 'Clear Speaker'. Toggle the switch ON. The phone will play a loud 30-second high-amplitude acoustic sweep."
+      },
+      {
+        "title": "On Samsung Galaxy Devices (One UI)",
+        "detail": "Go to Settings → Battery and Device Care → Diagnostics → Phone Diagnostics → Speaker Test, or use our 165Hz online tool which delivers higher acoustic displacement than default system tones."
+      },
+      {
+        "title": "Hold Phone Speaker Facing Downward",
+        "detail": "During audio playback, hold the device vertically with bottom speaker grilles aimed toward a clean paper towel."
+      },
+      {
+        "title": "Repeat 2 to 3 Cycles for Stubborn Blockages",
+        "detail": "Run the 30-second tone 2–3 consecutive times for maximum moisture expulsion."
+      }
+    ],
+    "whatNotToDo": [
+      "Do NOT poke needles or paperclips into microphone or speaker pinholes (punctures internal waterproof acoustic mesh).",
+      "Do NOT use compressed air cans close to the grille."
+    ]
   }
 ]
+

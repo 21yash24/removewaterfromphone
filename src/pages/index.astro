@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioEjector from '../components/AudioEjector.astro';
+import DryingCalculator from '../components/DryingCalculator.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import FaqSection from '../components/FaqSection.astro';
 import DeviceGrid from '../components/DeviceGrid.astro';
@@ -52,6 +53,9 @@ import guides from '../data/guides.json';
 
     <!-- Master Interactive Tool (Above the Fold on Phone!) -->
     <AudioEjector />
+
+    <!-- Interactive Phone Drying Time & Liquid Damage Risk Calculator -->
+    <DryingCalculator />
 
     <!-- Step-By-Step Emergency First Aid -->
     <HowItWorks />
