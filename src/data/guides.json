@@ -1,0 +1,159 @@
+[
+  {
+    "slug": "liquid-detected-in-lightning-connector",
+    "title": "How to Fix 'Liquid Detected in Lightning Connector' Alert on iPhone",
+    "metaDesc": "Got the 'Liquid Detected in Lightning Connector' alert on your iPhone? Follow these safe steps to clear moisture, dry the port, and safely resume charging.",
+    "searchQuery": "liquid detected in lightning connector",
+    "monthlyVolume": "140,000/mo",
+    "badge": "⚡ iPhone Charging Alert",
+    "summary": "Apple's liquid detection sensor stops charging to protect your iPhone from pin corrosion or short-circuits. Here is the safest protocol to dry it.",
+    "steps": [
+      {
+        "title": "Unplug the Charging Cable Immediately",
+        "detail": "Disconnect any Lightning or USB-C cables, headphones, or adapters. Do NOT tap 'Emergency Override' unless it is an extreme life-or-death emergency, as charging through moisture causes permanent galvanic corrosion on the gold pins."
+      },
+      {
+        "title": "Tap iPhone Gently Against Your Palm (Facing Down)",
+        "detail": "Hold your iPhone upright with the charging port facing downward. Gently tap it against your hand to dislodge any excess water droplets pooled inside the port cavity."
+      },
+      {
+        "title": "Place in a Dry, Ventilated Area with Airflow",
+        "detail": "Leave your iPhone in an open, dry area with good airflow (near an open window or in front of a cool fan). Do NOT place it in a closed drawer, bag, or bowl of rice."
+      },
+      {
+        "title": "Wait at Least 30 Minutes to 2 Hours",
+        "detail": "Most moisture evaporates within 30–60 minutes in front of a fan. Once dry, plug the cable back in. If the alert reappears, moisture is still present beneath the pins—wait another 2 hours."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER use a hairdryer, heat gun, or oven (melts waterproof seals).",
+      "NEVER insert cotton buds, paper towels, or toothpicks into the Lightning port (snaps internal sensor pins).",
+      "NEVER use compressed air cans (drives moisture deeper into the microphone membrane)."
+    ]
+  },
+  {
+    "slug": "moisture-detected-samsung-usb-port",
+    "title": "How to Fix 'Moisture Detected in USB Port' on Samsung Galaxy",
+    "metaDesc": "Fix the Samsung 'Moisture Detected' error on Galaxy S24, S23, S22 and A-series. Learn how to clear port moisture, disable false sensor alarms, and recharge safely.",
+    "searchQuery": "moisture detected samsung usb port",
+    "monthlyVolume": "110,000/mo",
+    "badge": "🔋 Samsung Galaxy USB Alert",
+    "summary": "Samsung Galaxy phones have high-sensitivity conductivity sensors in the USB-C port. Follow this proven protocol to clear the error.",
+    "steps": [
+      {
+        "title": "Disconnect Charger & Power Off",
+        "detail": "Unplug all chargers. Turn off the phone if it was submerged to prevent any electrical current from reaching wet internal circuitry."
+      },
+      {
+        "title": "Shake Downward Over a Paper Towel",
+        "detail": "Hold the phone vertically with the USB-C port pointing straight down. Shake firmly 3 to 4 times to fling out standing water droplets."
+      },
+      {
+        "title": "Dry with a Cool Fan (Not Heat)",
+        "detail": "Prop the phone upright in front of a desk fan or air conditioner for 30 to 45 minutes to accelerate natural air evaporation."
+      },
+      {
+        "title": "Clear Android System USB Cache (If Error is Stuck)",
+        "detail": "If the port is 100% dry but the alert won't clear: Go to Settings > Apps > Filter: Show System Apps > Select 'USBSettings' > Storage > Clear Cache. Then restart your phone."
+      }
+    ],
+    "whatNotToDo": [
+      "Do NOT blow into the port with your mouth (breath contains high humidity and saliva minerals).",
+      "Do NOT stick metal pins or needles into the USB-C tongue (bends connector pins).",
+      "Do NOT submerge in raw rice."
+    ]
+  },
+  {
+    "slug": "phone-dropped-in-salt-water",
+    "title": "What to Do If You Dropped Your Phone in Salt Water or Sea Ocean",
+    "metaDesc": "Dropped your phone in ocean or salt water? Act immediately. Salt causes rapid corrosive damage. Follow this emergency salvage protocol.",
+    "searchQuery": "dropped phone in salt water",
+    "monthlyVolume": "35,000/mo",
+    "badge": "🌊 Ocean & Salt Water First Aid",
+    "summary": "Salt water is electrically conductive and highly corrosive. Even water-resistant IP68 phones will corrode if salt crystals dry inside speaker meshes.",
+    "steps": [
+      {
+        "title": "Turn Off the Phone Immediately",
+        "detail": "Power down the device immediately to prevent electrolysis and rapid circuit corrosion from dissolved salt ions."
+      },
+      {
+        "title": "Rinse Gently with Fresh Tap Water",
+        "detail": "Counter-intuitively, you MUST gently rinse the outside of the phone and ports under fresh, slow-running tap water for 5 seconds. This washes away corrosive salt brine before it crystallizes."
+      },
+      {
+        "title": "Wipe with Microfiber & Shake Downward",
+        "detail": "Dry thoroughly with a clean towel. Shake the phone downward to expel rinsed water from speaker grilles and charging cavities."
+      },
+      {
+        "title": "Run 165Hz Acoustic Ejector & Dry Near Fan",
+        "detail": "Power on the phone and immediately run the 165Hz Water Eject tone on our tool 3 times, then place the phone near a cool fan for 4 hours."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER let salt water dry on its own (salt crystals permanently destroy speaker voice coils).",
+      "NEVER use high water pressure from a faucet to rinse (pushes water past rubber seals)."
+    ]
+  },
+  {
+    "slug": "how-to-clean-earwax-out-of-airpods",
+    "title": "How to Clean Muffled Earwax & Dirt Out of AirPods & Earbuds",
+    "metaDesc": "Restore quiet or muffled AirPods Pro, Galaxy Buds, and Pixel Buds. How to safely clean earwax, dust, and debris from acoustic speaker grilles.",
+    "searchQuery": "clean earwax out of airpods",
+    "monthlyVolume": "65,000/mo",
+    "badge": "🎧 Earbuds Deep Clean",
+    "summary": "Over time, earwax and skin oils coat the fine acoustic mesh of earbuds, causing one side to sound 50% quieter than the other.",
+    "steps": [
+      {
+        "title": "Remove Silicone Ear Tips",
+        "detail": "Pull off the silicone tips and wash them separately in warm soapy water. Let them dry completely before reattaching."
+      },
+      {
+        "title": "Use a Dry Soft-Bristled Toothbrush",
+        "detail": "Hold the earbud with the black speaker mesh facing DOWNWARD so loosened debris falls out. Gently brush the mesh in circular motions with a clean, dry, soft toothbrush."
+      },
+      {
+        "title": "Dab with Adhesive Putty (Blu-Tack)",
+        "detail": "Press a small piece of clean Blu-Tack or adhesive putty gently against the speaker mesh and pull it away. The putty will lift out micro-wax particles trapped in the holes."
+      },
+      {
+        "title": "Play 850Hz High-Excursion Acoustic Tone",
+        "detail": "Turn volume to max and run our '🎧 Earbuds (850Hz)' mode to vibrate loose any remaining internal residue."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER use alcohol or liquid cleaners directly on the speaker mesh (liquids dissolve wax into the driver).",
+      "NEVER use sharp needles or metal paperclips (tears the acoustic mesh cloth)."
+    ]
+  },
+  {
+    "slug": "phone-dropped-in-water-wont-turn-on",
+    "title": "What to Do If Your Phone Dropped in Water and Won't Turn On",
+    "metaDesc": "Phone won't power on after water damage? Follow this emergency recovery guide to prevent motherboard short-circuits and salvage data.",
+    "searchQuery": "phone dropped in water wont turn on",
+    "monthlyVolume": "45,000/mo",
+    "badge": "🚨 Critical Recovery Protocol",
+    "summary": "If a wet phone shuts down, do NOT try repeatedly pressing the power button or plugging in the charger, as this causes catastrophic short circuits.",
+    "steps": [
+      {
+        "title": "DO NOT Plug in the Charger",
+        "detail": "Plugging in a wet phone sends 5V–20V of direct current through wet motherboard traces, permanently frying the power management IC."
+      },
+      {
+        "title": "Remove SIM Card Tray & Case",
+        "detail": "Eject the SIM card tray. This creates an open ventilation airway for internal vapor to escape."
+      },
+      {
+        "title": "Dry with Silica Gel Packs (Not Rice)",
+        "detail": "Place the phone in a sealed ziplock bag filled with 10–20 packs of silica gel desiccant beads. Silica gel absorbs 40% of its weight in water vapor without creating dust."
+      },
+      {
+        "title": "Leave for a Full 24 to 48 Hours",
+        "detail": "Patience is critical. Allow 24–48 hours for complete internal drying before attempting to power on the phone."
+      }
+    ],
+    "whatNotToDo": [
+      "Do NOT put in the microwave or oven (destroys the battery and causes fire).",
+      "Do NOT shake violently (spreads liquid from outer edges into the central processor shield)."
+    ]
+  }
+]

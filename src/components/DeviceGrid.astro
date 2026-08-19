@@ -1,0 +1,32 @@
+---
+import devices from '../data/devices.json';
+
+const brands = ["Apple", "Samsung", "Google", "Xiaomi", "OnePlus", "Sony"];
+---
+
+<section id="devices" style="margin-top: 4rem;">
+  <div style="text-align: center; margin-bottom: 2.5rem;">
+    <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-subtle); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+      Device-Specific Profiles
+    </div>
+    <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;">Select Your Device for Calibrated Ejection</h2>
+    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem;">Choose your specific smartphone, earbuds, or smartwatch model for tailored frequency resonance and drainage instructions.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
+    {devices.map((dev) => (
+      <a href={`/clean/${dev.slug}`} class="glass-card" style="padding: 1.25rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem; transition: transform 0.2s, border-color 0.2s;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em;">{dev.brand}</span>
+          <span style="font-size: 0.7rem; background: rgba(255, 255, 255, 0.06); padding: 0.2rem 0.5rem; border-radius: 9999px; color: var(--text-dim);">{dev.optimalFreq}Hz</span>
+        </div>
+        <h4 style="font-size: 1rem; color: #ffffff; margin: 0;">{dev.name}</h4>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">{dev.waterRating}</span>
+        <div style="margin-top: auto; padding-top: 0.5rem; display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #38bdf8;">
+          <span>Clean {dev.name}</span>
+          <span>→</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

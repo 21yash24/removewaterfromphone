@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AudioEjector from '../../components/AudioEjector.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import DeviceGrid from '../../components/DeviceGrid.astro';
+import devices from '../../data/devices.json';
+
+export async function getStaticPaths() {
+  return devices.map((device) => ({
+    params: { device: device.slug },
+    props: { device }
+  }));
+}
+
+const { device } = Astro.props;
+
+const pageTitle = `${device.name} Water Eject Sound & Speaker Cleaner (${device.optimalFreq}Hz) | Free`;
+const pageDescription = `How to remove trapped water and fix muffled audio on ${device.name}. Play the calibrated ${device.optimalFreq}Hz frequency wave with synchronized haptic vibration to clear ${device.speakerType}.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={`/clean/${device.slug}`}
+  device={device.name}
+>
+  <div class="container-custom">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
+      <span>/</span>
+      <a href="/#devices" style="color: var(--cyan-neon); text-decoration: none;">Devices</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">{device.name}</span>
+    </nav>
+
+    <!-- Header / Hero -->
+    <div style="text-align: center; max-width: 780px; margin: 0 auto 2.5rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.4rem 1rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 1.25rem;">
+        <span>📱</span>
+        <span>{device.brand} Acoustic Profile & Water Removal</span>
+      </div>
+
+      <h1 style="font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; margin-bottom: 1rem;">
+        {device.name} <span class="gradient-text-cyan">Speaker Water Ejector</span>
+      </h1>
+
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 650px; margin: 0 auto;">
+        Calibrated for <strong>{device.name}</strong> ({device.speakerType}). Generates a <strong>{device.optimalFreq}Hz sonic pulse</strong> to dislodge liquid droplets and restore crystal-clear speaker volume.
+      </p>
+    </div>
+
+    <!-- Master Interactive Tool with Pre-tuned frequency -->
+    <AudioEjector defaultFreq={device.optimalFreq} deviceName={device.name} category={device.category} />
+
+    <!-- Device Specific Physical Drainage Specs -->
+    <div class="glass-card" style="padding: 2rem 1.5rem; max-width: 780px; margin: 3rem auto 0; border: 1px solid var(--border-active);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: #ffffff; display: flex; align-items: center; gap: 0.5rem;">
+        <span>🛠️</span> Specific Drainage Protocol for {device.name}
+      </h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        <div>
+          <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.25rem;">Water Resistance</span>
+          <strong style="color: #ffffff;">{device.waterRating}</strong>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.25rem;">Acoustic Architecture</span>
+          <strong style="color: #ffffff;">{device.speakerType}</strong>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.25rem;">Optimal Frequency</span>
+          <strong style="color: var(--cyan-neon);">{device.optimalFreq} Hz</strong>
+        </div>
+      </div>
+
+      <div style="background: rgba(6, 182, 212, 0.08); border-left: 3px solid var(--cyan-neon); padding: 0.85rem 1rem; border-radius: 0.5rem; font-size: 0.9rem; color: #f8fafc; line-height: 1.5;">
+        <strong>💡 Pro Drainage Tip:</strong> {device.ejectTips}
+      </div>
+    </div>
+
+    <!-- Step-By-Step Emergency Guide -->
+    <HowItWorks />
+
+    <!-- Explore other devices -->
+    <DeviceGrid />
+
+    <!-- FAQ -->
+    <FaqSection />
+  </div>
+</BaseLayout>

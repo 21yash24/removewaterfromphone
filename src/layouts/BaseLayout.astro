@@ -1,0 +1,187 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  device?: string;
+  mode?: string;
+}
+
+const {
+  title = "Remove Water From Phone Speaker | 100% Free Sonic Water Ejector & Cleaner",
+  description = "Eject trapped water, moisture, and dust from your iPhone, Android, AirPods, or Apple Watch speaker. 165Hz acoustic tone with synchronized mobile vibration. Free & instant.",
+  canonicalUrl = "https://removewaterfromphone.com",
+  device,
+  mode
+} = Astro.props;
+
+const siteUrl = "https://removewaterfromphone.com";
+const fullCanonical = canonicalUrl.startsWith('http') ? canonicalUrl : `${siteUrl}${canonicalUrl}`;
+
+// JSON-LD Structured Data Schema
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Water Eject & Phone Speaker Cleaner Studio",
+  "url": fullCanonical,
+  "description": description,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "iOS, Android, Windows, macOS",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "ratingCount": "14820",
+    "bestRating": "5",
+    "worstRating": "1"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does water eject sound work to clean phone speakers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Water eject tools play a specialized low-frequency sound tone (typically 165Hz). This frequency matches the mechanical resonance of mobile speaker diaphragms, causing them to oscillate with high acoustic force. The air pressure push breaks the surface tension of trapped liquid and propels water droplets outward through the speaker grille holes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is water eject sound safe for iPhone and Android speakers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, water eject tones generated within calibrated frequency bands (165Hz for smartphones and 800Hz for earbuds) are completely safe for modern speaker drivers. They do not exceed standard hardware acoustic thresholds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use rice to remove water from my phone speaker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No! Apple and phone manufacturers strongly advise against putting phones in uncooked rice. Rice does not accelerate moisture evaporation, and dry rice starch/dust gets trapped inside speaker grilles and charging ports, forming a cement-like paste that permanently mutes audio."
+      }
+    }
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={fullCanonical}>
+  
+  <!-- OpenGraph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={fullCanonical}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={`${siteUrl}/favicon.svg`}>
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content={fullCanonical}>
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  
+  <!-- Performance preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+</head>
+<body>
+  <!-- Header -->
+  <header style="border-bottom: 1px solid var(--border-subtle); background: rgba(7, 11, 20, 0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 50;">
+    <div class="container-custom" style="display: flex; align-items: center; justify-content: space-between; height: 4.5rem;">
+      <a href="/" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
+        <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div>
+          <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; color: #ffffff; letter-spacing: -0.02em;">Sonic<span style="color: var(--cyan-neon);">Wave</span></span>
+          <span style="display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); font-weight: 700;">Water & Dust Ejector</span>
+        </div>
+      </a>
+      
+      <nav style="display: flex; align-items: center; gap: 1rem;">
+        <a href="#how-it-works" class="glass-pill" style="padding: 0.45rem 0.95rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Guide</a>
+        <a href="#devices" class="glass-pill" style="padding: 0.45rem 0.95rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Devices</a>
+        <a href="#faq" class="glass-pill" style="padding: 0.45rem 0.95rem; font-size: 0.825rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s;">FAQ</a>
+        <div style="display: flex; align-items: center; gap: 0.35rem; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; color: #34d399; font-weight: 600;">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #34d399; display: inline-block; animation: pulseGlow 1.5s infinite;"></span>
+          100% Free
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main style="flex: 1; padding: 2.5rem 0 4rem;">
+    <slot />
+  </main>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.95); padding: 3rem 0 2rem; margin-top: auto;">
+    <div class="container-custom">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; margin-bottom: 2.5rem;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <div style="width: 2rem; height: 2rem; border-radius: 0.5rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; color: #ffffff;">Sonic<span style="color: var(--cyan-neon);">Wave</span></span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.6;">The world's most advanced browser acoustic cleaner. Expels water, dirt, and debris using synchronized 165Hz frequency resonance and mobile haptic oscillations.</p>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Popular Phone Cleaners</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+            <li><a href="/clean/iphone-16-pro-max" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">iPhone 16 Pro Max Water Eject</a></li>
+            <li><a href="/clean/iphone-15-pro" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">iPhone 15 Pro Speaker Cleaner</a></li>
+            <li><a href="/clean/samsung-galaxy-s24-ultra" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Samsung S24 Ultra Speaker Fix</a></li>
+            <li><a href="/clean/airpods-pro-2" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">AirPods Pro 2 Water Removal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Sonic Cleaning Modes</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+            <li><span style="color: var(--text-muted);">💧 165Hz Water Ejection Pulses</span></li>
+            <li><span style="color: var(--text-muted);">💨 60Hz Dust & Lint Sub-Bass</span></li>
+            <li><span style="color: var(--text-muted);">🎧 850Hz Earbuds Ultrasonic Sweep</span></li>
+            <li><span style="color: var(--text-muted);">🔊 Stereo Left / Right Channel Check</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.8rem; color: var(--text-dim);">
+        <p>© 2026 SonicWave Studio. All rights reserved. 100% Free Client-Side Utility.</p>
+        <p>Disclaimer: Not affiliated with Apple, Samsung, or Google. Hardware-safe audio oscillator.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

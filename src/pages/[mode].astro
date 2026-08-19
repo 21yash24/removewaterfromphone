@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AudioEjector from '../components/AudioEjector.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import DeviceGrid from '../components/DeviceGrid.astro';
+
+export async function getStaticPaths() {
+  return [
+    {
+      params: { mode: 'water-eject' },
+      props: {
+        title: 'Water Eject Sound 165Hz | Remove Liquid from Phone Speaker',
+        desc: 'Play the 165Hz water ejection frequency tone to rapidly blast water and moisture out of your phone or smartwatch speaker. Free & instant.',
+        freq: 165,
+        badge: '💧 Water Ejection Mode',
+        heading: 'Water Eject Sound (165Hz Sonic Pulse)'
+      }
+    },
+    {
+      params: { mode: 'dust-cleaner' },
+      props: {
+        title: 'Phone Speaker Dust Cleaner Sound (60Hz Sub-Bass Rumble) | Free',
+        desc: 'Dislodge trapped dust, pocket lint, and dirt from your smartphone speaker grille using 60Hz low-frequency sub-bass sonic vibrations.',
+        freq: 60,
+        badge: '💨 Dust & Lint Shaker',
+        heading: 'Speaker Dust Cleaner Sound (60Hz Sub-Bass)'
+      }
+    },
+    {
+      params: { mode: 'earbuds-cleaner' },
+      props: {
+        title: 'AirPods & Earbuds Water Eject (850Hz High-Frequency) | Free',
+        desc: 'Eject water and clear muffled sound from AirPods Pro, Galaxy Buds, and Pixel Buds using calibrated 850Hz high-frequency acoustic waves.',
+        freq: 850,
+        badge: '🎧 Earbuds & AirPods Mode',
+        heading: 'AirPods & Earbuds Water Eject (850Hz)'
+      }
+    },
+    {
+      params: { mode: 'speaker-test' },
+      props: {
+        title: 'Left & Right Stereo Speaker Test Online | Free Audio Checker',
+        desc: 'Test your phone, headphones, or laptop Left and Right stereo speaker channels to verify volume balance and audio clarity.',
+        freq: 440,
+        badge: '🔊 Stereo Balance Checker',
+        heading: 'Left & Right Stereo Speaker Channel Test'
+      }
+    }
+  ];
+}
+
+const { title, desc, freq, badge, heading } = Astro.props;
+const { mode } = Astro.params;
+---
+
+<BaseLayout
+  title={title}
+  description={desc}
+  canonicalUrl={`/${mode}`}
+>
+  <div class="container-custom">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">{heading}</span>
+    </nav>
+
+    <!-- Hero -->
+    <div style="text-align: center; max-width: 780px; margin: 0 auto 2.5rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.4rem 1rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 1.25rem;">
+        <span>{badge}</span>
+      </div>
+
+      <h1 style="font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.1; margin-bottom: 1rem;">
+        {heading}
+      </h1>
+
+      <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; max-width: 620px; margin: 0 auto;">
+        {desc}
+      </p>
+    </div>
+
+    <!-- Master Interactive Tool -->
+    <AudioEjector defaultFreq={freq} />
+
+    <!-- Step-By-Step Emergency First Aid -->
+    <HowItWorks />
+
+    <!-- Device Specific Directory Grid (pSEO) -->
+    <DeviceGrid />
+
+    <!-- FAQ Accordion -->
+    <FaqSection />
+  </div>
+</BaseLayout>

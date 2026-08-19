@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AudioEjector from '../../components/AudioEjector.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import DeviceGrid from '../../components/DeviceGrid.astro';
+import guides from '../../data/guides.json';
+
+export async function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide }
+  }));
+}
+
+const { guide } = Astro.props;
+---
+
+<BaseLayout
+  title={`${guide.title} | 100% Free Guide`}
+  description={guide.metaDesc}
+  canonicalUrl={`/guide/${guide.slug}`}
+>
+  <div class="container-custom">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
+      <span>/</span>
+      <a href="/#guides" style="color: var(--cyan-neon); text-decoration: none;">Guides</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">{guide.title}</span>
+    </nav>
+
+    <!-- Header / Hero -->
+    <div style="text-align: center; max-width: 820px; margin: 0 auto 2.5rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.4rem 1rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 1.25rem;">
+        <span>{guide.badge}</span>
+      </div>
+
+      <h1 style="font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; margin-bottom: 1rem;">
+        {guide.title}
+      </h1>
+
+      <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; max-width: 680px; margin: 0 auto;">
+        {guide.summary}
+      </p>
+    </div>
+
+    <!-- Step-by-Step Interactive Protocol -->
+    <div style="max-width: 820px; margin: 0 auto 3.5rem; display: flex; flex-direction: column; gap: 1.5rem;">
+      {guide.steps.map((step, idx) => (
+        <div class="glass-card" style="padding: 1.75rem 1.5rem; display: flex; gap: 1.25rem; align-items: flex-start;">
+          <div style="width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; color: #ffffff; flex-shrink: 0; box-shadow: 0 0 16px rgba(6, 182, 212, 0.35);">
+            {idx + 1}
+          </div>
+          <div>
+            <h3 style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.4rem;">{step.title}</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">{step.detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Interactive Speaker Cleaner Companion Tool -->
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-subtle); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; margin-bottom: 0.75rem;">
+        Companion Tool
+      </div>
+      <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.5rem;">Eject Speaker Moisture While Drying</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 550px; margin: 0 auto 1.5rem;">Run the acoustic cleaner tone to ensure internal speaker membranes do not retain moisture while drying.</p>
+    </div>
+
+    <AudioEjector />
+
+    <!-- Danger Warning Box -->
+    <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 1.25rem; padding: 2rem 1.75rem; max-width: 820px; margin: 3.5rem auto 0;">
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+        <span style="font-size: 1.5rem;">⚠️</span>
+        <h3 style="font-size: 1.2rem; color: #f87171;">Critical Precautions For This Issue</h3>
+      </div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; color: var(--text-muted);">
+        {guide.whatNotToDo.map((warn) => (
+          <li style="display: flex; gap: 0.5rem; align-items: flex-start;">
+            <span style="color: #f87171; flex-shrink: 0;">❌</span>
+            <span>{warn}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Device directory -->
+    <DeviceGrid />
+
+    <!-- FAQ -->
+    <FaqSection />
+  </div>
+</BaseLayout>
