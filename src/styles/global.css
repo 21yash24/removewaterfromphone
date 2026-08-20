@@ -46,7 +46,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -59,7 +59,7 @@ body {
     radial-gradient(circle at 10% 40%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
     radial-gradient(circle at 90% 75%, rgba(168, 85, 247, 0.12) 0%, transparent 45%);
   background-attachment: fixed;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html.light body {
