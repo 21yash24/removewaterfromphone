@@ -8,10 +8,10 @@
       <span>⏱️ Scientific Algorithm</span>
       <span>• Liquid Damage Estimator</span>
     </div>
-    <h3 style="font-size: 1.5rem; font-weight: 800; color: #ffffff; margin-bottom: 0.35rem;">
+    <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.35rem;">
       Phone Drying Time &amp; Risk Calculator
-    </h3>
-    <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 500px; margin: 0 auto;">
+    </h2>
+    <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 500px; margin: 0 auto; line-height: 1.5;">
       Calculate the exact required drying duration and chemical corrosion risk based on liquid type and exposure depth.
     </p>
   </div>
@@ -21,10 +21,10 @@
     
     <!-- 1. Liquid Type -->
     <div>
-      <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.4rem;">
+      <label for="calc-liquid" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
         1. Liquid Type
       </label>
-      <select id="calc-liquid" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
+      <select id="calc-liquid" aria-label="Select Liquid Type" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
         <option value="fresh" selected>💧 Fresh Water / Rain / Shower</option>
         <option value="toilet">🚽 Toilet Water / Pool Chlorine</option>
         <option value="salt">🌊 Salt Water / Ocean / Sea</option>
@@ -35,10 +35,10 @@
 
     <!-- 2. Exposure Depth / Duration -->
     <div>
-      <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.4rem;">
+      <label for="calc-exposure" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
         2. Exposure Severity
       </label>
-      <select id="calc-exposure" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
+      <select id="calc-exposure" aria-label="Select Exposure Severity" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
         <option value="splash" selected>💦 Surface Splash / Rain (&lt; 5s)</option>
         <option value="brief">🤿 Shallow Submersion (&lt; 15s)</option>
         <option value="deep">⚓ Deep / Prolonged (&gt; 30s)</option>
@@ -47,10 +47,10 @@
 
     <!-- 3. Hardware Rating -->
     <div>
-      <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.4rem;">
+      <label for="calc-rating" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
         3. Device Rating
       </label>
-      <select id="calc-rating" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
+      <select id="calc-rating" aria-label="Select Device Water Resistance Rating" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
         <option value="ip68" selected>📱 IP68 (iPhone 12-16 / Galaxy S21-S24)</option>
         <option value="ip67">📱 IP67 / Older Water Resistant</option>
         <option value="none">⚠️ Non-Rated or Cracked Screen</option>

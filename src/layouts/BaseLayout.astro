@@ -304,13 +304,13 @@ const webSiteSchema = {
     <div class="container-custom">
       <!-- Global Languages Bar -->
       <div class="glass-card" style="border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
-        <span style="font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); display: flex; align-items: center; gap: 0.35rem;">
+        <span style="font-size: 0.82rem; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 0.35rem;">
           <span>🌐</span> Global Editions:
         </span>
         <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.8rem;">
-          <a href="/" class="card-heading" style="text-decoration: none; font-weight: 700;">🇺🇸 English</a>
+          <a href="/" class="card-heading" style="text-decoration: none; font-weight: 700; color: #ffffff;">🇺🇸 English</a>
           {languages.map(l => (
-            <a href={`/${l.code}`} style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">
+            <a href={`/${l.code}`} style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;">
               {l.flag} {l.name}
             </a>
           ))}
@@ -321,55 +321,55 @@ const webSiteSchema = {
         <div>
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
             <img src="/favicon.svg" alt="RemoveWaterFromPhone" width="20" height="20" style="display: block;" />
-            <span class="card-heading" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem;">RemoveWaterFromPhone</span>
+            <span class="card-heading" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #ffffff;">RemoveWaterFromPhone</span>
           </div>
-          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">The 100% free browser-based acoustic water ejector. Safely clears moisture and dust using calibrated 165Hz sound waves and mobile vibration.</p>
+          <p style="color: #cbd5e1; font-size: 0.85rem; line-height: 1.5;">The 100% free browser-based acoustic water ejector. Safely clears moisture and dust using calibrated 165Hz sound waves and mobile vibration.</p>
         </div>
 
         <div>
-          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Emergency Guides</div>
+          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #ffffff;">Emergency Guides</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;">
-            <li><a href="/remove-water-from-airpods" style="color: var(--cyan-neon); font-weight: 700; text-decoration: none; display: inline-block; padding: 0.35rem 0;">🎧 AirPods & Earbuds Eject</a></li>
+            <li><a href="/remove-water-from-airpods" style="color: #38bdf8; font-weight: 700; text-decoration: none; display: inline-block; padding: 0.35rem 0;">🎧 AirPods &amp; Earbuds Eject</a></li>
             <li><a href="/drying-time-calculator" style="color: #34d399; font-weight: 700; text-decoration: none; display: inline-block; padding: 0.35rem 0;">⏱️ Drying Time Calculator</a></li>
             <li><a href="/speaker-test" style="color: #60a5fa; font-weight: 700; text-decoration: none; display: inline-block; padding: 0.35rem 0;">🔊 Speaker Sound Diagnostics</a></li>
-            <li><a href="/guide/how-to-get-water-out-of-charging-port" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Water in Charging Port</a></li>
-            <li><a href="/guide/iphone-water-eject-shortcut" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone Water Eject Shortcut</a></li>
-            <li><a href="/guide/samsung-clear-speaker-setting" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Samsung & Xiaomi Clear Speaker</a></li>
-            <li><a href="/guide/dropped-phone-in-beer-or-soda" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Spilled Beer / Soda / Coffee</a></li>
-            <li><a href="/guide/phone-in-washing-machine" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Phone in Washing Machine</a></li>
-            <li><a href="/guide/fix-muffled-phone-speaker" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Fix Muffled Speaker</a></li>
-            <li><a href="/guide/liquid-detected-in-lightning-connector" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone Liquid Detected</a></li>
-            <li><a href="/guide/samsung-speaker-not-working-after-water" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Samsung Speaker Fix</a></li>
-            <li><a href="/guide/how-to-fix-water-in-phone-microphone" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Water in Microphone</a></li>
-            <li><a href="/guide/water-condensation-inside-phone-camera-lens" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Fog in Camera Lens</a></li>
-            <li><a href="/guide/phone-dropped-in-salt-water" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Salt Water Emergency</a></li>
+            <li><a href="/guide/how-to-get-water-out-of-charging-port" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Water in Charging Port</a></li>
+            <li><a href="/guide/iphone-water-eject-shortcut" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone Water Eject Shortcut</a></li>
+            <li><a href="/guide/samsung-clear-speaker-setting" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Samsung &amp; Xiaomi Clear Speaker</a></li>
+            <li><a href="/guide/dropped-phone-in-beer-or-soda" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Spilled Beer / Soda / Coffee</a></li>
+            <li><a href="/guide/phone-in-washing-machine" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Phone in Washing Machine</a></li>
+            <li><a href="/guide/fix-muffled-phone-speaker" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Fix Muffled Speaker</a></li>
+            <li><a href="/guide/liquid-detected-in-lightning-connector" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone Liquid Detected</a></li>
+            <li><a href="/guide/samsung-speaker-not-working-after-water" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Samsung Speaker Fix</a></li>
+            <li><a href="/guide/how-to-fix-water-in-phone-microphone" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Water in Microphone</a></li>
+            <li><a href="/guide/water-condensation-inside-phone-camera-lens" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Fog in Camera Lens</a></li>
+            <li><a href="/guide/phone-dropped-in-salt-water" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Salt Water Emergency</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Top Devices</div>
+          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #ffffff;">Top Devices</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;">
-            <li><a href="/clean/iphone-16-pro-max" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone 16 Pro Max</a></li>
-            <li><a href="/clean/iphone-15-pro" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone 15 Pro</a></li>
-            <li><a href="/clean/samsung-galaxy-s24-ultra" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Samsung S24 Ultra</a></li>
-            <li><a href="/clean/redmi-note-13-pro-plus" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Redmi Note 13 Pro+</a></li>
-            <li><a href="/clean/airpods-pro-2" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">AirPods Pro 2</a></li>
+            <li><a href="/clean/iphone-16-pro-max" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone 16 Pro Max</a></li>
+            <li><a href="/clean/iphone-15-pro" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">iPhone 15 Pro</a></li>
+            <li><a href="/clean/samsung-galaxy-s24-ultra" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Samsung S24 Ultra</a></li>
+            <li><a href="/clean/redmi-note-13-pro-plus" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Redmi Note 13 Pro+</a></li>
+            <li><a href="/clean/airpods-pro-2" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">AirPods Pro 2</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Legal & Contact</div>
+          <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #ffffff;">Legal &amp; Contact</div>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;">
-            <li><a href="/about" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">About Us</a></li>
-            <li><a href="/contact" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Contact & Feedback</a></li>
-            <li><a href="/privacy-policy" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Privacy Policy</a></li>
-            <li><a href="/terms-of-service" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Terms of Service</a></li>
-            <li><a href="/disclaimer" style="color: var(--text-muted); text-decoration: none; display: inline-block; padding: 0.35rem 0;">Disclaimer</a></li>
+            <li><a href="/about" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">About Us</a></li>
+            <li><a href="/contact" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Contact &amp; Feedback</a></li>
+            <li><a href="/privacy-policy" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Privacy Policy</a></li>
+            <li><a href="/terms-of-service" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Terms of Service</a></li>
+            <li><a href="/disclaimer" style="color: #cbd5e1; text-decoration: none; display: inline-block; padding: 0.35rem 0;">Disclaimer</a></li>
           </ul>
         </div>
       </div>
 
-      <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.75rem; color: var(--text-dim);">
+      <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.78rem; color: #94a3b8;">
         <p>© 2026 RemoveWaterFromPhone.com. All rights reserved.</p>
         <p>100% Free Hardware-Safe Frequency Oscillator.</p>
       </div>

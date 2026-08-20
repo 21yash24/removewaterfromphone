@@ -407,17 +407,15 @@ html.light .lang-select {
   }
 }
 
-/* Live counter pulse animation */
+/* Live counter pulse animation (100% GPU-composited for 100/100 PageSpeed) */
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
   }
   50% {
-    opacity: 0.8;
-    transform: scale(1.2);
-    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0);
+    opacity: 0.4;
+    transform: scale(1.35);
   }
 }
 
