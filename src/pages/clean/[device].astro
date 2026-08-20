@@ -6,6 +6,7 @@ import FaqSection from '../../components/FaqSection.astro';
 import RelatedDevices from '../../components/RelatedDevices.astro';
 import DeviceGrid from '../../components/DeviceGrid.astro';
 import devices from '../../data/devices.json';
+import { getDeviceSpecificGuidance } from '../../data/deviceGuidance';
 
 export async function getStaticPaths() {
   return devices.map((device) => ({
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { device } = Astro.props;
+const guidance = getDeviceSpecificGuidance(device);
 
 const pageTitle = `${device.name} Water Eject Sound & Speaker Cleaner (${device.optimalFreq}Hz) | Free`;
 const pageDescription = `How to remove trapped water and fix muffled audio on ${device.name}. Play the calibrated ${device.optimalFreq}Hz frequency wave with synchronized haptic vibration to clear ${device.speakerType}.`;
@@ -50,17 +52,53 @@ const pageDescription = `How to remove trapped water and fix muffled audio on ${
       </h1>
 
       <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 650px; margin: 0 auto;">
-        Calibrated for <strong>{device.name}</strong> ({device.speakerType}). Generates a <strong>{device.optimalFreq}Hz sonic pulse</strong> to dislodge liquid droplets and restore crystal-clear speaker volume.
+        Calibrated for <strong>{device.name}</strong> ({device.speakerType}). Generates a <strong>{device.optimalFreq}Hz sonic pulse</strong> designed to help dislodge liquid droplets and restore speaker volume.
       </p>
     </div>
 
     <!-- Master Interactive Tool with Pre-tuned frequency -->
     <AudioEjector defaultFreq={device.optimalFreq} deviceName={device.name} category={device.category} />
 
-    <!-- Device Specific Physical Drainage Specs -->
-    <div class="glass-card" style="padding: 2rem 1.5rem; max-width: 780px; margin: 3rem auto 0; border: 1px solid var(--border-active);">
+    <!-- Unique Device-Specific Acoustic Guidance & Physics Analysis -->
+    <div class="glass-card" style="padding: 2.25rem 1.75rem; max-width: 780px; margin: 3rem auto 0; border: 1px solid var(--border-active);">
+      <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
+        <span style="font-size: 1.5rem;">🔬</span>
+        <h2 style="font-size: 1.35rem; color: #ffffff; margin: 0;">{guidance.heading}</h2>
+      </div>
+
+      <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;">
+        {guidance.overview}
+      </p>
+
+      <p style="font-size: 0.925rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
+        {guidance.architectureDetails}
+      </p>
+
+      <!-- Step-by-step Physical Positioning for this exact device -->
+      <h3 style="font-size: 1.1rem; color: var(--cyan-neon); margin-bottom: 0.75rem;">
+        📐 Physical Handling & Positioning Steps
+      </h3>
+      <ol style="margin-left: 1.25rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+        {guidance.drainageSteps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+
+      <!-- Precautions Box -->
+      <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 0.75rem; padding: 1rem 1.25rem;">
+        <strong style="color: #f87171; display: block; font-size: 0.9rem; margin-bottom: 0.5rem;">⚠️ Important Device Precautions:</strong>
+        <ul style="margin-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--text-muted);">
+          {guidance.precautions.map((prec) => (
+            <li>{prec}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Device Specific Physical Drainage Specs Table -->
+    <div class="glass-card" style="padding: 2rem 1.5rem; max-width: 780px; margin: 2rem auto 0; border: 1px solid var(--border-subtle);">
       <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: #ffffff; display: flex; align-items: center; gap: 0.5rem;">
-        <span>🛠️</span> Specific Drainage Protocol for {device.name}
+        <span>🛠️</span> Technical Specs for {device.name}
       </h3>
       
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem;">
@@ -120,6 +158,9 @@ const pageDescription = `How to remove trapped water and fix muffled audio on ${
             <a href="/remove-water-from-airpods" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
               🌊 Dedicated 850Hz Earbuds Ejector →
             </a>
+            <a href="/drying-time-calculator" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              ⏱️ Earbud Drying Time Calculator →
+            </a>
           </>
         ) : (
           <>
@@ -128,6 +169,12 @@ const pageDescription = `How to remove trapped water and fix muffled audio on ${
             </a>
             <a href="/guide/fix-muffled-phone-speaker" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
               🔊 Fix Distorted/Muffled Speaker →
+            </a>
+            <a href="/drying-time-calculator" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              ⏱️ Safe Phone Drying Time Calculator →
+            </a>
+            <a href="/speaker-test" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
+              🎵 Stereo L/R Sound Quality Check →
             </a>
           </>
         )}

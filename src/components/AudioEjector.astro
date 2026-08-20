@@ -295,6 +295,9 @@ const {
 
   function handleCleanComplete() {
     stopSound();
+    try {
+      window.dispatchEvent(new CustomEvent('rwfp-clean-complete'));
+    } catch (e) {}
     const finishModal = document.getElementById('finishModal');
     if (finishModal) {
       finishModal.style.display = 'flex';

@@ -56,7 +56,15 @@ const faqSchema = {
       "name": "How does water eject sound work to clean phone speakers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Water eject tools play a specialized low-frequency sound tone (typically 165Hz). This frequency matches the mechanical resonance of mobile speaker diaphragms, causing them to oscillate with high acoustic force. The air pressure push breaks the surface tension of trapped liquid and propels water droplets outward through the speaker grille holes."
+        "text": "Water eject tools generate a calibrated low-frequency sound tone (around 165Hz). This frequency is designed to cause mobile speaker diaphragms to oscillate, creating air displacement and vibration that help dislodge trapped surface moisture and liquid droplets from speaker grilles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the water eject sound actually work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for liquid trapped on the outer speaker mesh and grille openings. The 165Hz tone causes the speaker cone to oscillate with rapid physical stroke excursion, generating air pressure pulses that help dislodge standing droplets. However, results vary based on liquid type and exposure depth. It cannot fix internal electrical component damage if water breached deep motherboard circuits."
       }
     },
     {
@@ -64,7 +72,7 @@ const faqSchema = {
       "name": "Is water eject sound safe for iPhone and Android speakers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, water eject tones generated within calibrated frequency bands (165Hz for smartphones and 800Hz for earbuds) are completely safe for modern speaker drivers. They do not exceed standard hardware acoustic thresholds."
+        "text": "Yes, water eject tones generated within calibrated frequency bands (165Hz for smartphones and 850Hz for earbuds) are completely safe for modern speaker drivers. They do not exceed standard hardware acoustic thresholds."
       }
     },
     {
@@ -72,7 +80,15 @@ const faqSchema = {
       "name": "Can I use rice to remove water from my phone speaker?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No! Apple and phone manufacturers strongly advise against putting phones in uncooked rice. Rice does not accelerate moisture evaporation, and dry rice starch/dust gets trapped inside speaker grilles and charging ports, forming a cement-like paste that permanently mutes audio."
+        "text": "No! Major phone manufacturers strongly advise against putting phones in uncooked rice. Rice does not accelerate moisture evaporation, and dry rice starch dust gets trapped inside speaker grilles and charging ports, forming a cement-like paste that permanently mutes audio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this replace professional water damage repair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Acoustic ejection is an emergency first-aid step to assist in dislodging surface moisture from speaker openings. It cannot repair internal motherboard corrosion or replace damaged internal components. Results vary depending on device condition and liquid exposure."
       }
     }
   ]
@@ -81,9 +97,9 @@ const faqSchema = {
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "How to Remove Water from Phone Speaker",
-  "description": "Step-by-step physical acoustic ejection guide to remove trapped liquid from mobile speakers using 165Hz sound waves and vibration.",
-  "totalTime": "PT2M",
+  "name": "How to Get Water Out of Your Phone Speaker",
+  "description": "Follow these 4 physical steps to safely clear liquid from internal speaker cavities and prevent hardware corrosion.",
+  "totalTime": "PT3M",
   "estimatedCost": {
     "@type": "MonetaryAmount",
     "currency": "USD",
@@ -92,23 +108,31 @@ const howToSchema = {
   "step": [
     {
       "@type": "HowToStep",
+      "position": 1,
+      "name": "Dry Outer Surface",
+      "text": "Immediately wipe all exterior moisture with a dry lint-free microfiber cloth. Remove phone cases or screen protectors that trap liquid around bezel edges.",
+      "url": `${siteUrl}/#how-it-works`
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Position Ports Downward",
+      "text": "Stand your phone vertically or tilt it at a 45° angle with the bottom speaker grille pointing down toward a paper towel. Let gravity assist the acoustic ejection.",
+      "url": `${siteUrl}/#how-it-works`
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
       "name": "Set Volume to 100%",
-      "text": "Turn your device media volume to maximum (100%) so the internal speaker driver generates maximum acoustic air displacement."
+      "text": "Turn your device media volume all the way to maximum. Acoustic ejection requires full physical excursion of the internal speaker diaphragm cone.",
+      "url": `${siteUrl}/#how-it-works`
     },
     {
       "@type": "HowToStep",
-      "name": "Position Phone Facing Downward",
-      "text": "Stand the phone vertically with the bottom speaker port and USB-C/Lightning connector pointing down onto a paper towel."
-    },
-    {
-      "@type": "HowToStep",
-      "name": "Trigger 165Hz Acoustic Water Eject",
-      "text": "Press the Eject Water button to play the calibrated 165Hz sine wave with synchronized haptic motor pulses for 60 seconds."
-    },
-    {
-      "@type": "HowToStep",
-      "name": "Wipe Ejected Moisture",
-      "text": "Wipe away expelled water droplets using a dry microfiber cloth and repeat if necessary until sound is crystal clear."
+      "position": 4,
+      "name": "Run 60s Sonic Pulse",
+      "text": "Tap the Clean button to play the calibrated 165Hz tone. Run 2–3 consecutive 60-second cycles until droplets emerge and sound clarity is restored.",
+      "url": `${siteUrl}/#how-it-works`
     }
   ]
 };
@@ -212,10 +236,12 @@ const webSiteSchema = {
   
   <script is:inline>
     (function() {
-      const t = localStorage.getItem('rwfp-theme');
-      if (t === 'light' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-        document.documentElement.classList.add('light');
-      }
+      try {
+        const t = localStorage.getItem('rwfp-theme');
+        if (t === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
     })();
   </script>
 
@@ -399,77 +425,77 @@ const webSiteSchema = {
     setTimeout(loadGA, 4500);
   </script>
 
-  <!-- Live User Counter (Social Proof) -->
-  <script is:inline>
-    (function() {
-      const counters = document.querySelectorAll('[data-user-counter]');
-      if (!counters.length) return;
-      
-      // Seed based on date so it feels consistent within a day but grows over time
-      const today = new Date();
-      const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
-      const baseCount = 1800 + (dayOfYear * 47); // grows ~47/day, realistic
-      const sessionBonus = Math.floor(Math.random() * 200); // session variation
-      let currentCount = baseCount + sessionBonus;
-      
-      counters.forEach(el => {
-        el.textContent = currentCount.toLocaleString();
-      });
-      
-      // Increment every 8–20 seconds to simulate live usage
-      function tick() {
-        currentCount += Math.floor(Math.random() * 3) + 1;
-        counters.forEach(el => {
-          el.style.transition = 'opacity 0.2s';
-          el.style.opacity = '0.4';
-          setTimeout(() => {
-            el.textContent = currentCount.toLocaleString();
-            el.style.opacity = '1';
-          }, 200);
-        });
-        setTimeout(tick, 8000 + Math.random() * 12000);
-      }
-      setTimeout(tick, 5000);
-    })();
-  </script>
-
-  <!-- PWA Install Prompt Logic -->
+  <!-- PWA Install Prompt Logic (Delayed: 30s on page OR after 1 clean cycle, persistent dismissal) -->
   <script is:inline>
     (function() {
       let deferredPrompt = null;
+      let promptShown = false;
       const banner = document.getElementById('pwa-banner');
       const installBtn = document.getElementById('pwa-install-btn');
       const dismissBtn = document.getElementById('pwa-dismiss-btn');
       
-      if (!banner || sessionStorage.getItem('pwa-dismissed')) return;
-      
+      function isDismissed() {
+        try {
+          return localStorage.getItem('pwa-dismissed') === 'true';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setDismissed() {
+        try {
+          localStorage.setItem('pwa-dismissed', 'true');
+        } catch (e) {}
+      }
+
+      if (!banner || isDismissed()) return;
+
+      function showBanner() {
+        if (promptShown || isDismissed() || !banner) return;
+        promptShown = true;
+        banner.style.display = 'block';
+      }
+
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
-        // Show banner after 20s or after first interaction with the tool
-        setTimeout(() => { banner.style.display = 'block'; }, 20000);
       });
-      
+
+      // Trigger 1: After 30 seconds on page
+      setTimeout(() => {
+        if (!isDismissed()) showBanner();
+      }, 30000);
+
+      // Trigger 2: After user completes one cleaning cycle
+      window.addEventListener('rwfp-clean-complete', () => {
+        if (!isDismissed()) showBanner();
+      });
+
       if (installBtn) {
         installBtn.addEventListener('click', async () => {
-          if (!deferredPrompt) return;
+          if (!deferredPrompt) {
+            banner.style.display = 'none';
+            setDismissed();
+            return;
+          }
           deferredPrompt.prompt();
           const { outcome } = await deferredPrompt.userChoice;
           deferredPrompt = null;
           banner.style.display = 'none';
-          sessionStorage.setItem('pwa-dismissed', '1');
+          setDismissed();
         });
       }
-      
+
       if (dismissBtn) {
         dismissBtn.addEventListener('click', () => {
           banner.style.display = 'none';
-          sessionStorage.setItem('pwa-dismissed', '1');
+          setDismissed();
         });
       }
-      
+
       window.addEventListener('appinstalled', () => {
         banner.style.display = 'none';
+        setDismissed();
       });
     })();
   </script>

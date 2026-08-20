@@ -13,6 +13,26 @@ export async function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
+
+const guideHowToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": guide.title,
+  "description": guide.metaDesc || guide.summary,
+  "totalTime": "PT5M",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "0"
+  },
+  "step": guide.steps.map((step, idx) => ({
+    "@type": "HowToStep",
+    "position": idx + 1,
+    "name": step.title,
+    "text": step.detail,
+    "url": `https://removewaterfromphone.com/guide/${guide.slug}`
+  }))
+};
 ---
 
 <BaseLayout
@@ -20,6 +40,7 @@ const { guide } = Astro.props;
   description={guide.metaDesc}
   canonicalUrl={`/guide/${guide.slug}`}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(guideHowToSchema)}></script>
   <div class="container-custom">
     <!-- Breadcrumbs -->
     <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
@@ -131,6 +152,25 @@ const { guide } = Astro.props;
             </div>
           </a>
         ))}
+      </div>
+    </div>
+
+    <!-- Quick Device Specific Cleaning Links -->
+    <div class="glass-card" style="padding: 1.75rem; max-width: 820px; margin: 2.5rem auto 0; border: 1px solid var(--border-subtle); border-radius: 1rem;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+        <span>📱</span> Calibrated Drainage Profiles for Top Models
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Need exact frequency calibration and physical port handling steps for your specific model?
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <a href="/clean/iphone-16-pro-max" class="glass-pill" style="font-size: 0.8rem; text-decoration: none; color: var(--text-main); padding: 0.4rem 0.75rem;">iPhone 16 Pro Max (165Hz)</a>
+        <a href="/clean/iphone-15-pro" class="glass-pill" style="font-size: 0.8rem; text-decoration: none; color: var(--text-main); padding: 0.4rem 0.75rem;">iPhone 15 Pro (165Hz)</a>
+        <a href="/clean/samsung-galaxy-s24-ultra" class="glass-pill" style="font-size: 0.8rem; text-decoration: none; color: var(--text-main); padding: 0.4rem 0.75rem;">Galaxy S24 Ultra (165Hz)</a>
+        <a href="/clean/airpods-pro-2" class="glass-pill" style="font-size: 0.8rem; text-decoration: none; color: var(--text-main); padding: 0.4rem 0.75rem;">AirPods Pro 2 (850Hz)</a>
+        <a href="/clean/google-pixel-9-pro-xl" class="glass-pill" style="font-size: 0.8rem; text-decoration: none; color: var(--text-main); padding: 0.4rem 0.75rem;">Pixel 9 Pro XL (165Hz)</a>
+        <a href="/clean/apple-watch-ultra-2" class="glass-pill" style="font-size: 0.8rem; text-decoration: none; color: var(--text-main); padding: 0.4rem 0.75rem;">Apple Watch Ultra 2 (165Hz)</a>
+        <a href="/clean/samsung-galaxy-z-fold-6" class="glass-pill" style="font-size: 0.8rem; text-decoration: none; color: var(--text-main); padding: 0.4rem 0.75rem;">Galaxy Z Fold 6 (165Hz)</a>
       </div>
     </div>
 

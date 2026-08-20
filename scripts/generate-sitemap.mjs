@@ -16,11 +16,13 @@ const core = [
   { url: '/dust-cleaner', p: '0.8', f: 'weekly' },
   { url: '/earbuds-cleaner', p: '0.8', f: 'weekly' },
   { url: '/speaker-test', p: '0.8', f: 'weekly' },
+  { url: '/drying-time-calculator', p: '0.9', f: 'weekly' },
   { url: '/how-to-remove-water-from-phone', p: '0.95', f: 'weekly' },
   { url: '/water-eject-sound', p: '0.95', f: 'weekly' },
   { url: '/phone-speaker-cleaner', p: '0.95', f: 'weekly' },
   { url: '/fix-my-speakers', p: '0.95', f: 'weekly' },
   { url: '/vibrate-to-remove-water-from-phone', p: '0.9', f: 'weekly' },
+  { url: '/remove-water-from-airpods', p: '0.9', f: 'weekly' },
   { url: '/about', p: '0.7', f: 'monthly' },
   { url: '/contact', p: '0.7', f: 'monthly' },
   { url: '/privacy-policy', p: '0.5', f: 'monthly' },
@@ -49,5 +51,6 @@ devices.forEach(d => {
 
 xml += `</urlset>\n`;
 
+fs.writeFileSync('public/sitemap.xml', xml);
 fs.writeFileSync('public/sitemap-index.xml', xml);
-console.log(`Generated sitemap with ${core.length + languages.length + guides.length + devices.length} URLs!`);
+console.log(`Generated sitemaps (sitemap.xml and sitemap-index.xml) with ${core.length + languages.length + guides.length + devices.length} URLs!`);

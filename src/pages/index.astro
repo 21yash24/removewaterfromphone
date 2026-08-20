@@ -26,14 +26,14 @@ import guides from '../data/guides.json';
       </h1>
 
       <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; max-width: 560px; margin: 0 auto 0.75rem;">
-        Play the calibrated <strong>165Hz sonic tone</strong> to push trapped moisture out of your speaker grille with sound pressure and vibration.
+        Play the calibrated <strong>165Hz sonic tone</strong> designed to help push trapped moisture out of your speaker grille with sound pressure and vibration.
       </p>
 
-      <!-- Live User Counter & Diagnostic Link (Clean & Authentic) -->
+      <!-- Trust Badges & Diagnostic Link (100% Authentic & Verifiable) -->
       <div style="display: flex; justify-content: center; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 auto 0.75rem;">
         <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.35rem 0.8rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; color: #34d399;">
-          <span style="width: 0.5rem; height: 0.5rem; background: #34d399; border-radius: 50%; display: inline-block; animation: pulse 2s ease-in-out infinite;"></span>
-          <span data-user-counter>2,847</span> phones cleaned today
+          <span style="width: 0.5rem; height: 0.5rem; background: #34d399; border-radius: 50%; display: inline-block;"></span>
+          100% Free & Browser-Based
         </div>
         <a href="/speaker-test" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: var(--text-muted); text-decoration: none; padding: 0.35rem 0.75rem; border-radius: 9999px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
           <span>🔊</span>
@@ -54,6 +54,11 @@ import guides from '../data/guides.json';
 
     <!-- Master Interactive Tool (Above the Fold on Phone!) -->
     <AudioEjector />
+
+    <!-- Visible Legal & Results Disclaimer Note -->
+    <div style="max-width: 620px; margin: 1.25rem auto 0; padding: 0.85rem 1.15rem; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-subtle); border-radius: 0.85rem; text-align: center; font-size: 0.78rem; color: var(--text-dim); line-height: 1.5;">
+      <span>ℹ️ <strong>Please Note:</strong> Results vary depending on device model, liquid exposure duration, and liquid type. This tool provides an emergency acoustic first-aid utility and is not a substitute for professional repair if the device does not recover.</span>
+    </div>
 
     <!-- Interactive Phone Drying Time & Liquid Damage Risk Calculator -->
     <DryingCalculator />
@@ -76,7 +81,6 @@ import guides from '../data/guides.json';
           <a href={`/guide/${g.slug}`} class="glass-card" style="padding: 1.5rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.65rem; border: 1px solid var(--border-subtle); border-radius: 1.15rem; transition: transform 0.2s, border-color 0.2s;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon);">{g.badge}</span>
-              <span style="font-size: 0.7rem; color: var(--text-dim);">{g.monthlyVolume}</span>
             </div>
             <h3 style="font-size: 1.05rem; color: #ffffff; line-height: 1.35; margin: 0;">{g.title}</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">{g.summary}</p>
