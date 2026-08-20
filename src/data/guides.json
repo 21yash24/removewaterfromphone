@@ -574,6 +574,69 @@
       "Do NOT poke needles or paperclips into microphone or speaker pinholes (punctures internal waterproof acoustic mesh).",
       "Do NOT use compressed air cans close to the grille."
     ]
+  },
+  {
+    "slug": "how-to-fix-water-in-phone-microphone",
+    "title": "Water in Phone Microphone? How to Fix Muffled Mic After Liquid",
+    "metaDesc": "Callers can't hear you or voice sounds muffled after phone got wet? Learn how to clear trapped water from tiny smartphone microphone pinholes safely.",
+    "searchQuery": "water in microphone",
+    "monthlyVolume": "120,000/mo",
+    "badge": "🎙️ Microphone First Aid",
+    "summary": "When water enters a smartphone, it collects inside the bottom and top pinhole microphone cavities. Surface tension traps liquid over the delicate mic diaphragm, causing muffled audio, static, or call echo.",
+    "steps": [
+      {
+        "title": "Locate All Microphone Pinholes",
+        "detail": "Most modern phones have 3 microphones: one at the bottom next to the charging port, one on the back near the camera bump (noise cancellation), and one in the top earpiece bezel."
+      },
+      {
+        "title": "Gently Tap Phone Downward Against Hand",
+        "detail": "Hold the phone vertically with bottom mic holes facing down. Gently tap the edge against your open palm to dislodge liquid droplets trapped by surface tension."
+      },
+      {
+        "title": "Run 165Hz Acoustic Pressure Pulse",
+        "detail": "Trigger our 165Hz sonic cleaner at 100% volume. The high internal air pressure creates harmonic resonance inside the chassis that pushes liquid outward through the mic apertures."
+      },
+      {
+        "title": "Air Dry with Ports Facing Downward for 2 Hours",
+        "detail": "Position the phone in a gentle draft from a cool fan. The airflow will evaporate microscopic water vapor adhering to the electret/MEMS mic membrane."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER insert needles, toothpicks, or paperclips into mic pinholes (this instantly punctures the internal waterproof membrane).",
+      "NEVER blow into the microphone with your mouth or compressed air (forces water deeper onto the logic board)."
+    ]
+  },
+  {
+    "slug": "water-condensation-inside-phone-camera-lens",
+    "title": "Water or Fog Inside Phone Camera Lens? How to Clear Condensation",
+    "metaDesc": "Foggy or blurry camera photos after water exposure? Safe, heat-free protocol to remove trapped moisture and condensation from inside camera glass.",
+    "searchQuery": "water condensation inside phone camera lens",
+    "monthlyVolume": "85,000/mo",
+    "badge": "📷 Camera Lens Fog Protocol",
+    "summary": "Fog, moisture droplets, or condensation trapped inside the camera sapphire crystal glass occurs when internal humidity condenses against the cool lens surface. Applying heat will melt waterproof adhesives and destroy optical image stabilization (OIS).",
+    "steps": [
+      {
+        "title": "Power Down Phone Immediately",
+        "detail": "Turn the phone completely off. Operating the camera sensor or flashlight while internal moisture is present generates heat that can cause short circuits across the camera module flex cable."
+      },
+      {
+        "title": "Eject SIM Card Tray to Create an Air Exit Vent",
+        "detail": "Remove the SIM card tray. This creates an open pressure pathway for evaporated water vapor to escape from the hermetically sealed chassis."
+      },
+      {
+        "title": "Place Phone in Airtight Container with Silica Gel Packs",
+        "detail": "Submerge the phone in an airtight container or ziplock bag filled with 10–20 fresh silica gel desiccant packets for 24 to 48 hours. Silica gel creates a low-humidity vapor gradient that pulls moisture out of the lens assembly."
+      },
+      {
+        "title": "Store in Warm, Dry Room (Do NOT Use Hair Dryers)",
+        "detail": "Keep the sealed container in a warm, dry room (around 22°C–25°C). The steady ambient warmth encourages internal water molecules to evaporate without damaging lens coatings."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER blast with a hair dryer or heat gun (causes lens coating peeling and melts OIS sensor suspension wires).",
+      "NEVER put phone in direct blazing sunlight or near an oven (triggers lithium battery thermal runaway)."
+    ]
   }
 ]
+
 
