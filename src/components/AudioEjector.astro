@@ -14,21 +14,20 @@ const {
 
 <div class="glass-card" style="padding: 1.5rem 1rem 1.75rem; max-width: 620px; margin: 0 auto; text-align: center; border: 1px solid var(--border-active);">
   <!-- Mode Selector Pills (Compact 2x2 on mobile, 4-row on desktop) -->
-  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 1.5rem;">
-    <button class={`mode-tab ${defaultFreq !== 850 ? 'active' : ''}`} data-mode="water" data-freq={defaultFreq === 850 ? 165 : defaultFreq} style="justify-content: center; font-size: 0.8rem; padding: 0.55rem 0.5rem;">
+  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-bottom: 1.25rem;">
+    <button class={`mode-tab ${defaultFreq !== 850 ? 'active' : ''}`} data-mode="water" data-freq={defaultFreq === 850 ? 165 : defaultFreq}>
       <span>💧</span>
       <span>Water ({defaultFreq === 850 ? 165 : defaultFreq}Hz)</span>
     </button>
-    <button class="mode-tab" data-mode="dust" data-freq="60" style="justify-content: center; font-size: 0.8rem; padding: 0.55rem 0.5rem;">
+    <button class="mode-tab" data-mode="dust" data-freq="60">
       <span>💨</span>
       <span>Dust (60Hz)</span>
     </button>
-    <button class={`mode-tab ${defaultFreq === 850 ? 'active' : ''}`} data-mode="earbuds" data-freq="850" style="justify-content: center; font-size: 0.8rem; padding: 0.55rem 0.5rem;">
+    <button class={`mode-tab ${defaultFreq === 850 ? 'active' : ''}`} data-mode="earbuds" data-freq="850">
       <span>🎧</span>
-      <span>Earbuds (850Hz)</span>
-      <span style="font-size: 0.65rem; background: #9333ea; color: #ffffff; padding: 0.1rem 0.4rem; border-radius: 9999px; font-weight: 800; letter-spacing: 0.02em;">AirPods</span>
+      <span>AirPods / Buds</span>
     </button>
-    <button class="mode-tab" data-mode="stereo" data-freq="440" style="justify-content: center; font-size: 0.8rem; padding: 0.55rem 0.5rem;">
+    <button class="mode-tab" data-mode="stereo" data-freq="440">
       <span>🔊</span>
       <span>Stereo Test</span>
     </button>

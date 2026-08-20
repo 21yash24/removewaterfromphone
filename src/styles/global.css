@@ -333,15 +333,16 @@ html.light .lang-select {
   }
 }
 
-/* Mode Buttons */
+/* Mode Buttons (Zero-Overflow Responsive Layout) */
 .mode-tab {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.85rem;
-  border-radius: 1rem;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.4rem;
+  border-radius: 0.75rem;
   font-family: var(--font-body);
-  font-size: 0.825rem;
+  font-size: 0.76rem;
   font-weight: 700;
   border: 1px solid var(--border-subtle);
   background: rgba(13, 20, 36, 0.7);
@@ -350,6 +351,7 @@ html.light .lang-select {
   transition: all 0.2s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  min-width: 0;
   white-space: nowrap;
 }
 
