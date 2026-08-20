@@ -226,43 +226,42 @@ const webSiteSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(howToSchema)}></script>
 </head>
 <body>
-  <!-- Header with Global Language Switcher & Crisp SVG Logo -->
-  <header>
-    <div class="container-custom" style="display: flex; align-items: center; justify-content: space-between; height: 3.75rem;">
-      <a href="/" style="display: flex; align-items: center; gap: 0.6rem; text-decoration: none; flex-shrink: 0;">
-        <div style="width: 2.25rem; height: 2.25rem; border-radius: 0.65rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 16px rgba(6, 182, 212, 0.4); flex-shrink: 0;">
-          <img src="/favicon.svg" alt="RemoveWaterFromPhone Logo" width="22" height="22" style="display: block;" />
-        </div>
-        <div style="display: flex; align-items: baseline; gap: 0.25rem;">
-          <span class="logo-title" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #ffffff; letter-spacing: -0.025em; line-height: 1;">
-            Remove<span style="color: var(--cyan-neon);">Water</span>
-          </span>
-        </div>
-      </a>
+  <!-- Ultra-Sleek Floating Frosted Glass Navbar -->
+  <header style="position: sticky; top: 0.75rem; z-index: 100; padding: 0 1rem; margin-bottom: 1rem;">
+    <div class="glass-nav-container" style="max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 3.5rem; padding: 0 1.25rem; border-radius: 9999px; background: rgba(10, 16, 30, 0.75); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);">
       
+      <!-- Brand Logo -->
+      <a href="/" style="display: flex; align-items: center; gap: 0.55rem; text-decoration: none; flex-shrink: 0;">
+        <div style="width: 2.1rem; height: 2.1rem; border-radius: 0.6rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 14px rgba(6, 182, 212, 0.4); flex-shrink: 0;">
+          <img src="/favicon.svg" alt="RemoveWaterFromPhone Logo" width="18" height="18" style="display: block;" />
+        </div>
+        <span class="logo-title" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; color: #ffffff; letter-spacing: -0.02em; line-height: 1;">
+          Remove<span style="color: var(--cyan-neon);">Water</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Items (Clean, uncluttered, smooth hover) -->
+      <nav class="desktop-nav" style="display: flex; align-items: center; gap: 1.5rem;">
+        <a href="/remove-water-from-airpods" class="nav-text-link">🎧 AirPods</a>
+        <a href="/drying-time-calculator" class="nav-text-link">⏱️ Drying Time</a>
+        <a href="/speaker-test" class="nav-text-link">🔊 Sound Test</a>
+        <a href="/#guides" class="nav-text-link">📖 Guides</a>
+      </nav>
+
+      <!-- Right Action Items -->
       <div style="display: flex; align-items: center; gap: 0.5rem;">
         <!-- Compact Language Switcher -->
-        <div style="position: relative;">
-          <select 
-            class="lang-select"
-            onchange="if(this.value) window.location.href = this.value" 
-            aria-label="Select Language"
-          >
-            <option value="/" selected={activeLang === ''}>🌐 EN</option>
-            {languages.map(l => (
-              <option value={`/${l.code}`} selected={activeLang === l.code}>{l.flag} {l.code.toUpperCase()}</option>
-            ))}
-          </select>
-        </div>
-
-        <!-- Navigation Links (hidden on tiny mobile, visible on desktop) -->
-        <nav class="desktop-nav" style="display: flex; align-items: center; gap: 0.4rem;">
-          <a href="/remove-water-from-airpods" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; text-decoration: none; color: #c084fc;">🎧 AirPods</a>
-          <a href="/drying-time-calculator" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; text-decoration: none; color: #34d399;">⏱️ Drying Calc</a>
-          <a href="/speaker-test" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; text-decoration: none; color: #60a5fa;">🔊 Sound Test</a>
-          <a href="/#guides" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; text-decoration: none;">Alerts</a>
-          <a href="/#devices" class="glass-pill" style="padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; text-decoration: none;">Devices</a>
-        </nav>
+        <select 
+          class="lang-select"
+          onchange="if(this.value) window.location.href = this.value" 
+          aria-label="Select Language"
+          style="padding: 0.35rem 0.65rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-main); outline: none; cursor: pointer;"
+        >
+          <option value="/" selected={activeLang === ''}>🌐 EN</option>
+          {languages.map(l => (
+            <option value={`/${l.code}`} selected={activeLang === l.code}>{l.flag} {l.code.toUpperCase()}</option>
+          ))}
+        </select>
 
         <!-- Theme Toggle Button -->
         <button 
@@ -270,10 +269,12 @@ const webSiteSchema = {
           type="button"
           title="Toggle light / dark mode (D)"
           aria-label="Toggle theme"
+          style="width: 2.1rem; height: 2.1rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-main); cursor: pointer; font-size: 0.85rem;"
         >
           <span id="themeIcon">🌙</span>
         </button>
       </div>
+
     </div>
   </header>
 

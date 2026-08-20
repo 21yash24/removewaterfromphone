@@ -80,9 +80,35 @@ html.light h1, html.light h2, html.light h3, html.light h4, html.light h5, html.
   color: #0f172a !important;
 }
 
-html.light header {
-  background: rgba(255, 255, 255, 0.94) !important;
-  border-bottom-color: rgba(226, 232, 240, 0.95) !important;
+/* Glass Navbar Styling */
+.nav-text-link {
+  color: var(--text-muted);
+  font-size: 0.825rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nav-text-link:hover {
+  color: var(--cyan-neon) !important;
+  transform: translateY(-1px);
+}
+
+html.light .glass-nav-container {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light .nav-text-link {
+  color: #475569 !important;
+}
+
+html.light .nav-text-link:hover {
+  color: #0284c7 !important;
 }
 
 html.light header span.logo-title {
