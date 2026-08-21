@@ -1,6 +1,6 @@
 {
   "name": "Remove Water From Phone",
-  "short_name": "Water Eject",
+  "short_name": "RWFP",
   "description": "Eject trapped water and dust from phone speakers with calibrated 165Hz sound waves and vibration.",
   "start_url": "/",
   "display": "standalone",
@@ -8,10 +8,20 @@
   "theme_color": "#06b6d4",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ]
 }
