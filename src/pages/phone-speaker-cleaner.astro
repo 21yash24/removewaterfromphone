@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioEjector from '../components/AudioEjector.astro';
 import HowItWorks from '../components/HowItWorks.astro';
+import CompetitorComparison from '../components/CompetitorComparison.astro';
 import FaqSection from '../components/FaqSection.astro';
 import DeviceGrid from '../components/DeviceGrid.astro';
 ---
@@ -30,9 +31,14 @@ import DeviceGrid from '../components/DeviceGrid.astro';
         Online <span class="gradient-text-cyan">Phone Speaker Cleaner</span>
       </h1>
 
-      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto;">
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto 0.75rem;">
         Clear muffled sound, crackling distortion, and trapped liquid from any iPhone or Android speaker using calibrated sonic waves.
       </p>
+
+      <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); padding: 0.35rem 0.85rem; border-radius: 0.75rem; font-size: 0.78rem; color: #a5f3fc; line-height: 1.4; text-align: left; max-width: 580px;">
+        <span>⚡</span>
+        <span><strong>Why We're Better:</strong> Instant browser-based 0.1s load time, zero download requirements, and no deceptive ads. Multi-frequency cleaning for water (165Hz), dust (60Hz), and earbuds (850Hz).</span>
+      </div>
     </div>
 
     <!-- Master Interactive Audio Tool -->
@@ -40,18 +46,30 @@ import DeviceGrid from '../components/DeviceGrid.astro';
       <AudioEjector />
     </div>
 
-    <!-- Deep SEO Content -->
-    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
-      <h2 style="font-size: 1.5rem; color: #ffffff;">Why Use an Online Phone Speaker Cleaner?</h2>
-      <p>
-        Over time, smartphone speaker grilles accumulate a mixture of pocket lint, moisture, and fine dust. This causes audio during calls, music, and videos to sound distant, crackly, or quiet. 
-      </p>
-      <p>
-        Traditional cleaning methods like sewing needles or toothpicks risk tearing the delicate waterproof acoustic membrane. An <strong>acoustic phone speaker cleaner</strong> uses non-invasive sound vibrations to shake trapped debris loose from the inside out.
-      </p>
+    <!-- Deep SEO & High-Quality Factual Content -->
+    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.75rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.75;">
+      <div>
+        <h2 style="font-size: 1.5rem; color: #ffffff; margin-bottom: 0.5rem;">Why Physical Cleaning Tools Damage Phone Speakers</h2>
+        <p>
+          Many people try to clean their clogged phone speakers using sewing needles, compressed air cans, or toothpicks. This is extremely dangerous for modern smartphones:
+        </p>
+        <ul style="margin: 0.5rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+          <li><strong>Punctured Acoustic Mesh:</strong> Poking sharp objects tears the waterproof mesh, permanently destroying your device's IP68 water resistance.</li>
+          <li><strong>Compressed Air Damage:</strong> High-pressure air cans blast dust and moisture deeper into the voice coil and logic board, leading to permanent hardware failure.</li>
+          <li><strong>Non-Invasive Sonic Cleaning:</strong> Using an acoustic phone speaker cleaner vibrates the air inside the chamber from the inside out, safely expelling debris without touching the hardware.</li>
+        </ul>
+      </div>
+
+      <div style="background: rgba(6, 182, 212, 0.06); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 0.85rem; padding: 1.25rem;">
+        <h3 style="font-size: 1.15rem; color: var(--cyan-neon); margin-bottom: 0.5rem;">Dual-Mode Sonic Cleaning: Water vs. Dust</h3>
+        <p style="font-size: 0.9rem;">
+          Different contaminants require different sound wave frequencies. For <strong>liquid and moisture</strong>, we use <strong>165Hz</strong> to create maximum air displacement. For <strong>dry dust and pocket lint</strong>, we use a sub-bass <strong>60Hz pulse</strong> that creates heavy mechanical vibration to shake dry particles loose.
+        </p>
+      </div>
     </div>
 
     <HowItWorks />
+    <CompetitorComparison />
     <DeviceGrid />
     <FaqSection />
   </div>

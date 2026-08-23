@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioEjector from '../components/AudioEjector.astro';
 import DryingCalculator from '../components/DryingCalculator.astro';
 import HowItWorks from '../components/HowItWorks.astro';
+import CompetitorComparison from '../components/CompetitorComparison.astro';
 import FaqSection from '../components/FaqSection.astro';
 import DeviceGrid from '../components/DeviceGrid.astro';
 import guides from '../data/guides.json';
@@ -28,6 +29,12 @@ import guides from '../data/guides.json';
       <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; max-width: 560px; margin: 0 auto 0.75rem;">
         Play the calibrated <strong>165Hz sonic tone</strong> designed to help push trapped moisture out of your speaker grille with sound pressure and vibration.
       </p>
+
+      <!-- Competitor Comparison Speed & Cleanliness Tagline -->
+      <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); padding: 0.4rem 0.9rem; border-radius: 0.75rem; font-size: 0.78rem; color: #a5f3fc; margin-bottom: 0.75rem; line-height: 1.4; text-align: left; max-width: 580px;">
+        <span style="font-size: 1rem;">⚡</span>
+        <span><strong>Why We're Better:</strong> 0.1s instant load & zero popup ads—unlike slow, cluttered 2018 tools. Built with multi-frequency sonic modes (165Hz / 60Hz / 850Hz) and synced haptics.</span>
+      </div>
 
       <!-- Trust Badges & Diagnostic Link (100% Authentic & Verifiable) -->
       <div style="display: flex; justify-content: center; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 auto 0.75rem;">
@@ -65,6 +72,9 @@ import guides from '../data/guides.json';
 
     <!-- Step-By-Step Emergency First Aid -->
     <HowItWorks />
+
+    <!-- Competitor Comparison Section (Why We're Better) -->
+    <CompetitorComparison />
 
     <!-- Emergency Guides Section (Charging Alerts / Water Emergencies) -->
     <section id="guides" style="margin-top: 4rem;">

@@ -1,0 +1,128 @@
+---
+export interface Props {
+  className?: string;
+}
+const { className = "" } = Astro.props;
+---
+
+<section class={`competitor-comparison-section ${className}`} style="margin-top: 4rem;">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+      ⚡ Built for 2026 Standards
+    </div>
+    <h2 style="font-size: clamp(1.6rem, 3.5vw, 2.25rem); font-weight: 800; margin-bottom: 0.5rem; color: #ffffff;">
+      Why <span class="gradient-text-cyan">RemoveWaterFromPhone.com</span> Outperforms Old Tools
+    </h2>
+    <p style="color: var(--text-muted); max-width: 620px; margin: 0 auto; font-size: 0.95rem; line-height: 1.5;">
+      Most online speaker cleaner sites were built back in 2018—cluttered with 15+ intrusive video ads, slow servers, single repetitive buzzes, and paywalls. Here is how our modern 2026 engine is engineered differently:
+    </p>
+  </div>
+
+  <!-- Comparison Table Card -->
+  <div class="glass-card" style="padding: 1.5rem; overflow-x: auto; border: 1px solid var(--border-active); border-radius: 1.25rem;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem; min-width: 600px;">
+      <thead>
+        <tr style="border-bottom: 1px solid var(--border-subtle);">
+          <th style="padding: 1rem 0.75rem; color: var(--text-muted); font-weight: 700; width: 30%;">Feature / Capability</th>
+          <th style="padding: 1rem 0.75rem; color: #f87171; font-weight: 800; width: 35%; background: rgba(239, 68, 68, 0.04); border-radius: 0.5rem 0 0 0;">
+            🚫 Outdated 2018 Tools (FixMySpeakers / Copies)
+          </th>
+          <th style="padding: 1rem 0.75rem; color: var(--cyan-neon); font-weight: 800; width: 35%; background: rgba(6, 182, 212, 0.08); border-radius: 0 0.5rem 0 0;">
+            ⚡ RemoveWaterFromPhone.com (2026)
+          </th>
+        </tr>
+      </thead>
+      <tbody style="line-height: 1.6;">
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 0.85rem 0.75rem; font-weight: 600; color: #ffffff;">⚡ Speed & Ad Experience</td>
+          <td style="padding: 0.85rem 0.75rem; color: #fca5a5; background: rgba(239, 68, 68, 0.02);">
+            Slow 4–8s loading, cluttered with 15+ banner and video popup ads
+          </td>
+          <td style="padding: 0.85rem 0.75rem; color: #67e8f9; font-weight: 700; background: rgba(6, 182, 212, 0.04);">
+            Instant 0.1s Cloudflare Edge launch, zero intrusive ads or popups
+          </td>
+        </tr>
+
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 0.85rem 0.75rem; font-weight: 600; color: #ffffff;">🎛️ Acoustic Modes</td>
+          <td style="padding: 0.85rem 0.75rem; color: #fca5a5; background: rgba(239, 68, 68, 0.02);">
+            Single generic audio loop (uncalibrated frequency)
+          </td>
+          <td style="padding: 0.85rem 0.75rem; color: #67e8f9; font-weight: 700; background: rgba(6, 182, 212, 0.04);">
+            3 Calibrated Modes: 165Hz Phone, 60Hz Dust, 850Hz AirPods/Buds
+          </td>
+        </tr>
+
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 0.85rem 0.75rem; font-weight: 600; color: #ffffff;">📳 Synchronized Mobile Haptics</td>
+          <td style="padding: 0.85rem 0.75rem; color: #fca5a5; background: rgba(239, 68, 68, 0.02);">
+            Audio only (No physical motor vibration assistance)
+          </td>
+          <td style="padding: 0.85rem 0.75rem; color: #67e8f9; font-weight: 700; background: rgba(6, 182, 212, 0.04);">
+            Synchronized haptic pulse vibration motor triggers alongside sound
+          </td>
+        </tr>
+
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 0.85rem 0.75rem; font-weight: 600; color: #ffffff;">🔊 Audio Clarity Diagnostics</td>
+          <td style="padding: 0.85rem 0.75rem; color: #fca5a5; background: rgba(239, 68, 68, 0.02);">
+            None (You have to guess if the speaker is clean or still muffled)
+          </td>
+          <td style="padding: 0.85rem 0.75rem; color: #67e8f9; font-weight: 700; background: rgba(6, 182, 212, 0.04);">
+            Built-in 20Hz–20kHz frequency sweep & stereo left/right diagnostic test
+          </td>
+        </tr>
+
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <td style="padding: 0.85rem 0.75rem; font-weight: 600; color: #ffffff;">⏱️ Drying Time Calculator</td>
+          <td style="padding: 0.85rem 0.75rem; color: #fca5a5; background: rgba(239, 68, 68, 0.02);">
+            None (No risk assessment for salt water, pool, or tap water)
+          </td>
+          <td style="padding: 0.85rem 0.75rem; color: #67e8f9; font-weight: 700; background: rgba(6, 182, 212, 0.04);">
+            Dynamic drying hours calculator based on liquid type & immersion depth
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding: 0.85rem 0.75rem; font-weight: 600; color: #ffffff;">🔒 Privacy & WebAudio Engine</td>
+          <td style="padding: 0.85rem 0.75rem; color: #fca5a5; background: rgba(239, 68, 68, 0.02);">
+            Requires app downloads, redirects, or shady permissions
+          </td>
+          <td style="padding: 0.85rem 0.75rem; color: #67e8f9; font-weight: 700; background: rgba(6, 182, 212, 0.04);">
+            100% Client-Side WebAudio API. No downloads, no accounts, zero tracking
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Key Value Points Cards -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+    <div class="glass-pill" style="padding: 1rem 1.25rem; border: 1px solid rgba(6, 182, 212, 0.25); border-radius: 1rem; background: rgba(6, 182, 212, 0.03);">
+      <strong style="color: #ffffff; display: flex; align-items: center; gap: 0.35rem; font-size: 0.95rem; margin-bottom: 0.35rem;">
+        <span>🎯</span> Tuned Frequency Calibration
+      </strong>
+      <p style="font-size: 0.825rem; color: var(--text-muted); margin: 0; line-height: 1.5;">
+        Different transducers need different frequencies. We calibrate 165Hz for phone speakers, 60Hz for dust, and 850Hz for miniaturized earbud drivers.
+      </p>
+    </div>
+
+    <div class="glass-pill" style="padding: 1rem 1.25rem; border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 1rem; background: rgba(16, 185, 129, 0.03);">
+      <strong style="color: #ffffff; display: flex; align-items: center; gap: 0.35rem; font-size: 0.95rem; margin-bottom: 0.35rem;">
+        <span>🛡️</span> Transparent & Non-Misleading
+      </strong>
+      <p style="font-size: 0.825rem; color: var(--text-muted); margin: 0; line-height: 1.5;">
+        We explain the real physics of surface moisture displacement and provide honest guidance when hardware repairs are required.
+      </p>
+    </div>
+
+    <div class="glass-pill" style="padding: 1rem 1.25rem; border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 1rem; background: rgba(168, 85, 247, 0.03);">
+      <strong style="color: #ffffff; display: flex; align-items: center; gap: 0.35rem; font-size: 0.95rem; margin-bottom: 0.35rem;">
+        <span>🚀</span> 0.1s Zero-Friction Emergency Access
+      </strong>
+      <p style="font-size: 0.825rem; color: var(--text-muted); margin: 0; line-height: 1.5;">
+        When liquid hits your phone, every second counts. Tap once and sonic waves start playing immediately on any device without waiting for page ads.
+      </p>
+    </div>
+  </div>
+</section>

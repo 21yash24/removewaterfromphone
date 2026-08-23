@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioEjector from '../components/AudioEjector.astro';
 import HowItWorks from '../components/HowItWorks.astro';
+import CompetitorComparison from '../components/CompetitorComparison.astro';
 import FaqSection from '../components/FaqSection.astro';
 import DeviceGrid from '../components/DeviceGrid.astro';
 ---
@@ -30,9 +31,14 @@ import DeviceGrid from '../components/DeviceGrid.astro';
         Play <span class="gradient-text-cyan">Water Eject Sound</span> (Free)
       </h1>
 
-      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto;">
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto 0.75rem;">
         Trigger the official 165Hz acoustic ejection tone. No downloads or apps needed—works instantly in your browser on iOS, Android, and Apple Watch.
       </p>
+
+      <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); padding: 0.35rem 0.85rem; border-radius: 0.75rem; font-size: 0.78rem; color: #a5f3fc; line-height: 1.4; text-align: left; max-width: 580px;">
+        <span>⚡</span>
+        <span><strong>Why We're Better:</strong> Continuous pure synthesized WebAudio wave with dynamic live waveform rendering, 60s progress countdown, and zero intrusive ads.</span>
+      </div>
     </div>
 
     <!-- Master Interactive Audio Tool -->
@@ -40,23 +46,37 @@ import DeviceGrid from '../components/DeviceGrid.astro';
       <AudioEjector />
     </div>
 
-    <!-- Deep SEO Content -->
-    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
-      <h2 style="font-size: 1.5rem; color: #ffffff;">How the Water Eject Sound Works</h2>
-      <p>
-        The <strong>water eject sound</strong> utilizes low-frequency acoustic vibrations and air displacement. When played at maximum volume, our specialized 165Hz sound waveform causes the phone's internal speaker diaphragm to oscillate rapidly.
-      </p>
-      <p>
-        This continuous vibration creates air pulses behind the micro-mesh grille, designed to help loosen the surface tension of water droplets and assist gravity in pushing them outward before residual moisture can cause prolonged audio muffling.
-      </p>
+    <!-- Deep SEO & High-Quality Factual Content -->
+    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.75rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.75;">
+      <div>
+        <h2 style="font-size: 1.5rem; color: #ffffff; margin-bottom: 0.5rem;">The Physics of the 165Hz Water Eject Sound</h2>
+        <p>
+          Apple pioneered acoustic water expulsion in the Apple Watch Series 2 by using the speaker driver itself to push water out of its acoustic cavity. Our browser-based <strong>Water Eject Sound</strong> applies the exact same acoustic engineering principles across all smartphones.
+        </p>
+        <p style="margin-top: 0.5rem;">
+          When played at maximum volume, the 165Hz sine wave creates rapid back-and-forth physical strokes of the speaker cone. This rapid stroke displacement builds positive air pressure inside the sealed speaker chamber, forcing standing liquid droplets out through the micro-pores of the grille.
+        </p>
+      </div>
 
-      <h3 style="font-size: 1.25rem; color: #ffffff; margin-top: 0.5rem;">Why 165Hz is Tuned for Smartphone Speakers</h3>
-      <p>
-        Smartphone speakers have tiny acoustic chambers. Higher frequencies don't produce enough physical air displacement, while sub-bass frequencies below 40Hz cannot be reproduced effectively by miniaturized mobile drivers. <strong>165Hz is calibrated</strong> to generate maximum safe air motion for smartphone micro-transducers.
-      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 0.75rem; padding: 1rem;">
+          <strong style="color: var(--cyan-neon); display: block; font-size: 0.95rem; margin-bottom: 0.25rem;">🌊 Liquid Surface Tension</strong>
+          <p style="font-size: 0.85rem; line-height: 1.5; color: var(--text-muted);">
+            Water naturally forms a dome over speaker holes. Acoustic pulses break this tension so liquid can flow freely out onto a cloth.
+          </p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 0.75rem; padding: 1rem;">
+          <strong style="color: #34d399; display: block; font-size: 0.95rem; margin-bottom: 0.25rem;">📱 Gravity Assistance</strong>
+          <p style="font-size: 0.85rem; line-height: 1.5; color: var(--text-muted);">
+            Holding your phone vertically with speaker holes facing downward allows gravity to catch and drain droplets as they are dislodged.
+          </p>
+        </div>
+      </div>
     </div>
 
     <HowItWorks />
+    <CompetitorComparison />
     <DeviceGrid />
     <FaqSection />
   </div>

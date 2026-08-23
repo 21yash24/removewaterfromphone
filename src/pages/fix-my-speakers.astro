@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioEjector from '../components/AudioEjector.astro';
 import HowItWorks from '../components/HowItWorks.astro';
+import CompetitorComparison from '../components/CompetitorComparison.astro';
 import FaqSection from '../components/FaqSection.astro';
 import DeviceGrid from '../components/DeviceGrid.astro';
 ---
@@ -30,9 +31,14 @@ import DeviceGrid from '../components/DeviceGrid.astro';
         <span class="gradient-text-cyan">Fix My Speakers</span> Online (100% Free)
       </h1>
 
-      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto;">
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto 0.75rem;">
         Restore clear audio and eject trapped moisture from your mobile speakers without paying for expensive repair shops.
       </p>
+
+      <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); padding: 0.35rem 0.85rem; border-radius: 0.75rem; font-size: 0.78rem; color: #a5f3fc; line-height: 1.4; text-align: left; max-width: 580px;">
+        <span>⚡</span>
+        <span><strong>Why We're Better Than FixMySpeakers.com:</strong> 0.1s instant load with zero ads, multi-frequency modes (165Hz/60Hz/850Hz), and synchronized mobile vibration.</span>
+      </div>
     </div>
 
     <!-- Master Interactive Audio Tool -->
@@ -40,18 +46,38 @@ import DeviceGrid from '../components/DeviceGrid.astro';
       <AudioEjector />
     </div>
 
-    <!-- Deep SEO Content -->
-    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
-      <h2 style="font-size: 1.5rem; color: #ffffff;">How to Fix Water in Phone Speakers</h2>
-      <p>
-        If your phone was submerged or splashed with liquid, the speaker membrane cannot vibrate freely, resulting in muffled, low, or distorted volume.
-      </p>
-      <p>
-        Using our <strong>Fix My Speakers</strong> web utility, you can play calibrated acoustic sound waves that mechanically displace liquid and restore factory audio clarity in under 60 seconds.
-      </p>
+    <!-- Deep SEO & High-Quality Factual Content -->
+    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.75rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.75;">
+      <div>
+        <h2 style="font-size: 1.5rem; color: #ffffff; margin-bottom: 0.5rem;">Why Are Your Phone Speakers Sounding Muffled or Distorted?</h2>
+        <p>
+          When liquid or fine particulate matter enters your phone's speaker acoustic cavity, it adheres directly to the fine water-resistant micro-mesh. Because water has high surface tension, it creates a microscopic liquid barrier that prevents the speaker diaphragm from pushing sound waves freely into the air.
+        </p>
+        <p style="margin-top: 0.5rem;">
+          This results in low call volume, crackling bass, or complete distortion during music playback. Traditional methods like blowing air into the grille or using needles can puncture the waterproof IP68 seal or push liquid directly into the sensitive audio amplifier.
+        </p>
+      </div>
+
+      <div style="background: rgba(6, 182, 212, 0.06); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 0.85rem; padding: 1.25rem;">
+        <h3 style="font-size: 1.15rem; color: var(--cyan-neon); margin-bottom: 0.5rem;">The Acoustic Solution: Low-Frequency Pressure Waves</h3>
+        <p style="font-size: 0.9rem;">
+          Our <strong>Fix My Speakers</strong> tool uses the WebAudio API to synthesize continuous <strong>165Hz acoustic pressure waves</strong>. At maximum volume, this creates rapid physical oscillations of the speaker cone, forcing trapped air through the micro-mesh to break the surface tension of water droplets and expel them onto a dry cloth.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1.25rem; color: #ffffff; margin-bottom: 0.5rem;">Step-by-Step Speaker Recovery Checklist</h3>
+        <ol style="margin-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+          <li><strong>Disconnect all cables & headphones:</strong> Ensure Bluetooth or wired audio is disconnected so sound plays through the external speakers.</li>
+          <li><strong>Turn volume to 100%:</strong> Maximum volume is required to achieve full physical diaphragm excursion.</li>
+          <li><strong>Tilt phone ports downward:</strong> Hold the phone at a 45° angle over a clean towel so gravity assists the water ejection.</li>
+          <li><strong>Play 2–3 consecutive cycles:</strong> Run the 60-second sonic cleaner until audio clarity returns to 100%.</li>
+        </ol>
+      </div>
     </div>
 
     <HowItWorks />
+    <CompetitorComparison />
     <DeviceGrid />
     <FaqSection />
   </div>

@@ -2,13 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioEjector from '../components/AudioEjector.astro';
 import HowItWorks from '../components/HowItWorks.astro';
+import CompetitorComparison from '../components/CompetitorComparison.astro';
 import FaqSection from '../components/FaqSection.astro';
 import DeviceGrid from '../components/DeviceGrid.astro';
 ---
 
 <BaseLayout
-  title="Vibrate to Remove Water from Phone | Online Phone Vibration Ejector"
-  description="Vibrate your phone to remove trapped water from speakers and ports. Uses synchronized mobile haptic motor pulses and 165Hz sonic waves to shake moisture out."
+  title="Vibrate to Remove Water from Phone | Sonic & Haptic Ejector (Free)"
+  description="Use synchronized sound waves and mobile haptic motor vibrations to eject water from your phone speaker. 100% free online haptic water remover."
   canonicalUrl="/vibrate-to-remove-water-from-phone"
 >
   <div class="container-custom" style="max-width: 860px; padding: 1.5rem 1rem 4rem;">
@@ -23,16 +24,21 @@ import DeviceGrid from '../components/DeviceGrid.astro';
     <div style="text-align: center; margin-bottom: 2rem;">
       <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 0.75rem;">
         <span>📳</span>
-        <span>Haptic Motor Vibration Engine</span>
+        <span>Dual Acoustic & Haptic Engine</span>
       </div>
 
       <h1 style="font-size: clamp(1.9rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 0.75rem;">
         <span class="gradient-text-cyan">Vibrate to Remove Water</span> From Phone
       </h1>
 
-      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto;">
-        Trigger powerful physical mobile vibration pulses combined with 165Hz acoustic waves to physically dislodge water droplets.
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto 0.75rem;">
+        Combine the power of physical smartphone vibration motors with 165Hz sonic air pressure for double the water-clearing effectiveness.
       </p>
+
+      <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); padding: 0.35rem 0.85rem; border-radius: 0.75rem; font-size: 0.78rem; color: #a5f3fc; line-height: 1.4; text-align: left; max-width: 580px;">
+        <span>⚡</span>
+        <span><strong>Why We're Better:</strong> Most online tools only generate audio. We utilize the HTML5 Vibration API to pulse your phone's physical linear resonant actuator (Taptic Engine / haptic motor) in sync with the sound wave.</span>
+      </div>
     </div>
 
     <!-- Master Interactive Audio Tool -->
@@ -40,15 +46,28 @@ import DeviceGrid from '../components/DeviceGrid.astro';
       <AudioEjector />
     </div>
 
-    <!-- Deep SEO Content -->
-    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
-      <h2 style="font-size: 1.5rem; color: #ffffff;">How Physical Vibration Ejects Water</h2>
-      <p>
-        While sound waves push air from inside the speaker chamber, <strong>physical haptic vibration</strong> shakes the entire chassis and surface mesh. This combination breaks the capillary action that holds water beads stuck against metallic grilles.
-      </p>
+    <!-- Deep SEO & High-Quality Factual Content -->
+    <div class="glass-card" style="padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.75rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.75;">
+      <div>
+        <h2 style="font-size: 1.5rem; color: #ffffff; margin-bottom: 0.5rem;">Why Combining Vibration + Sound Ejects Moisture Faster</h2>
+        <p>
+          Sound waves create microscopic air pressure directly in front of the speaker cone, while the phone's internal <strong>vibration motor (haptic actuator)</strong> shakes the entire physical chassis.
+        </p>
+        <p style="margin-top: 0.5rem;">
+          When both systems activate simultaneously, the mechanical vibration breaks the adhesion of water droplets clinging to the phone casing and corners, allowing the 165Hz acoustic blast to immediately blow the loosened droplets out of the speaker ports.
+        </p>
+      </div>
+
+      <div style="background: rgba(6, 182, 212, 0.06); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 0.85rem; padding: 1.25rem;">
+        <h3 style="font-size: 1.15rem; color: var(--cyan-neon); margin-bottom: 0.5rem;">Optimal Position for Vibration Water Ejection</h3>
+        <p style="font-size: 0.9rem;">
+          Place your smartphone standing upright on a dry paper towel or microfiber cloth at a 45° angle. Do not lay the phone flat on its back or screen, as this traps liquid inside the speaker enclosure. Let the physical vibration shake moisture downward onto the towel.
+        </p>
+      </div>
     </div>
 
     <HowItWorks />
+    <CompetitorComparison />
     <DeviceGrid />
     <FaqSection />
   </div>
