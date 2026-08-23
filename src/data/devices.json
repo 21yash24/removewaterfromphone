@@ -1168,6 +1168,127 @@
     "optimalFreq": 165,
     "waterRating": "IP68",
     "ejectTips": "Stand phone vertically and trigger water ejection mode."
+  },
+  {
+    "slug": "airpods-4",
+    "name": "AirPods 4 (with ANC)",
+    "brand": "Apple",
+    "category": "Earbuds",
+    "speakerType": "Custom High-Excursion Apple Driver with Acoustic Vents",
+    "optimalFreq": 850,
+    "waterRating": "IP54 (Dust, Sweat & Water Resistant)",
+    "ejectTips": "Remove ear tips, point speaker nozzles down onto a dry cloth, and run 850Hz Earbud Mode."
+  },
+  {
+    "slug": "apple-watch-se-2",
+    "name": "Apple Watch SE (2nd Gen)",
+    "brand": "Apple",
+    "category": "Smartwatch",
+    "speakerType": "Built-in Micro Speaker Cavity",
+    "optimalFreq": 165,
+    "waterRating": "50m Water Resistance (ISO 22810:2010)",
+    "ejectTips": "Position watch side speaker downward over a cloth. Run 165Hz tone at max volume."
+  },
+  {
+    "slug": "samsung-galaxy-a54-5g",
+    "name": "Samsung Galaxy A54 5G",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "IP67 (1m up to 30 mins)",
+    "ejectTips": "Hold phone upright with bottom speaker port facing down. Run 60s water eject cycle."
+  },
+  {
+    "slug": "samsung-galaxy-a14-5g",
+    "name": "Samsung Galaxy A14 5G",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Bottom-Firing Loudspeaker",
+    "optimalFreq": 165,
+    "waterRating": "Standard Splash Resistance",
+    "ejectTips": "Stand phone vertically on a paper towel. Run 2 consecutive 60s cycles."
+  },
+  {
+    "slug": "samsung-galaxy-s21-fe",
+    "name": "Samsung Galaxy S21 FE 5G",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers Tuned by AKG with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (1.5m up to 30 mins)",
+    "ejectTips": "Position USB-C and speaker grille facing down over a clean cloth."
+  },
+  {
+    "slug": "samsung-galaxy-s21-ultra",
+    "name": "Samsung Galaxy S21 Ultra",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers with Dolby Atmos & AKG",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Turn volume to 100% and run 165Hz water ejection tone."
+  },
+  {
+    "slug": "google-pixel-7-pro",
+    "name": "Google Pixel 7 Pro",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers with Spatial Audio",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (1.5m up to 30 mins)",
+    "ejectTips": "Stand Pixel vertically with speaker holes facing downward. Run 60s tone."
+  },
+  {
+    "slug": "google-pixel-6a",
+    "name": "Google Pixel 6a",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP67 (1m up to 30 mins)",
+    "ejectTips": "Tilt phone at 45 degrees over a dry cloth while playing water eject sound."
+  },
+  {
+    "slug": "moto-g-power-5g",
+    "name": "Motorola Moto G Power 5G",
+    "brand": "Motorola",
+    "category": "Phone",
+    "speakerType": "Stereo Speakers with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "Water-Repellent Design",
+    "ejectTips": "Stand phone vertically with bottom speaker port facing down."
+  },
+  {
+    "slug": "moto-g-stylus-5g",
+    "name": "Motorola Moto G Stylus 5G",
+    "brand": "Motorola",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers with Dolby Atmos",
+    "optimalFreq": 165,
+    "waterRating": "Water-Repellent Coating",
+    "ejectTips": "Remove stylus to check slot, stand phone vertically and play 165Hz pulse."
+  },
+  {
+    "slug": "sony-xperia-10-vi",
+    "name": "Sony Xperia 10 VI",
+    "brand": "Sony",
+    "category": "Phone",
+    "speakerType": "Front-Facing Stereo Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP65 & IP68 (Water Jet & Submersion)",
+    "ejectTips": "Hold front grilles facing downward on a towel and run 2 cycles."
+  },
+  {
+    "slug": "sharp-aquos-sense8",
+    "name": "Sharp Aquos Sense 8",
+    "brand": "Sharp",
+    "category": "Phone",
+    "speakerType": "High-Output Acoustic Speaker",
+    "optimalFreq": 165,
+    "waterRating": "IPX5 / IPX8 & IP6X",
+    "ejectTips": "Position phone vertically and trigger water eject mode."
   }
 ]
+
 
