@@ -1,9 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "removewaterfromphone",
-  "compatibility_date": "2026-08-15",
+  "compatibility_date": "2026-07-22",
   "assets": {
-    "directory": "dist",
-    "binding": "ASSETS"
+    "directory": "./dist"
   }
 }

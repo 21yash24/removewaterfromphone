@@ -51,6 +51,14 @@ devices.forEach(d => {
 
 xml += `</urlset>\n`;
 
+// Write to public/
 fs.writeFileSync('public/sitemap.xml', xml);
 fs.writeFileSync('public/sitemap-index.xml', xml);
+
+// Write to dist/ as well if it exists
+if (fs.existsSync('dist')) {
+  fs.writeFileSync('dist/sitemap.xml', xml);
+  fs.writeFileSync('dist/sitemap-index.xml', xml);
+}
+
 console.log(`Generated sitemaps (sitemap.xml and sitemap-index.xml) with ${core.length + languages.length + guides.length + devices.length} URLs!`);
