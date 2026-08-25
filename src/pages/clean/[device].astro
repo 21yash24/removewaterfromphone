@@ -18,8 +18,8 @@ export async function getStaticPaths() {
 const { device } = Astro.props;
 const guidance = getDeviceSpecificGuidance(device);
 
-const pageTitle = `${device.name} Water Eject Sound & Speaker Cleaner (${device.optimalFreq}Hz) | Free`;
-const pageDescription = `How to remove trapped water and fix muffled audio on ${device.name}. Play the calibrated ${device.optimalFreq}Hz frequency wave with synchronized haptic vibration to clear ${device.speakerType}.`;
+const pageTitle = `Water Eject ${device.name} — Fix Muffled Speaker Sound (${device.optimalFreq}Hz) | Free`;
+const pageDescription = `Remove trapped water from your ${device.name} speaker instantly. Play calibrated ${device.optimalFreq}Hz sonic sound waves with synchronized vibration to clear muffled audio. Free & fast.`;
 ---
 
 <BaseLayout

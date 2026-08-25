@@ -1288,7 +1288,25 @@
     "optimalFreq": 165,
     "waterRating": "IPX5 / IPX8 & IP6X",
     "ejectTips": "Position phone vertically and trigger water eject mode."
+  },
+  {
+    "slug": "motorola-edge-60-fusion",
+    "name": "Motorola Edge 60 Fusion",
+    "brand": "Motorola",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers with Dolby Atmos (Bottom Port & Top Earpiece)",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (1.5m up to 30 mins)",
+    "ejectTips": "Hold Motorola Edge 60 Fusion with bottom speaker facing downward. Play 165Hz sound at max volume for 60 seconds."
+  },
+  {
+    "slug": "oneplus-nord-3",
+    "name": "OnePlus Nord 3 5G",
+    "brand": "OnePlus",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Speakers with Dirac Audio (Bottom USB-C & Top Earpiece)",
+    "optimalFreq": 165,
+    "waterRating": "IP54 (Splash Resistant)",
+    "ejectTips": "Place OnePlus Nord 3 upright on a dry towel. Run 165Hz water ejection tone twice at 100% volume."
   }
 ]
-
-
