@@ -219,10 +219,18 @@
     function stopLiveMic() {
       isLiveActive = false;
       if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (audioStream) {
+        audioStream.getTracks().forEach(track => track.stop());
+        audioStream = null;
+      }
+      if (micAudioCtx) {
+        try { micAudioCtx.close(); } catch(e) {}
+        micAudioCtx = null;
+      }
       if (micLiveBtn) micLiveBtn.style.background = 'linear-gradient(135deg, #06b6d4, #3b82f6)';
       if (micLiveText) micLiveText.textContent = 'START LIVE MIC TEST';
       if (micLiveIcon) micLiveIcon.textContent = '🎙️';
-      if (micStatusText) micStatusText.textContent = 'STATUS: STANDBY';
+      if (micStatusText) micStatusText.textContent = 'STATUS: STANDBY (MIC READY)';
       if (micWavePlaceholder) micWavePlaceholder.style.display = 'flex';
       if (micMeterBar) micMeterBar.style.width = '0%';
       if (micDbDisplay) micDbDisplay.textContent = '-- dB';
@@ -230,22 +238,38 @@
 
     async function startRecordTest() {
       try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          alert('Microphone access is not supported on this browser.');
+          return;
+        }
         await initMicStream();
         audioChunks = [];
-        mediaRecorder = new MediaRecorder(audioStream);
+        
+        let mimeType = 'audio/webm';
+        if (!MediaRecorder.isTypeSupported('audio/webm')) {
+          if (MediaRecorder.isTypeSupported('audio/mp4')) mimeType = 'audio/mp4';
+          else if (MediaRecorder.isTypeSupported('audio/ogg')) mimeType = 'audio/ogg';
+          else mimeType = '';
+        }
+
+        mediaRecorder = mimeType ? new MediaRecorder(audioStream, { mimeType }) : new MediaRecorder(audioStream);
         
         mediaRecorder.ondataavailable = (e) => {
-          if (e.data.size > 0) audioChunks.push(e.data);
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
         };
 
         mediaRecorder.onstop = () => {
-          const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+          const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
           const audioUrl = URL.createObjectURL(audioBlob);
           if (micAudioPlayback) {
             micAudioPlayback.src = audioUrl;
             if (playbackContainer) playbackContainer.style.display = 'flex';
           }
           evaluateMicHealth();
+          if (audioStream) {
+            audioStream.getTracks().forEach(track => track.stop());
+            audioStream = null;
+          }
         };
 
         mediaRecorder.start();
