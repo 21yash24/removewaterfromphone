@@ -636,6 +636,68 @@
       "NEVER blast with a hair dryer or heat gun (causes lens coating peeling and melts OIS sensor suspension wires).",
       "NEVER put phone in direct blazing sunlight or near an oven (triggers lithium battery thermal runaway)."
     ]
+  },
+  {
+    "slug": "applecare-water-damage-lci-guide",
+    "title": "Does AppleCare+ Cover Water Damage? (How to Check iPhone LCI Indicator)",
+    "metaDesc": "Find out if AppleCare+ covers iPhone liquid damage, how much the replacement fee is ($99 in US), and how to check your red Liquid Contact Indicator (LCI) inside the SIM slot.",
+    "searchQuery": "does applecare cover water damage",
+    "monthlyVolume": "160,000/mo",
+    "badge": "🇺🇸 AppleCare+ & Warranty Guide",
+    "summary": "Standard 1-year Apple warranty does NOT cover liquid damage. However, AppleCare+ covers accidental water damage for a $99 service fee in the US. Inspect your SIM slot for the red Liquid Contact Indicator (LCI) before booking a Genius Bar appointment.",
+    "steps": [
+      {
+        "title": "Understand Standard Warranty vs AppleCare+",
+        "detail": "Apple's standard 1-year limited warranty explicitly excludes liquid and corrosion damage. If you have active AppleCare+ or AppleCare+ with Theft and Loss, liquid damage is covered under accidental damage for a fixed $99 deductible."
+      },
+      {
+        "title": "Check iPhone Liquid Contact Indicator (LCI)",
+        "detail": "On iPhone 15, 14, 13, and earlier: Eject the SIM tray and look inside the slot with a flashlight. If the white strip turned RED or PINK, the phone detected liquid intrusion. On US eSIM-only models (iPhone 14-16 US versions), technicians check internal LCI sensors."
+      },
+      {
+        "title": "Run 165Hz Acoustic Ejection First",
+        "detail": "Before going to the Apple Store, run our free 165Hz Water Eject tool 3 times and allow the device to air dry in front of a cool fan for 4 hours. In many cases, acoustic drainage restores full speaker and microphone functionality without needing a replacement."
+      },
+      {
+        "title": "Backup to iCloud Before Visiting Genius Bar",
+        "detail": "If internal circuits are damaged and Apple replaces the unit, your original device will be swapped. Connect to Wi-Fi and trigger a manual iCloud backup immediately while the screen is still responsive."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER tell Apple support you didn't drop it in water if the LCI is bright red (technicians inspect it immediately upon intake).",
+      "NEVER plug into lightning or USB-C charger until 100% dry to avoid permanent board corrosion."
+    ]
+  },
+  {
+    "slug": "how-to-eject-water-from-apple-watch",
+    "title": "How to Eject Water from Apple Watch (Water Lock & Sonic Pulse)",
+    "metaDesc": "How to manually turn on and clear Water Lock on Apple Watch Series 10, 9, 8, SE, and Ultra, plus emergency acoustic ejection if speaker remains muffled.",
+    "searchQuery": "how to eject water from apple watch",
+    "monthlyVolume": "130,000/mo",
+    "badge": "⌚ Apple Watch Water Lock",
+    "summary": "Swipe up to open Control Center on your Apple Watch, tap the water droplet icon (Water Lock), and press and hold the Digital Crown until a series of tones play and 'Unlocked' appears. Follow with our online 165Hz tone if sound stays muffled.",
+    "steps": [
+      {
+        "title": "Open Apple Watch Control Center",
+        "detail": "Press the side button (watchOS 10+) or swipe up from the bottom of the watch face to open Control Center."
+      },
+      {
+        "title": "Tap the Water Droplet Icon (Water Lock)",
+        "detail": "Tap the water drop icon. The screen will lock to prevent accidental water tap inputs while swimming, showering, or washing hands."
+      },
+      {
+        "title": "Press and Hold Digital Crown to Eject",
+        "detail": "When out of the water, press and hold the Digital Crown. The watch will vibrate and play a pulsing acoustic tone that physically pushes water droplets out of the speaker acoustic cavity."
+      },
+      {
+        "title": "Wipe with Microfiber & Test Audio",
+        "detail": "Dab the speaker slit on the left side of the watch case with a dry lint-free cloth. If audio volume is still low, open RemoveWaterFromPhone.com on your paired iPhone or watch browser and run 165Hz acoustic ejection."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER submerge Apple Watch in high-velocity water (water skiing, jet skiing, or scuba diving beyond Ultra depth ratings).",
+      "NEVER charge on the magnetic puck while watch chassis is soaking wet."
+    ]
   }
 ]
 
