@@ -1,0 +1,390 @@
+---
+// Interactive Custom Audio Tone & Frequency Generator Suite (20Hz - 20,000Hz)
+---
+
+<div class="glass-card" style="padding: 2rem 1.5rem; max-width: 720px; margin: 0 auto; border: 1px solid var(--border-active); border-radius: 1.25rem;">
+  
+  <!-- Header / Badge -->
+  <div style="text-align: center; margin-bottom: 1.5rem;">
+    <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.35rem 0.9rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 0.5rem;">
+      <span>🎛️</span>
+      <span>Precision Web Audio Synthesizer (20Hz – 20,000Hz)</span>
+    </div>
+    <h2 style="font-size: 1.65rem; font-weight: 800; color: #ffffff; margin-bottom: 0.35rem;">
+      Online Tone &amp; Frequency Generator
+    </h2>
+    <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 540px; margin: 0 auto; line-height: 1.5;">
+      Generate pure sine, square, sawtooth, or triangle audio tones. Calibrate speaker drivers, test hearing range, and eject moisture.
+    </p>
+  </div>
+
+  <!-- Giant Frequency Display -->
+  <div style="text-align: center; margin-bottom: 1.25rem; background: rgba(0,0,0,0.35); padding: 1.25rem 1rem; border-radius: 1rem; border: 1px solid var(--border-subtle);">
+    <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">
+      Current Output Frequency
+    </div>
+    <div id="freqDisplay" style="font-size: clamp(2.5rem, 7vw, 3.75rem); font-family: var(--font-mono); font-weight: 900; color: var(--cyan-neon); letter-spacing: -0.02em;">
+      165 <span style="font-size: 1.5rem; color: var(--text-dim); font-weight: 600;">Hz</span>
+    </div>
+    <div id="freqCategory" style="font-size: 0.82rem; font-weight: 700; color: #34d399; margin-top: 0.25rem;">
+      💧 Water Ejection Frequency
+    </div>
+  </div>
+
+  <!-- Real-time Oscilloscope Canvas -->
+  <div style="width: 100%; height: 75px; background: #030712; border-radius: 0.85rem; border: 1px solid var(--border-subtle); overflow: hidden; margin-bottom: 1.5rem; position: relative;">
+    <canvas id="toneWaveCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+    <div id="toneStatusOverlay" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-dim); pointer-events: none;">
+      [ READY: SINE WAVE 165Hz ]
+    </div>
+  </div>
+
+  <!-- Interactive Controls: Waveform Selectors -->
+  <div style="margin-bottom: 1.5rem;">
+    <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; text-align: center;">
+      Select Waveform Type
+    </label>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem;">
+      <button class="wave-btn active" data-wave="sine" style="padding: 0.6rem 0.3rem; border-radius: 0.65rem; border: 1px solid var(--cyan-neon); background: rgba(6,182,212,0.15); color: #ffffff; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s;">
+        ∿ Sine
+      </button>
+      <button class="wave-btn" data-wave="sawtooth" style="padding: 0.6rem 0.3rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.03); color: var(--text-muted); font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s;">
+        ⩓ Saw
+      </button>
+      <button class="wave-btn" data-wave="square" style="padding: 0.6rem 0.3rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.03); color: var(--text-muted); font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s;">
+        ⊓ Square
+      </button>
+      <button class="wave-btn" data-wave="triangle" style="padding: 0.6rem 0.3rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.03); color: var(--text-muted); font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s;">
+        ∧ Triangle
+      </button>
+    </div>
+  </div>
+
+  <!-- Master Interactive Slider -->
+  <div style="margin-bottom: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.4rem;">
+      <span>20 Hz (Sub-Bass)</span>
+      <span style="color: var(--cyan-neon); font-weight: 700;">Drag to Tune</span>
+      <span>20,000 Hz (Ultrasonic)</span>
+    </div>
+    <input 
+      type="range" 
+      id="freqSlider" 
+      min="20" 
+      max="20000" 
+      value="165" 
+      step="1"
+      aria-label="Frequency Range Slider"
+      style="width: 100%; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.1); outline: none; cursor: pointer; accent-color: #06b6d4;"
+    />
+  </div>
+
+  <!-- Fine-Tuning Step Buttons (±1Hz, ±10Hz, ±100Hz) -->
+  <div style="display: flex; justify-content: center; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.75rem;">
+    <button class="tune-btn" data-step="-100">-100Hz</button>
+    <button class="tune-btn" data-step="-10">-10Hz</button>
+    <button class="tune-btn" data-step="-1">-1Hz</button>
+    <button class="tune-btn" data-step="1">+1Hz</button>
+    <button class="tune-btn" data-step="10">+10Hz</button>
+    <button class="tune-btn" data-step="100">+100Hz</button>
+  </div>
+
+  <!-- Master Play / Stop Trigger -->
+  <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+    <button id="toggleToneBtn" style="background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #ffffff; border: none; padding: 1rem 1.5rem; border-radius: 9999px; font-weight: 800; font-size: 1.15rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 0 25px rgba(6,182,212,0.4); transition: transform 0.15s;">
+      <span id="tonePlayIcon" style="font-size: 1.25rem;">▶</span>
+      <span id="tonePlayText">PLAY TONE</span>
+    </button>
+  </div>
+
+  <!-- High-Demand Quick Presets -->
+  <div>
+    <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.65rem; text-align: center;">
+      Popular Acoustic Presets
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.5rem;">
+      <button class="preset-btn" data-freq="165" data-wave="sawtooth" data-label="💧 165Hz Water Eject">
+        💧 165Hz Eject
+      </button>
+      <button class="preset-btn" data-freq="60" data-wave="triangle" data-label="💨 60Hz Dust Shaker">
+        💨 60Hz Dust
+      </button>
+      <button class="preset-btn" data-freq="850" data-wave="sine" data-label="🎧 850Hz AirPods">
+        🎧 850Hz AirPods
+      </button>
+      <button class="preset-btn" data-freq="440" data-wave="sine" data-label="🎵 440Hz Concert A4">
+        🎵 440Hz A4
+      </button>
+      <button class="preset-btn" data-freq="528" data-wave="triangle" data-label="✨ 528Hz Solfeggio">
+        ✨ 528Hz Clarity
+      </button>
+      <button class="preset-btn" data-freq="432" data-wave="sine" data-label="🧘 432Hz Pure Harmony">
+        🧘 432Hz Harmony
+      </button>
+      <button class="preset-btn" data-freq="100" data-wave="sine" data-label="🔊 100Hz Bass Check">
+        🔊 100Hz Bass
+      </button>
+      <button class="preset-btn" data-freq="10000" data-wave="sine" data-label="⚡ 10kHz Treble">
+        ⚡ 10kHz Treble
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .tune-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tune-btn:hover {
+    background: rgba(6,182,212,0.15);
+    border-color: var(--cyan-neon);
+    color: #ffffff;
+  }
+  .preset-btn {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    padding: 0.5rem 0.4rem;
+    border-radius: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .preset-btn:hover {
+    background: rgba(6,182,212,0.12);
+    border-color: var(--cyan-neon);
+    color: #ffffff;
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    let audioCtx = null;
+    let osc = null;
+    let gainNode = null;
+    let isPlaying = false;
+    let currentFreq = 165;
+    let currentWave = 'sine';
+    let animId = null;
+
+    const freqDisplay = document.getElementById('freqDisplay');
+    const freqCategory = document.getElementById('freqCategory');
+    const freqSlider = document.getElementById('freqSlider');
+    const toggleBtn = document.getElementById('toggleToneBtn');
+    const playIcon = document.getElementById('tonePlayIcon');
+    const playText = document.getElementById('tonePlayText');
+    const canvas = document.getElementById('toneWaveCanvas');
+    const statusOverlay = document.getElementById('toneStatusOverlay');
+    const waveBtns = document.querySelectorAll('.wave-btn');
+    const tuneBtns = document.querySelectorAll('.tune-btn');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+
+    const ctx = canvas ? canvas.getContext('2d') : null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function getCategory(f) {
+      if (f === 165) return '💧 Water Ejection Frequency';
+      if (f === 60) return '💨 Dust Dislodgement Frequency';
+      if (f === 850) return '🎧 Earbud Micro-Driver Resonance';
+      if (f === 440) return '🎵 Standard Concert Pitch (A4)';
+      if (f === 528) return '✨ Solfeggio Clarity Frequency';
+      if (f === 432) return '🧘 Natural Harmonic Resonance';
+      if (f < 60) return '🔊 Sub-Bass Frequency (Felt > Heard)';
+      if (f < 250) return '🎸 Bass Range';
+      if (f < 2000) return '🗣️ Midrange / Vocal Spectrum';
+      if (f < 8000) return '⚡ High Treble Range';
+      return '🦇 Ultrasonic / Extended Highs';
+    }
+
+    function updateFreqUI() {
+      if (freqDisplay) freqDisplay.innerHTML = `${currentFreq} <span style="font-size: 1.5rem; color: var(--text-dim); font-weight: 600;">Hz</span>`;
+      if (freqSlider) freqSlider.value = currentFreq;
+      if (freqCategory) freqCategory.textContent = getCategory(currentFreq);
+      if (statusOverlay) statusOverlay.textContent = `[ ${isPlaying ? 'ACTIVE' : 'READY'}: ${currentWave.toUpperCase()} ${currentFreq}Hz ]`;
+    }
+
+    function drawWave() {
+      if (!ctx || !canvas) return;
+      const width = canvas.width = canvas.offsetWidth;
+      const height = canvas.height = canvas.offsetHeight;
+      let phase = 0;
+
+      function render() {
+        if (!isPlaying) {
+          ctx.clearRect(0, 0, width, height);
+          return;
+        }
+        animId = requestAnimationFrame(render);
+        ctx.fillStyle = 'rgba(3, 7, 18, 0.4)';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.beginPath();
+
+        const cycles = Math.min(20, Math.max(2, currentFreq / 100));
+        const sliceWidth = width / 100;
+        let x = 0;
+
+        for (let i = 0; i < 100; i++) {
+          let v = 0;
+          const t = (i / 100) * cycles * Math.PI * 2 + phase;
+
+          if (currentWave === 'sine') {
+            v = Math.sin(t);
+          } else if (currentWave === 'square') {
+            v = Math.sin(t) >= 0 ? 0.8 : -0.8;
+          } else if (currentWave === 'sawtooth') {
+            v = 2 * ((t / (Math.PI * 2)) - Math.floor(0.5 + (t / (Math.PI * 2))));
+          } else if (currentWave === 'triangle') {
+            v = 2 * Math.abs(2 * ((t / (Math.PI * 2)) - Math.floor((t / (Math.PI * 2)) + 0.5))) - 1;
+          }
+
+          const y = (height / 2) + (v * (height / 2.6));
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          x += sliceWidth;
+        }
+        ctx.stroke();
+        phase += 0.15;
+      }
+      render();
+    }
+
+    function startTone() {
+      initAudio();
+      isPlaying = true;
+
+      osc = audioCtx.createOscillator();
+      gainNode = audioCtx.createGain();
+
+      osc.type = currentWave;
+      osc.frequency.setValueAtTime(currentFreq, audioCtx.currentTime);
+
+      gainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.7, audioCtx.currentTime + 0.05);
+
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      osc.start();
+
+      if (toggleBtn) {
+        toggleBtn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+        if (playIcon) playIcon.textContent = '⏹';
+        if (playText) playText.textContent = 'STOP TONE';
+      }
+      updateFreqUI();
+      drawWave();
+    }
+
+    function stopTone() {
+      isPlaying = false;
+      if (osc) {
+        try {
+          osc.stop();
+          osc.disconnect();
+        } catch(e) {}
+        osc = null;
+      }
+      if (gainNode) {
+        try { gainNode.disconnect(); } catch(e) {}
+        gainNode = null;
+      }
+      if (animId) cancelAnimationFrame(animId);
+
+      if (toggleBtn) {
+        toggleBtn.style.background = 'linear-gradient(135deg, #06b6d4, #3b82f6)';
+        if (playIcon) playIcon.textContent = '▶';
+        if (playText) playText.textContent = 'PLAY TONE';
+      }
+      updateFreqUI();
+      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        if (isPlaying) stopTone();
+        else startTone();
+      });
+    }
+
+    if (freqSlider) {
+      freqSlider.addEventListener('input', (e) => {
+        currentFreq = parseInt(e.target.value, 10);
+        if (isPlaying && osc && audioCtx) {
+          osc.frequency.setValueAtTime(currentFreq, audioCtx.currentTime);
+        }
+        updateFreqUI();
+      });
+    }
+
+    waveBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        waveBtns.forEach(b => {
+          b.classList.remove('active');
+          b.style.background = 'rgba(255,255,255,0.03)';
+          b.style.borderColor = 'var(--border-subtle)';
+          b.style.color = 'var(--text-muted)';
+        });
+        btn.classList.add('active');
+        btn.style.background = 'rgba(6,182,212,0.15)';
+        btn.style.borderColor = 'var(--cyan-neon)';
+        btn.style.color = '#ffffff';
+
+        currentWave = btn.dataset.wave;
+        if (isPlaying && osc) {
+          osc.type = currentWave;
+        }
+        updateFreqUI();
+      });
+    });
+
+    tuneBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const step = parseInt(btn.dataset.step, 10);
+        currentFreq = Math.max(20, Math.min(20000, currentFreq + step));
+        if (isPlaying && osc && audioCtx) {
+          osc.frequency.setValueAtTime(currentFreq, audioCtx.currentTime);
+        }
+        updateFreqUI();
+      });
+    });
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFreq = parseInt(btn.dataset.freq, 10);
+        const wave = btn.dataset.wave;
+        if (wave) {
+          const targetWaveBtn = document.querySelector(`.wave-btn[data-wave="${wave}"]`);
+          if (targetWaveBtn) targetWaveBtn.click();
+        }
+        if (isPlaying && osc && audioCtx) {
+          osc.frequency.setValueAtTime(currentFreq, audioCtx.currentTime);
+        }
+        updateFreqUI();
+      });
+    });
+
+    updateFreqUI();
+  })();
+</script>
