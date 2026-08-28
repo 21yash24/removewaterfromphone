@@ -698,6 +698,130 @@
       "NEVER submerge Apple Watch in high-velocity water (water skiing, jet skiing, or scuba diving beyond Ultra depth ratings).",
       "NEVER charge on the magnetic puck while watch chassis is soaking wet."
     ]
+  },
+  {
+    "slug": "liquid-detected-in-usbc-connector-iphone",
+    "title": "Fix 'Liquid Detected in USB-C Connector' on iPhone 15 & iPhone 16",
+    "metaDesc": "Got the 'Charging Not Available / Liquid Detected in USB-C Connector' alert on iPhone 15 or 16? Safe steps to dry the USB-C port and whether Emergency Override is safe.",
+    "searchQuery": "liquid detected in usb c connector",
+    "monthlyVolume": "190,000/mo",
+    "badge": "⚡ iPhone 15/16 USB-C Alert",
+    "summary": "Unplug the USB-C cable immediately. Hold your iPhone 15/16 vertically with the port facing downward, tap gently against your palm, and place in front of a cool fan for 30–60 minutes. Avoid tapping 'Emergency Override' unless critical.",
+    "steps": [
+      {
+        "title": "Unplug USB-C Cable & Accessories",
+        "detail": "Disconnect chargers, USB-C headphones, or SSDs. When moisture is detected across the 24 internal USB-C pins, iOS disables charging to prevent short-circuits."
+      },
+      {
+        "title": "Tap iPhone Downward on Palm to Dislodge Droplets",
+        "detail": "Hold iPhone 15/16 upright with the USB-C port facing straight down. Tap gently against your hand to shake out pooled water."
+      },
+      {
+        "title": "Dry with Airflow (Not Rice or Heat)",
+        "detail": "Set iPhone upright near an open window or in front of a cool desk fan. Do NOT use canned air or cotton swabs, which can bend the central USB-C pin wafer."
+      },
+      {
+        "title": "Use Qi2 or MagSafe Wireless Charging in Emergencies",
+        "detail": "If you urgently need battery power while the port is wet, you can safely charge your iPhone wirelessly via MagSafe or Qi2 wireless charger (dry the glass back first)."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER use hair dryers or compressed air (damages internal microphone membranes).",
+      "NEVER insert paper towels or cotton swabs into the USB-C port."
+    ]
+  },
+  {
+    "slug": "apple-rice-warning-wet-phone-myth",
+    "title": "Why Apple Officially Warns: Don't Put Wet Phones in Rice",
+    "metaDesc": "Learn why Apple officially warned users NOT to put wet iPhones in rice in 2024. Discover the scientific dangers of rice starch and the correct air-drying protocol.",
+    "searchQuery": "does rice work for wet phone",
+    "monthlyVolume": "220,000/mo",
+    "badge": "🧪 Scientific Fact vs Myth",
+    "summary": "In an official support bulletin, Apple stated that putting a wet iPhone in uncooked rice allows microscopic starch granules and mineral dust to penetrate charging ports and acoustic chambers, causing permanent mechanical damage. Use cool air ventilation and acoustic 165Hz ejection instead.",
+    "steps": [
+      {
+        "title": "The Chemistry: Why Rice Fails as a Desiccant",
+        "detail": "Uncooked rice has very low hygroscopic absorption speed in open air. Studies show exposed air-drying near a fan evaporates moisture 3x faster than submerging a phone in a bowl of rice."
+      },
+      {
+        "title": "The Real Danger: Starch Slurry & Port Clogging",
+        "detail": "When moisture dissolves rice powder, it creates a sticky starch glue that hardens inside charging port pins and speaker micro-mesh, requiring expensive port assembly replacements."
+      },
+      {
+        "title": "The Proper Protocol: Vertical Air Drying",
+        "detail": "Stand phone vertically with ports aimed down onto a lint-free cloth in a room with active air circulation (fan or breeze)."
+      },
+      {
+        "title": "Use Dedicated Silica Gel Packs if Enclosed",
+        "detail": "If using a container, use synthetic non-dusting silica gel desiccant packs, which absorb moisture without producing particulate debris."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER use uncooked rice, oatmeal, or flour.",
+      "NEVER heat the device to speed up evaporation."
+    ]
+  },
+  {
+    "slug": "sauna-steam-and-hot-tub-phone-water-damage",
+    "title": "Phone in Sauna, Steam Room, or Hot Tub? Steam Damage Protocol",
+    "metaDesc": "Took your phone into a sauna, steam room, shower, or hot tub? Learn how water vapor and hot tub chemicals bypass IP68 seals and how to recover your device.",
+    "searchQuery": "phone in sauna steam room",
+    "monthlyVolume": "110,000/mo",
+    "badge": "🧖 Sauna & Hot Tub Steam Fix",
+    "summary": "Steam and high-temperature water vapor molecules are microscopic and penetrate waterproof IP68 rubber gaskets easily. Turn off your device immediately, avoid rapid cooling (which triggers internal condensation), and dry in an airtight container with silica gel.",
+    "steps": [
+      {
+        "title": "Turn Off Immediately & Remove Case",
+        "detail": "Power down the device. Remove phone cases, which trap hot humid air and prevent internal vapor from escaping."
+      },
+      {
+        "title": "Do NOT Place in Fridge (Prevents Condensation)",
+        "detail": "Never place a hot, steamy phone into a refrigerator or freezer. Rapid temperature drops cause internal vapor to instantly condense into liquid droplets onto motherboard chips."
+      },
+      {
+        "title": "Eject SIM Tray to Equalize Vapor Pressure",
+        "detail": "Pop out the SIM tray so humid air inside the chassis can ventilate outward into ambient room air."
+      },
+      {
+        "title": "Run 165Hz Acoustic Sweep Once Cooled",
+        "detail": "After reaching room temperature, run our 165Hz Water Eject tool 3 times to clear condensation trapped in the speaker grilles."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER take an IP68 phone into saunas or steam rooms above 45°C (113°F) (heat melts waterproof adhesives).",
+      "NEVER charge until device has cooled and dried for at least 6 hours."
+    ]
+  },
+  {
+    "slug": "one-airpod-quiet-after-water-or-sweat",
+    "title": "One AirPod Quiet or Muffled After Water or Sweat? How to Fix",
+    "metaDesc": "Is your left or right AirPod much quieter than the other after water, shower, or workout sweat? Step-by-step acoustic extraction and mesh cleaning protocol.",
+    "searchQuery": "one airpod quiet after water",
+    "monthlyVolume": "150,000/mo",
+    "badge": "🎧 AirPods Audio Recovery",
+    "summary": "When sweat or water enters an AirPod, surface tension seals the dual acoustic grilles, cutting volume by 80%. Remove the silicone tip, face the black mesh downward, play our calibrated 850Hz tone, and dab with a dry microfiber cloth.",
+    "steps": [
+      {
+        "title": "Remove Silicone Ear Tip (AirPods Pro)",
+        "detail": "Firmly pull the silicone tip off the AirPod body. Liquid and earwax slurry often pool behind the oval mesh barrier."
+      },
+      {
+        "title": "Wipe with Dry Lint-Free Microfiber",
+        "detail": "Thoroughly wipe the outer black speaker grilles and side acoustic vents with a dry microfiber cloth."
+      },
+      {
+        "title": "Run 850Hz High-Frequency Ejection Tone",
+        "detail": "Open RemoveWaterFromPhone.com on your phone, connect AirPods, and switch to '🎧 AirPods / Buds (850Hz)' mode. Hold the quiet AirPod with mesh facing down. The high-frequency sonic vibrations will break the liquid surface tension."
+      },
+      {
+        "title": "Suck Air Gently or Use Blu-Tack (If Still Muffled)",
+        "detail": "If earwax and water formed a dry crust: press a piece of adhesive putty (Blu-Tack) gently onto the mesh to lift out stubborn debris."
+      }
+    ],
+    "whatNotToDo": [
+      "NEVER submerge AirPods in water or alcohol to 'rinse' them.",
+      "NEVER use toothpicks with excessive force (tears internal transducer membrane)."
+    ]
   }
 ]
 
