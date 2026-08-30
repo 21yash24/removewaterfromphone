@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AudioEjector from '../components/AudioEjector.astro';
+---
+
+<BaseLayout
+  title="Water Eject Android — Remove Water From Android Phone Speaker (Free)"
+  description="Free water ejector for Android phones. Plays 165Hz acoustic tone to push water out of Samsung, Pixel, OnePlus, Xiaomi, and Motorola speakers. No app download needed."
+  canonicalUrl="/water-eject-android"
+>
+  <div class="container-custom">
+
+    <!-- Hero -->
+    <div style="text-align: center; max-width: 700px; margin: 0 auto 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.3); padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: #34d399; margin-bottom: 0.75rem;">
+        <span>🤖</span>
+        <span>Android Water Eject</span>
+      </div>
+      <h1 style="font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.15; margin-bottom: 0.75rem;">
+        Remove Water From <span class="gradient-text-cyan">Android Speaker</span>
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; max-width: 580px; margin: 0 auto 1.5rem;">
+        Unlike Apple Watch which has built-in Water Lock, Android phones have no native water ejection feature. This free browser tool fills that gap — works on all Android phones, no app install required.
+      </p>
+    </div>
+
+    <!-- Main Tool -->
+    <AudioEjector />
+
+    <!-- Samsung Specific -->
+    <section style="margin-top: 3rem; max-width: 750px; margin-left: auto; margin-right: auto;">
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.75rem;">Does Samsung Have a Built-In Speaker Cleaner?</h2>
+      <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;">
+        Some Samsung Galaxy phones (S21 and newer) include a hidden <strong style="color: var(--text-main);">"Clear Speaker"</strong> feature in the Sound Settings. When enabled, it plays a short vibration tone to eject small amounts of water. However, this built-in feature:
+      </p>
+      <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.25rem;">
+        {[
+          "Only works on newer Samsung Galaxy flagship models",
+          "Plays a very short, single-pass tone (not sustained 165Hz)",
+          "Is hidden in Settings → Sounds and Vibrations → Clear Speaker",
+          "Cannot be customized for frequency, duration, or mode"
+        ].map(item => (
+          <li style="display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.875rem; color: var(--text-muted);">
+            <span style="color: #fbbf24; margin-top: 0.1rem;">⚠️</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+      <p style="color: var(--text-muted); line-height: 1.7;">
+        Our tool runs a sustained, calibrated 165Hz tone for as long as needed — far more effective for heavy water exposure.
+      </p>
+    </section>
+
+    <!-- Android Brand Compatibility -->
+    <section style="margin-top: 3rem; max-width: 750px; margin-left: auto; margin-right: auto;">
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">Compatible Android Phones</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
+        {[
+          { brand: "Samsung", emoji: "📱", models: ["Galaxy S24 Ultra", "Galaxy S24+", "Galaxy S23 FE", "Galaxy A55", "Galaxy Z Fold 6"] },
+          { brand: "Google Pixel", emoji: "🔵", models: ["Pixel 9 Pro XL", "Pixel 9 Pro", "Pixel 9", "Pixel 8a", "Pixel 7a"] },
+          { brand: "OnePlus", emoji: "🔴", models: ["OnePlus 12", "OnePlus 12R", "OnePlus Nord 4", "OnePlus Open"] },
+          { brand: "Xiaomi", emoji: "🟠", models: ["Xiaomi 14 Ultra", "Xiaomi 14", "Redmi Note 13 Pro+", "POCO F6 Pro"] },
+          { brand: "Motorola", emoji: "🔵", models: ["Edge 50 Ultra", "Edge 50 Pro", "Razr 50 Ultra", "Moto G84 5G"] },
+          { brand: "Others", emoji: "📱", models: ["Sony Xperia 1 VI", "ASUS ROG Phone 8", "Nothing Phone 2a", "Vivo X100 Pro"] },
+        ].map(({ brand, emoji, models }) => (
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 0.85rem; padding: 1rem;">
+            <div style="font-size: 0.75rem; font-weight: 800; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem;">{emoji} {brand}</div>
+            {models.map(m => (
+              <div style="font-size: 0.78rem; color: var(--text-muted); padding: 0.2rem 0; display: flex; align-items: center; gap: 0.35rem;">
+                <span style="color: #34d399; font-size: 0.65rem;">✓</span> {m}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- USB-C Moisture Warning -->
+    <section style="margin-top: 3rem; max-width: 750px; margin-left: auto; margin-right: auto;">
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">Android "Moisture Detected" USB-C Warning</h2>
+      <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 0.85rem; padding: 1.25rem;">
+        <p style="color: #fca5a5; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.5rem;">⚠️ Important: This Tool Does NOT Clear the USB-C Port</p>
+        <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.65;">
+          The "Moisture Detected" warning on Samsung and Android phones is triggered by the charging port sensor, not the speaker. <strong style="color: var(--text-main);">Do not charge your phone while this warning is active.</strong> Only the speaker grille can be cleared with acoustic frequency. For the USB-C port, allow 30–60 minutes of air drying with the phone upside down.
+        </p>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section style="margin-top: 3rem; max-width: 750px; margin-left: auto; margin-right: auto; margin-bottom: 4rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">How to Eject Water From Android Speaker</h2>
+      <ol style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.85rem;">
+        {[
+          ["1", "🔌", "Disconnect Bluetooth earbuds or speakers"],
+          ["2", "🔊", "Set Android volume to maximum (use volume rocker)"],
+          ["3", "💧", "Press 'Eject Water' above — 165Hz tone starts playing"],
+          ["4", "📱", "Face phone speaker downward toward a surface or paper towel"],
+          ["5", "👀", "You may see small water droplets appear — this means it's working"],
+          ["6", "🔁", "Repeat 2–3 times and wait 10 minutes between cycles for stubborn water"],
+        ].map(([num, emoji, text]) => (
+          <li style="display: flex; gap: 1rem; align-items: flex-start; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 0.75rem; padding: 0.85rem 1rem;">
+            <span style="font-size: 0.85rem; font-weight: 900; color: var(--cyan-neon); min-width: 1.5rem;">{num}</span>
+            <span style="font-size: 1.1rem; min-width: 1.5rem;">{emoji}</span>
+            <span style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">{text}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+  </div>
+</BaseLayout>
