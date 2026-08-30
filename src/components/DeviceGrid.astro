@@ -45,10 +45,10 @@ const popularBrands = ["All", "🎧 Earbuds & AirPods", "Apple", "Samsung", "Goo
 
   <!-- Device Cards Grid -->
   <div id="deviceCardsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
-    {devices.map((dev, idx) => (
+    {devices.map((dev) => (
       <a 
         href={`/clean/${dev.slug}`} 
-        class={`glass-card device-item-card ${idx >= 24 ? 'device-extra-item' : ''}`}
+        class="glass-card device-item-card"
         data-name={dev.name.toLowerCase()} 
         data-brand={dev.brand}
         data-category={dev.category}
@@ -66,18 +66,6 @@ const popularBrands = ["All", "🎧 Earbuds & AirPods", "Apple", "Samsung", "Goo
         </div>
       </a>
     ))}
-  </div>
-
-  <!-- Progressive Expand Button -->
-  <div id="showAllDevicesContainer" style="text-align: center; margin-top: 2rem;">
-    <button
-      type="button"
-      id="showAllDevicesBtn"
-      class="glass-pill"
-      style="padding: 0.75rem 2rem; font-size: 0.9rem; font-weight: 700; color: var(--cyan-neon); border: 1px solid var(--cyan-neon); background: rgba(6, 182, 212, 0.1); border-radius: 9999px; cursor: pointer; transition: all 0.2s ease;"
-    >
-      📱 View All 100+ Phone & Earbud Profiles ↓
-    </button>
   </div>
 
   <div id="noDeviceResults" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
@@ -101,9 +89,6 @@ const popularBrands = ["All", "🎧 Earbuds & AirPods", "Apple", "Samsung", "Goo
     color: var(--text-main);
     box-shadow: 0 4px 20px rgba(0,0,0,0.3);
   }
-  .device-extra-item.collapsed {
-    display: none !important;
-  }
 </style>
 
 <script is:inline>
@@ -111,25 +96,12 @@ const popularBrands = ["All", "🎧 Earbuds & AirPods", "Apple", "Samsung", "Goo
     const searchInput = document.getElementById('deviceSearchInput');
     const brandPills = document.querySelectorAll('.brand-filter-pill');
     const cards = document.querySelectorAll('.device-item-card');
-    const extraCards = document.querySelectorAll('.device-extra-item');
-    const showAllBtn = document.getElementById('showAllDevicesBtn');
-    const showAllContainer = document.getElementById('showAllDevicesContainer');
     const noResults = document.getElementById('noDeviceResults');
     let currentBrand = 'All';
-    let isExpanded = false;
-
-    // Start with extra cards collapsed for instant initial paint
-    extraCards.forEach(c => c.classList.add('collapsed'));
 
     function filterDevices() {
       const query = (searchInput?.value || '').toLowerCase().trim();
-      const hasFilter = query !== '' || currentBrand !== 'All';
       let visibleCount = 0;
-
-      // Auto-expand if user interacts with search or filters
-      if (hasFilter && !isExpanded) {
-        expandAll();
-      }
 
       cards.forEach(card => {
         const name = card.getAttribute('data-name') || '';
@@ -147,9 +119,7 @@ const popularBrands = ["All", "🎧 Earbuds & AirPods", "Apple", "Samsung", "Goo
           matchesBrand = brand.toLowerCase().includes(currentBrand.toLowerCase());
         }
 
-        const isCollapsedExtra = !isExpanded && !hasFilter && card.classList.contains('device-extra-item');
-
-        if (matchesQuery && matchesBrand && !isCollapsedExtra) {
+        if (matchesQuery && matchesBrand) {
           card.style.display = 'flex';
           visibleCount++;
         } else {
@@ -160,25 +130,6 @@ const popularBrands = ["All", "🎧 Earbuds & AirPods", "Apple", "Samsung", "Goo
       if (noResults) {
         noResults.style.display = visibleCount === 0 ? 'block' : 'none';
       }
-
-      if (showAllContainer) {
-        showAllContainer.style.display = (!isExpanded && !hasFilter) ? 'block' : 'none';
-      }
-    }
-
-    function expandAll() {
-      isExpanded = true;
-      extraCards.forEach(c => c.classList.remove('collapsed'));
-      if (showAllContainer) {
-        showAllContainer.style.display = 'none';
-      }
-    }
-
-    if (showAllBtn) {
-      showAllBtn.addEventListener('click', () => {
-        expandAll();
-        filterDevices();
-      });
     }
 
     if (searchInput) {
