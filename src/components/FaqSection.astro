@@ -1,51 +1,25 @@
 ---
-const faqs = [
-  {
-    q: "How does this water eject sound actually work?",
-    a: "When water enters a smartphone speaker grille, surface tension can trap liquid droplets across the fine mesh openings. Our tool plays a calibrated 165Hz tone with modulated pressure waves. This produces rapid vibrations designed to create localized air displacement and assist in forcing trapped moisture outward."
-  },
-  {
-    q: "Does the water eject sound actually work?",
-    a: "Yes, for liquid trapped on the outer speaker mesh and grille openings. The 165Hz tone causes the speaker cone to oscillate with rapid physical stroke excursion, generating air pressure pulses that help dislodge standing droplets. However, results vary based on liquid type (freshwater vs salt/soda) and exposure depth. It cannot fix internal electrical component damage if water breached deep motherboard circuits."
-  },
-  {
-    q: "Will this sound damage my phone or earbuds speaker?",
-    a: "No. The oscillator generates standard audio waveforms within safe consumer electronics frequency limits (20Hz–20,000Hz), operating at normal playback output levels."
-  },
-  {
-    q: "How many times should I run the cleaning cycle?",
-    a: "We recommend running the 60-second cleaning cycle 2 to 3 times while keeping the speaker grille pointed downward toward a clean cloth. After each cycle, gently wipe the speaker ports, then test your audio clarity."
-  },
-  {
-    q: "Can I use this on AirPods, Galaxy Buds, and Apple Watch?",
-    a: "Yes. For AirPods and wireless earbuds, switch to the '🎧 Earbuds (850Hz)' mode, which is tuned for smaller micro-drivers. For Apple Watch or smartwatches, use the standard 165Hz mode."
-  },
-  {
-    q: "Can I use uncooked rice to dry my phone speaker?",
-    a: "No! Major phone manufacturers strongly advise against rice. Rice does not accelerate evaporation, and dry starch dust enters speaker ports and charging connectors, forming a cement-like crust that permanently mutes audio."
-  },
-  {
-    q: "What if my speaker still sounds muffled after several cycles?",
-    a: "If audio remains muffled, residual moisture may require more time to evaporate naturally, or dried mineral deposits may be obstructing the mesh. Prop your device upright in a well-ventilated room with cool airflow for 2–4 hours. If distortion persists, contact an authorized repair provider."
-  },
-  {
-    q: "Does this replace professional water damage repair?",
-    a: "No. Acoustic ejection is an emergency first-aid step to assist in dislodging surface moisture from speaker openings. It cannot repair internal motherboard corrosion or replace damaged internal components. Results vary depending on device condition and liquid exposure."
-  }
-];
+import { getTranslation } from '../data/translations';
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang } = Astro.props;
+const t = getTranslation(lang);
 ---
 
 <section id="faq" style="margin-top: 4rem;">
   <div style="text-align: center; margin-bottom: 2.5rem;">
     <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-subtle); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
-      Common Questions
+      {t.faq.badge}
     </div>
-    <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;">Frequently Asked Questions</h2>
-    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem;">Everything you need to know about acoustic water ejection and phone speaker maintenance.</p>
+    <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;">{t.faq.title}</h2>
+    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem;">{t.faq.sub}</p>
   </div>
 
   <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
-    {faqs.map((faq) => (
+    {t.faq.items.map((faq) => (
       <details class="glass-card faq-details" style="padding: 1.25rem 1.5rem; cursor: pointer;">
         <summary class="faq-summary" style="font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none;">
           <span class="card-heading">{faq.q}</span>

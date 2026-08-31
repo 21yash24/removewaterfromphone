@@ -108,6 +108,7 @@ const loc = localizedContent[lang.code] || {
   title={loc.title}
   description={loc.desc}
   canonicalUrl={`/${lang.code}/vibrate-to-remove-water-from-phone`}
+  lang={lang.code}
 >
   <div class="container-custom" style="max-width: 860px; padding: 1.5rem 1rem 4rem;">
     <!-- Breadcrumbs -->
@@ -131,16 +132,16 @@ const loc = localizedContent[lang.code] || {
 
     <!-- Master Interactive Audio Tool -->
     <div style="margin-bottom: 3.5rem;">
-      <AudioEjector />
+      <AudioEjector lang={lang.code} />
     </div>
 
     <!-- How It Works Step-by-Step -->
-    <HowItWorks />
+    <HowItWorks lang={lang.code} />
 
     <!-- Device Directory -->
-    <DeviceGrid />
+    <DeviceGrid lang={lang.code} />
 
     <!-- FAQ Accordion -->
-    <FaqSection />
+    <FaqSection lang={lang.code} />
   </div>
 </BaseLayout>

@@ -20,6 +20,7 @@ const { lang } = Astro.props;
   title={lang.title}
   description={lang.metaDesc}
   canonicalUrl={`/${lang.code}`}
+  lang={lang.code}
 >
   <div class="container-custom">
     <!-- Language Notice Pill -->
@@ -42,15 +43,15 @@ const { lang } = Astro.props;
     </div>
 
     <!-- Master Interactive Tool -->
-    <AudioEjector />
+    <AudioEjector lang={lang.code} />
 
     <!-- Step-By-Step Emergency First Aid -->
-    <HowItWorks />
+    <HowItWorks lang={lang.code} />
 
     <!-- Device Directory -->
-    <DeviceGrid />
+    <DeviceGrid lang={lang.code} />
 
     <!-- FAQ Accordion -->
-    <FaqSection />
+    <FaqSection lang={lang.code} />
   </div>
 </BaseLayout>

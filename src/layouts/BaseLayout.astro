@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import languages from '../data/languages.json';
+import { getTranslation } from '../data/translations';
 
 export interface Props {
   title?: string;
@@ -8,6 +9,7 @@ export interface Props {
   canonicalUrl?: string;
   device?: string;
   mode?: string;
+  lang?: string;
 }
 
 const {
@@ -15,13 +17,15 @@ const {
   description = "Eject trapped water, moisture, and dust from your iPhone, Android, AirPods, or Apple Watch speaker. 165Hz acoustic tone with synchronized mobile vibration. Free & instant.",
   canonicalUrl = "https://removewaterfromphone.com",
   device,
-  mode
+  mode,
+  lang
 } = Astro.props;
 
 const siteUrl = "https://removewaterfromphone.com";
 const fullCanonical = canonicalUrl.startsWith('http') ? canonicalUrl : `${siteUrl}${canonicalUrl}`;
 const pathname = canonicalUrl.startsWith('http') ? new URL(canonicalUrl).pathname : canonicalUrl;
-const activeLang = languages.find(l => pathname === `/${l.code}` || pathname.startsWith(`/${l.code}/`))?.code || '';
+const activeLang = lang || languages.find(l => pathname === `/${l.code}` || pathname.startsWith(`/${l.code}/`))?.code || '';
+const t = getTranslation(activeLang);
 
 const softwareSchema = {
   "@context": "https://schema.org",
@@ -270,12 +274,12 @@ const webSiteSchema = {
 
       <!-- Desktop Nav Items (Clean, uncluttered, smooth hover) -->
       <nav class="desktop-nav" style="display: flex; align-items: center; gap: 1.25rem;">
-        <a href="/remove-water-from-airpods" class="nav-text-link">🎧 AirPods</a>
-        <a href="/tone-generator" class="nav-text-link">🎛️ Tone Generator</a>
-        <a href="/drying-time-calculator" class="nav-text-link">⏱️ Drying Time</a>
-        <a href="/speaker-test" class="nav-text-link">🔊 Sound Test</a>
-        <a href="/mic-test" class="nav-text-link">🎙️ Mic Test</a>
-        <a href="/#guides" class="nav-text-link">📖 Guides</a>
+        <a href="/remove-water-from-airpods" class="nav-text-link">🎧 {t.nav.airpods}</a>
+        <a href="/tone-generator" class="nav-text-link">🎛️ {t.nav.toneGen}</a>
+        <a href="/drying-time-calculator" class="nav-text-link">⏱️ {t.nav.dryingTime}</a>
+        <a href="/speaker-test" class="nav-text-link">🔊 {t.nav.soundTest}</a>
+        <a href="/mic-test" class="nav-text-link">🎙️ {t.nav.micTest}</a>
+        <a href="/#guides" class="nav-text-link">📖 {t.nav.guides}</a>
       </nav>
 
       <!-- Right Action Items -->
@@ -315,11 +319,11 @@ const webSiteSchema = {
         <img src="/logo.png" alt="RWFP" width="44" height="44" style="display: block; border-radius: 0.75rem; object-fit: cover;" />
       </div>
       <div style="flex: 1; min-width: 0;">
-        <div style="font-weight: 700; font-size: 0.9rem; color: #ffffff; margin-bottom: 0.15rem;">Add to Home Screen</div>
-        <div style="font-size: 0.78rem; color: var(--text-muted);">One tap water eject — always ready</div>
+        <div style="font-weight: 700; font-size: 0.9rem; color: #ffffff; margin-bottom: 0.15rem;">{t.nav.pwaTitle}</div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);">{t.nav.pwaSub}</div>
       </div>
       <div style="display: flex; gap: 0.5rem; flex-shrink: 0;">
-        <button id="pwa-install-btn" style="background: linear-gradient(135deg, #06b6d4, #2563eb); color: white; border: none; border-radius: 0.65rem; padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 700; cursor: pointer;">Install</button>
+        <button id="pwa-install-btn" style="background: linear-gradient(135deg, #06b6d4, #2563eb); color: white; border: none; border-radius: 0.65rem; padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 700; cursor: pointer;">{t.nav.install}</button>
         <button id="pwa-dismiss-btn" style="background: rgba(255,255,255,0.08); color: var(--text-muted); border: none; border-radius: 0.65rem; padding: 0.5rem 0.65rem; font-size: 0.85rem; cursor: pointer;">✕</button>
       </div>
     </div>
@@ -336,7 +340,7 @@ const webSiteSchema = {
       <!-- Global Languages Bar -->
       <div class="glass-card" style="border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
         <span style="font-size: 0.82rem; font-weight: 700; color: var(--cyan-neon); display: flex; align-items: center; gap: 0.35rem;">
-          <span>🌐</span> Global Editions:
+          <span>🌐</span> {t.nav.globalEditions}
         </span>
         <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.8rem;">
           <a href="/" class="card-heading" style="text-decoration: none; font-weight: 700;">🇺🇸 English</a>

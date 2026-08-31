@@ -1,35 +1,52 @@
 ---
+import { getTranslation } from '../data/translations';
+
 export interface Props {
   defaultFreq?: number;
   deviceName?: string;
   category?: string;
+  lang?: string;
 }
 
 const {
   defaultFreq = 165,
   deviceName = "All Smartphones",
-  category = "Phone"
+  category = "Phone",
+  lang
 } = Astro.props;
+
+const t = getTranslation(lang);
 ---
 
-<div class="glass-card" style="padding: 1.5rem 1rem 1.75rem; max-width: 620px; margin: 0 auto; text-align: center; border: 1px solid var(--border-active);">
+<div class="glass-card" id="audioEjectorRoot"
+  data-i18n-ready={t.audioEjector.readyStatus}
+  data-i18n-emitting={t.audioEjector.emittingStatus}
+  data-i18n-complete={t.audioEjector.completeStatus}
+  data-i18n-eject={t.audioEjector.btnEject}
+  data-i18n-stop={t.audioEjector.btnStop}
+  data-i18n-subeject={t.audioEjector.subEject}
+  data-i18n-substop={t.audioEjector.subStop}
+  data-i18n-subcleaning={t.audioEjector.subCleaning}
+  data-i18n-copied={t.audioEjector.copied}
+  data-i18n-share={t.audioEjector.shareBtn}
+  style="padding: 1.5rem 1rem 1.75rem; max-width: 620px; margin: 0 auto; text-align: center; border: 1px solid var(--border-active);">
   <!-- Mode Selector Pills (Compact 2x2 on mobile, 4-row on desktop) -->
   <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-bottom: 1.25rem;">
     <button class={`mode-tab ${defaultFreq !== 850 ? 'active' : ''}`} data-mode="water" data-freq={defaultFreq === 850 ? 165 : defaultFreq}>
       <span>💧</span>
-      <span>Water ({defaultFreq === 850 ? 165 : defaultFreq}Hz)</span>
+      <span>{t.audioEjector.waterTab.includes('(') ? t.audioEjector.waterTab.replace(/\d+Hz/, `${defaultFreq === 850 ? 165 : defaultFreq}Hz`) : `${t.audioEjector.waterTab} (${defaultFreq === 850 ? 165 : defaultFreq}Hz)`}</span>
     </button>
     <button class="mode-tab" data-mode="dust" data-freq="60">
       <span>💨</span>
-      <span>Dust (60Hz)</span>
+      <span>{t.audioEjector.dustTab}</span>
     </button>
     <button class={`mode-tab ${defaultFreq === 850 ? 'active' : ''}`} data-mode="earbuds" data-freq="850">
       <span>🎧</span>
-      <span>AirPods / Buds</span>
+      <span>{t.audioEjector.earbudsTab}</span>
     </button>
     <button class="mode-tab" data-mode="stereo" data-freq="440">
       <span>🔊</span>
-      <span>Stereo Test</span>
+      <span>{t.audioEjector.stereoTab}</span>
     </button>
   </div>
 
@@ -40,28 +57,28 @@ const {
 
     <button id="ejectBtn" class="sonic-button" style="width: 165px; height: 165px;" aria-label="Eject Water from Speaker">
       <div id="btnIcon" style="font-size: 2.5rem; transition: transform 0.2s;">💧</div>
-      <div id="btnText" style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; letter-spacing: 0.02em;">EJECT WATER</div>
-      <div id="btnSub" style="font-size: 0.7rem; opacity: 0.9; font-weight: 600; text-transform: uppercase;">TAP TO CLEAN</div>
+      <div id="btnText" style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; letter-spacing: 0.02em;">{t.audioEjector.btnEject}</div>
+      <div id="btnSub" style="font-size: 0.7rem; opacity: 0.9; font-weight: 600; text-transform: uppercase;">{t.audioEjector.subEject}</div>
     </button>
   </div>
 
   <!-- Volume Hint Badge -->
   <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); padding: 0.35rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; color: #38bdf8; font-weight: 600; margin-bottom: 1rem;">
     <span>🔊</span>
-    <span>Turn volume to 100% for maximum acoustic ejection</span>
+    <span>{t.audioEjector.volTip}</span>
   </div>
 
   <!-- Real-time Waveform Canvas -->
   <div class="waveform-container" style="width: 100%; height: 50px; border-radius: 0.75rem; border: 1px solid var(--border-subtle); overflow: hidden; margin-bottom: 1rem; position: relative;">
     <canvas id="waveCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
     <div id="statusOverlay" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-dim);">
-      [ READY: {defaultFreq}Hz ]
+      {t.audioEjector.readyStatus.replace('{freq}', `${defaultFreq}`)}
     </div>
   </div>
 
   <!-- 60-Second Auto-Clean Timer & Progress -->
   <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.35rem;">
-    <span>Cleaning Cycle</span>
+    <span>{t.audioEjector.cycleLabel}</span>
     <span id="timerDisplay" style="font-family: var(--font-mono); color: var(--cyan-neon); font-weight: 700;">60s</span>
   </div>
   
@@ -72,11 +89,11 @@ const {
   <!-- Trust & Quick Share Toolbar -->
   <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
     <div style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: var(--text-dim);">
-      <span>🛡️</span> <span>Calibrated safe for all acoustic membranes</span>
+      <span>🛡️</span> <span>{t.audioEjector.safeMembranes}</span>
     </div>
     <button id="shareToolBtn" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; padding: 0.35rem 0.75rem; color: var(--text-main); border: 1px solid var(--border-subtle); cursor: pointer; background: rgba(255,255,255,0.03);">
       <span>📤</span>
-      <span id="shareBtnText">Share Emergency Tool</span>
+      <span id="shareBtnText">{t.audioEjector.shareBtn}</span>
     </button>
   </div>
 </div>
@@ -93,6 +110,17 @@ const {
   let animId = null;
   let stereoPanner = null;
   let stereoTimer = null;
+
+  const root = document.getElementById('audioEjectorRoot');
+  const strReady = root?.dataset.i18nReady || '[ READY: {freq}Hz ]';
+  const strEmitting = root?.dataset.i18nEmitting || '[ EMITTING: {freq}Hz ACOUSTIC PULSE ]';
+  const strComplete = root?.dataset.i18nComplete || '[ COMPLETE - TEST AUDIO ]';
+  const strEject = root?.dataset.i18nEject || 'EJECT WATER';
+  const strStop = root?.dataset.i18nStop || 'STOP';
+  const strSubEject = root?.dataset.i18nSubeject || 'TAP TO CLEAN';
+  const strSubCleaning = root?.dataset.i18nSubcleaning || 'EMITTING SOUND';
+  const strCopied = root?.dataset.i18nCopied || 'Link Copied!';
+  const strShare = root?.dataset.i18nShare || 'Share Emergency Tool';
 
   const ejectBtn = document.getElementById('ejectBtn');
   const btnIcon = document.getElementById('btnIcon');
@@ -223,11 +251,11 @@ const {
     // UI Updates
     ejectBtn.classList.add('is-active');
     btnIcon.textContent = '⏹️';
-    btnText.textContent = 'STOP';
-    btnSub.textContent = 'CLEANING IN PROGRESS';
+    btnText.textContent = strStop;
+    btnSub.textContent = strSubCleaning;
     ripple1.style.display = 'block';
     ripple2.style.display = 'block';
-    statusOverlay.textContent = `[ ACTIVE: ${currentFreq}Hz ]`;
+    statusOverlay.textContent = strEmitting.replace('{freq}', `${currentFreq}`);
 
     startVibration();
     drawWaveform();
@@ -280,11 +308,11 @@ const {
     // UI Reset
     ejectBtn.classList.remove('is-active');
     btnIcon.textContent = currentMode === 'water' ? '💧' : (currentMode === 'dust' ? '💨' : (currentMode === 'earbuds' ? '🎧' : '🔊'));
-    btnText.textContent = 'EJECT WATER';
-    btnSub.textContent = 'TAP TO CLEAN';
+    btnText.textContent = strEject;
+    btnSub.textContent = strSubEject;
     ripple1.style.display = 'none';
     ripple2.style.display = 'none';
-    statusOverlay.textContent = `[ READY: ${currentFreq}Hz ]`;
+    statusOverlay.textContent = strReady.replace('{freq}', `${currentFreq}`);
     timerDisplay.textContent = '60s';
     cleaningProgressBar.style.width = '0%';
 
@@ -295,6 +323,9 @@ const {
 
   function handleCleanComplete() {
     stopSound();
+    if (statusOverlay) {
+      statusOverlay.textContent = strComplete;
+    }
     try {
       window.dispatchEvent(new CustomEvent('rwfp-clean-complete'));
     } catch (e) {}
@@ -319,9 +350,9 @@ const {
       tab.classList.add('active');
       currentMode = tab.dataset.mode;
       currentFreq = parseInt(tab.dataset.freq, 10);
-      statusOverlay.textContent = `[ READY: ${currentFreq}Hz ]`;
+      statusOverlay.textContent = strReady.replace('{freq}', `${currentFreq}`);
       btnIcon.textContent = currentMode === 'water' ? '💧' : (currentMode === 'dust' ? '💨' : (currentMode === 'earbuds' ? '🎧' : '🔊'));
-      btnText.textContent = currentMode === 'water' ? 'EJECT WATER' : (currentMode === 'dust' ? 'SHAKE DUST' : (currentMode === 'earbuds' ? 'CLEAN EARBUDS' : 'TEST STEREO'));
+      btnText.textContent = strEject;
     });
   });
 
@@ -361,8 +392,8 @@ const {
         try {
           await navigator.clipboard.writeText(window.location.href);
           if (shareBtnText) {
-            shareBtnText.textContent = 'Link Copied! ✅';
-            setTimeout(() => { shareBtnText.textContent = 'Share Emergency Tool'; }, 2500);
+            shareBtnText.textContent = strCopied;
+            setTimeout(() => { shareBtnText.textContent = strShare; }, 2500);
           }
         } catch (err) {}
       }
@@ -417,4 +448,3 @@ const {
     </div>
   </div>
 </div>
-
