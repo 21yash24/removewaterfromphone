@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AudioEjector from '../../components/AudioEjector.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import DeviceGrid from '../../components/DeviceGrid.astro';
+import languages from '../../data/languages.json';
+
+export async function getStaticPaths() {
+  return languages.map((lang) => ({
+    params: { lang: lang.code },
+    props: { lang }
+  }));
+}
+
+const { lang } = Astro.props;
+
+const localizedContent: Record<string, { title: string; desc: string; heroTitle: string; heroSub: string; breadcrumb: string }> = {
+  es: {
+    title: "Limpiador de Altavoz del Celular Online | Limpiar Agua y Polvo",
+    desc: "Herramienta online para limpiar altavoces de celular. Elimina agua, polvo y sonido distorsionado con frecuencias sónicas seguras y vibración.",
+    heroTitle: "<span class='gradient-text-cyan'>Limpiador de Altavoces</span> de Celular",
+    heroSub: "Limpia el sonido distorsionado, crujidos y humedad atrapada en cualquier iPhone o Android usando ondas sónicas calibradas.",
+    breadcrumb: "Limpiador de Altavoces"
+  },
+  pt: {
+    title: "Limpador de Alto-falante de Celular Online | Tirar Água e Poeira",
+    desc: "Ferramenta online para limpar alto-falante de celular. Desentupa o som abafado, poeira e água com frequências sonoras e vibração.",
+    heroTitle: "<span class='gradient-text-cyan'>Limpador de Alto-falante</span> de Celular",
+    heroSub: "Elimine o som abafado, chiados e água presa no alto-falante do seu celular usando ondas acústicas calibradas.",
+    breadcrumb: "Limpador de Alto-falante"
+  },
+  fr: {
+    title: "Nettoyeur de Haut-Parleur de Téléphone | Déboucher le Son Gratuit",
+    desc: "Nettoyeur de haut-parleur en ligne pour éliminer l'eau, la poussière et les bruits parasites. Onde acoustique sécurisée et vibration.",
+    heroTitle: "<span class='gradient-text-cyan'>Nettoyeur de Haut-Parleur</span> de Téléphone",
+    heroSub: "Restaurez un son net et éliminez l'humidité bloquée dans les haut-parleurs de votre smartphone en quelques secondes.",
+    breadcrumb: "Nettoyeur de Haut-Parleur"
+  },
+  de: {
+    title: "Handy Lautsprecher Reiniger Online | Wasser & Staub entfernen",
+    desc: "Kostenloser Online-Lautsprecher-Reiniger für Smartphones. Entfernen Sie Wasser, Schmutz und verzerrten Klang mit Schallwellen.",
+    heroTitle: "Online <span class='gradient-text-cyan'>Handy Lautsprecher Reiniger</span>",
+    heroSub: "Entfernen Sie dumpfen Klang, Knistern und Feuchtigkeit aus Ihrem Handy-Lautsprecher mit sicheren Schallfrequenzen.",
+    breadcrumb: "Lautsprecher Reiniger"
+  },
+  it: {
+    title: "Pulitore Altoparlante Telefono | Pulizia Acqua e Polvere",
+    desc: "Strumento online per pulire gli altoparlanti dello smartphone. Rimuovi acqua, polvere e audio ovattato con onde sonore sicure.",
+    heroTitle: "<span class='gradient-text-cyan'>Pulitore Altoparlante</span> Telefono",
+    heroSub: "Ripristina un audio cristallino e rimuovi l'acqua intrappolata nella cassa dello smartphone.",
+    breadcrumb: "Pulitore Altoparlante"
+  },
+  id: {
+    title: "Pembersih Speaker HP Online | Bersihkan Air dan Debu Gratis",
+    desc: "Alat pembersih speaker HP online untuk mengatasi suara kresek dan mendem. Gelombang suara 165Hz dan getaran ponsel aman.",
+    heroTitle: "<span class='gradient-text-cyan'>Pembersih Speaker HP</span> Online",
+    heroSub: "Atasi suara speaker HP yang mendem, kresek-kresek, atau kemasukan air menggunakan gelombang frekuensi sonik.",
+    breadcrumb: "Pembersih Speaker HP"
+  },
+  ru: {
+    title: "Очиститель Динамика Телефона Онлайн | Очистить Воду и Пыль",
+    desc: "Онлайн очиститель динамика телефона от воды, пыли и грязи. Звуковые частоты для восстановления громкого и чистого звука.",
+    heroTitle: "Онлайн <span class='gradient-text-cyan'>Очиститель Динамика Телефона</span>",
+    heroSub: "Устраните хрип, глухой звук и влагу из динамика любого смартфона с помощью специальных звуковых колебаний.",
+    breadcrumb: "Очиститель Динамика"
+  },
+  hi: {
+    title: "मोबाइल स्पीकर क्लीनर ऑनलाइन | पानी और धूल साफ करें",
+    desc: "मोबाइल स्पीकर को साफ करने का फ्री ऑनलाइन टूल। स्पीकर से फंसा हुआ पानी और धूल निकालें और आवाज ठीक करें।",
+    heroTitle: "मोबाइल <span class='gradient-text-cyan'>स्पीकर क्लीनर ऑनलाइन</span>",
+    heroSub: "मोबाइल स्पीकर की दबी हुई आवाज और फंसे हुए पानी को 165Hz सोनिक वेव्स से साफ करें।",
+    breadcrumb: "स्पीकर क्लीनर"
+  },
+  ar: {
+    title: "منظف سماعات الهاتف أونلاين | تنظيف الماء والغبار من السماعة",
+    desc: "أداة تنظيف سماعات الهاتف أونلاين لإزالة الماء والغبار وحل مشكلة الصوت المكتوم باستخدام نغمات صوتية آمنة.",
+    heroTitle: "<span class='gradient-text-cyan'>منظف سماعات الهاتف</span> أونلاين",
+    heroSub: "تخلص من الصوت المشوش والمكتوم والرطوبة المحاصرة في سماعة هاتفك عبر ترددات صوتية مخصصة.",
+    breadcrumb: "منظف السماعات"
+  },
+  tr: {
+    title: "Telefon Hoparlör Temizleme Online | Su ve Toz Temizleyici",
+    desc: "Telefon hoparlöründeki su, toz ve cızırtıyı temizleyen online araç. 165Hz ses dalgalarıyla hoparlörü hemen açın.",
+    heroTitle: "Online <span class='gradient-text-cyan'>Hoparlör Temizleyici</span>",
+    heroSub: "Telefon hoparlöründeki boğuk sesi ve tıkanıklığı özel ses frekanslarıyla anında temizleyin.",
+    breadcrumb: "Hoparlör Temizleyici"
+  },
+  ja: {
+    title: "スマホ スピーカー クリーナー | 水没・ホコリ除去ツール無料",
+    desc: "スマホのスピーカーを音波と振動で綺麗にするオンラインクリーナー。こもった音や水没トラブルを瞬時に解決。",
+    heroTitle: "スマホ <span class='gradient-text-cyan'>スピーカークリーナー</span>",
+    heroSub: "スマホのスピーカーの音割れや水滴、ホコリを安全な音響周波数で排出します。",
+    breadcrumb: "スピーカークリーナー"
+  }
+};
+
+const loc = localizedContent[lang.code] || {
+  title: `${lang.name} Phone Speaker Cleaner`,
+  desc: lang.metaDesc,
+  heroTitle: `Online <span class='gradient-text-cyan'>Phone Speaker Cleaner</span> (${lang.name})`,
+  heroSub: lang.heroSub,
+  breadcrumb: "Speaker Cleaner"
+};
+---
+
+<BaseLayout
+  title={loc.title}
+  description={loc.desc}
+  canonicalUrl={`/${lang.code}/phone-speaker-cleaner`}
+>
+  <div class="container-custom" style="max-width: 860px; padding: 1.5rem 1rem 4rem;">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href={`/${lang.code}`} style="color: var(--cyan-neon); text-decoration: none;">{lang.name}</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">{loc.breadcrumb}</span>
+    </nav>
+
+    <!-- Header / Hero -->
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 0.75rem;">
+        <span>✨</span>
+        <span>Acoustic Cleaning Engine ({lang.name})</span>
+      </div>
+
+      <h1 style="font-size: clamp(1.9rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 0.75rem;" set:html={loc.heroTitle}></h1>
+
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto 0.75rem;" set:html={loc.heroSub}></p>
+    </div>
+
+    <!-- Master Interactive Audio Tool -->
+    <div style="margin-bottom: 3.5rem;">
+      <AudioEjector />
+    </div>
+
+    <!-- How It Works Step-by-Step -->
+    <HowItWorks />
+
+    <!-- Device Directory -->
+    <DeviceGrid />
+
+    <!-- FAQ Accordion -->
+    <FaqSection />
+  </div>
+</BaseLayout>

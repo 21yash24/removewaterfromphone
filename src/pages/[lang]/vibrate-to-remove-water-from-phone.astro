@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AudioEjector from '../../components/AudioEjector.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import DeviceGrid from '../../components/DeviceGrid.astro';
+import languages from '../../data/languages.json';
+
+export async function getStaticPaths() {
+  return languages.map((lang) => ({
+    params: { lang: lang.code },
+    props: { lang }
+  }));
+}
+
+const { lang } = Astro.props;
+
+const localizedContent: Record<string, { title: string; desc: string; heroTitle: string; heroSub: string; breadcrumb: string }> = {
+  es: {
+    title: "Vibración para Sacar Agua del Celular | Expulsor Háptico y Sónico",
+    desc: "Usa ondas sonoras y vibración háptica sincronizada para sacar el agua del altavoz de tu celular. Herramienta online gratuita.",
+    heroTitle: "<span class='gradient-text-cyan'>Vibración para Sacar Agua</span> del Celular",
+    heroSub: "Combina la vibración del motor háptico con la presión acústica de 165Hz para duplicar la efectividad de expulsión de agua.",
+    breadcrumb: "Vibración para Sacar Agua"
+  },
+  pt: {
+    title: "Vibração para Tirar Água do Celular | Ejetor Háptico e Sonoro",
+    desc: "Use vibração háptica e ondas sonoras sincronizadas para tirar água do alto-falante do celular. 100% grátis online.",
+    heroTitle: "<span class='gradient-text-cyan'>Vibração para Tirar Água</span> do Celular",
+    heroSub: "Combine a vibração mecânica do celular com a pressão acústica de 165Hz para expulsar a água mais rápido.",
+    breadcrumb: "Vibração para Tirar Água"
+  },
+  fr: {
+    title: "Vibration pour Éjecter l'Eau du Téléphone | Outil Sonique et Haptique",
+    desc: "Utilisez la vibration du téléphone et les ondes sonores pour éjecter l'eau des haut-parleurs. Éjecteur haptique gratuit en ligne.",
+    heroTitle: "<span class='gradient-text-cyan'>Vibration pour Éjecter l'Eau</span> du Téléphone",
+    heroSub: "Combinez la puissance du moteur de vibration et les ondes de 165Hz pour expulser l'humidité bloquée.",
+    breadcrumb: "Vibration Éjection Eau"
+  },
+  de: {
+    title: "Vibration um Wasser aus Handy zu entfernen | Haptik & Schall",
+    desc: "Kombinieren Sie Handy-Vibration und 165Hz-Schallwellen, um Wasser aus dem Lautsprecher zu entfernen. Kostenlos online.",
+    heroTitle: "<span class='gradient-text-cyan'>Vibration für Handy-Lautsprecher</span>",
+    heroSub: "Nutzen Sie Gehäusevibration und akustischen Schalldruck zur schnellen Wasserentfernung.",
+    breadcrumb: "Vibration Wasser entfernen"
+  },
+  it: {
+    title: "Vibrazione per Rimuovere Acqua dal Telefono | Eiezione Sonora e Aptica",
+    desc: "Usa la vibrazione del motore aptico e il suono a 165Hz per espellere l'acqua dalla cassa dello smartphone. Gratis online.",
+    heroTitle: "<span class='gradient-text-cyan'>Vibrazione per Espellere Acqua</span>",
+    heroSub: "Combina vibrazione fisica e onde acustiche per raddoppiare l'efficacia di pulizia.",
+    breadcrumb: "Vibrazione Espelli Acqua"
+  },
+  id: {
+    title: "Getaran untuk Mengeluarkan Air dari HP | Suara dan Getar Gratis",
+    desc: "Gunakan getaran mesin HP dan gelombang suara 165Hz untuk mengeluarkan air dari speaker HP yang mendem.",
+    heroTitle: "<span class='gradient-text-cyan'>Getaran Pengeluar Air</span> dari HP",
+    heroSub: "Kombinasi getaran motor haptik dan nada 165Hz untuk mendorong air keluar dari lubang speaker HP.",
+    breadcrumb: "Getaran Pembersih HP"
+  },
+  ru: {
+    title: "Вибрация для Очистки Динамика от Воды | Звук и Вибро Онлайн",
+    desc: "Используйте вибрацию телефона и звуковые частоты 165 Гц для эффективного удаления воды из динамика.",
+    heroTitle: "<span class='gradient-text-cyan'>Вибрация и Звук</span> для Очистки Динамика",
+    heroSub: "Объедините силу тактильной вибрации смартфона и звукового давления для максимальной очистки.",
+    breadcrumb: "Вибрация для Очистки"
+  },
+  hi: {
+    title: "फोन से पानी निकालने के लिए वाइब्रेशन | साउंड और वाइब्रेटर टूल",
+    desc: "मोबाइल वाइब्रेशन और 165Hz साउंड वेव से स्पीकर में फंसा पानी बाहर निकालें। 100% फ्री ऑनलाइन टूल।",
+    heroTitle: "फोन से <span class='gradient-text-cyan'>पानी निकालने के लिए वाइब्रेशन</span>",
+    heroSub: "वाइब्रेशन और सोनिक साउंड की मदद से मोबाइल स्पीकर से पानी की बूंदों को आसानी से बाहर निकालें।",
+    breadcrumb: "वाइब्रेशन वाटर इजेक्टर"
+  },
+  ar: {
+    title: "الاهتزاز لإخراج الماء من الهاتف | طرد الماء بالصوت والاهتزاز",
+    desc: "استخدم اهتزاز الهاتف وموجات الصوت بتردد 165 هرتز لإخراج الماء والرطوبة من السماعات فوراً.",
+    heroTitle: "<span class='gradient-text-cyan'>الاهتزاز لطرد الماء</span> من الهاتف",
+    heroSub: "اجمع بين قوة محرك الاهتزاز وضغط الصوت 165 هرتز لمضاعفة كفاءة إخراج الماء.",
+    breadcrumb: "اهتزاز طرد الماء"
+  },
+  tr: {
+    title: "Telefondan Su Çıkarmak İçin Titreşim | Ses ve Titreşim Motoru",
+    desc: "Telefon titreşimi ve 165Hz ses dalgalarını birleştirerek hoparlördeki suyu dışarı atın. Ücretsiz online araç.",
+    heroTitle: "<span class='gradient-text-cyan'>Su Çıkarma Titreşimi</span> ve Sesi",
+    heroSub: "Titreşim ve akustik ses basıncı ile hoparlördeki suyu hızla dışarı püskürtün.",
+    breadcrumb: "Su Çıkarma Titreşimi"
+  },
+  ja: {
+    title: "スマホの水抜き振動 | バイブレーションと特殊音響で排水",
+    desc: "スマホのバイブレーション機能と165Hz水抜き音を同期させ、スピーカーの水滴を素早く排出します。",
+    heroTitle: "スマホの<span class='gradient-text-cyan'>水抜き振動＆サウンド</span>",
+    heroSub: "本体の振動モーターと音圧のW効果でスピーカー内部の水分を効果的に除去します。",
+    breadcrumb: "水抜き振動"
+  }
+};
+
+const loc = localizedContent[lang.code] || {
+  title: `${lang.name} Vibrate to Remove Water from Phone`,
+  desc: lang.metaDesc,
+  heroTitle: `<span class='gradient-text-cyan'>Vibrate to Remove Water</span> (${lang.name})`,
+  heroSub: lang.heroSub,
+  breadcrumb: "Vibration Ejector"
+};
+---
+
+<BaseLayout
+  title={loc.title}
+  description={loc.desc}
+  canonicalUrl={`/${lang.code}/vibrate-to-remove-water-from-phone`}
+>
+  <div class="container-custom" style="max-width: 860px; padding: 1.5rem 1rem 4rem;">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href={`/${lang.code}`} style="color: var(--cyan-neon); text-decoration: none;">{lang.name}</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">{loc.breadcrumb}</span>
+    </nav>
+
+    <!-- Header / Hero -->
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 0.75rem;">
+        <span>📳</span>
+        <span>Acoustic + Haptic Engine ({lang.name})</span>
+      </div>
+
+      <h1 style="font-size: clamp(1.9rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 0.75rem;" set:html={loc.heroTitle}></h1>
+
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto 0.75rem;" set:html={loc.heroSub}></p>
+    </div>
+
+    <!-- Master Interactive Audio Tool -->
+    <div style="margin-bottom: 3.5rem;">
+      <AudioEjector />
+    </div>
+
+    <!-- How It Works Step-by-Step -->
+    <HowItWorks />
+
+    <!-- Device Directory -->
+    <DeviceGrid />
+
+    <!-- FAQ Accordion -->
+    <FaqSection />
+  </div>
+</BaseLayout>

@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AudioEjector from '../../components/AudioEjector.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import DeviceGrid from '../../components/DeviceGrid.astro';
+import languages from '../../data/languages.json';
+
+export async function getStaticPaths() {
+  return languages.map((lang) => ({
+    params: { lang: lang.code },
+    props: { lang }
+  }));
+}
+
+const { lang } = Astro.props;
+
+const localizedContent: Record<string, { title: string; desc: string; heroTitle: string; heroSub: string; breadcrumb: string }> = {
+  es: {
+    title: "Sonido para Sacar Agua del Altavoz | Tono 165Hz Gratis",
+    desc: "Reproduce el sonido oficial de 165Hz para sacar agua de los altavoces de tu celular. Genera ondas acústicas de alta presión para limpiar tu iPhone o Android.",
+    heroTitle: "Sonido para <span class='gradient-text-cyan'>Sacar Agua del Altavoz</span>",
+    heroSub: "Reproduce el tono sónico calibrado a 165Hz para expulsar el agua atrapada y eliminar el sonido distorsionado.",
+    breadcrumb: "Sonido para Sacar Agua"
+  },
+  pt: {
+    title: "Som para Tirar Água do Alto-falante do Celular | 165Hz Grátis",
+    desc: "Toque o som original de 165Hz para tirar água do alto-falante do celular. Ondas acústicas de alta frequência que ejetam água e umidade do iPhone e Android.",
+    heroTitle: "Som para <span class='gradient-text-cyan'>Tirar Água do Celular</span>",
+    heroSub: "Toque o tom sônico de 165Hz para ejetar a água presa na grade do alto-falante com pressão acústica.",
+    breadcrumb: "Som para Tirar Água"
+  },
+  fr: {
+    title: "Son pour Éjecter l'Eau des Haut-Parleurs | Fréquence 165Hz Gratuite",
+    desc: "Jouez le son d'éjection d'eau 165Hz en ligne. Génère des ondes acoustiques pour expulser l'eau bloquée dans le haut-parleur de votre smartphone.",
+    heroTitle: "Son pour <span class='gradient-text-cyan'>Éjecter l'Eau du Haut-Parleur</span>",
+    heroSub: "Jouez le son calibré à 165Hz pour expulser l'eau bloquée dans la grille du haut-parleur.",
+    breadcrumb: "Son Éjecteur d'Eau"
+  },
+  de: {
+    title: "Wasser aus Lautsprecher entfernen Ton | 165Hz Frequenz Kostenlos",
+    desc: "Spielen Sie den 165Hz-Ton ab, um Wasser aus dem Handy-Lautsprecher zu entfernen. Schallwellen drücken Feuchtigkeit und Staub sicher heraus.",
+    heroTitle: "Ton zum <span class='gradient-text-cyan'>Wasser aus Lautsprecher entfernen</span>",
+    heroSub: "Spielen Sie den 165Hz-Ton ab, um gefangenes Wasser durch Schallwellen herauszudrücken.",
+    breadcrumb: "Wasser entfernen Ton"
+  },
+  it: {
+    title: "Suono per Espellere Acqua dall'Altoparlante | Tono 165Hz Gratis",
+    desc: "Riproduci il suono di espulsione acqua a 165Hz. Onde sonore ad alta pressione per pulire le casse di iPhone e Android senza app.",
+    heroTitle: "Suono per <span class='gradient-text-cyan'>Espellere Acqua dall'Altoparlante</span>",
+    heroSub: "Riproduci il tono a 165Hz per espellere le gocce d'acqua e ripristinare il volume.",
+    breadcrumb: "Suono Espelli Acqua"
+  },
+  id: {
+    title: "Suara Pembersih Speaker HP Kemasukan Air | Nada 165Hz Gratis",
+    desc: "Putar suara pembersih speaker HP untuk mengeluarkan air yang tersumbat. Nada 165Hz dengan getaran untuk mengatasi suara speaker mendem.",
+    heroTitle: "Suara <span class='gradient-text-cyan'>Pembersih Speaker HP</span>",
+    heroSub: "Putar nada sonik 165Hz untuk mengeluarkan air yang tersumbat di lubang speaker.",
+    breadcrumb: "Suara Pembersih Speaker"
+  },
+  ru: {
+    title: "Звук для Очистки Динамика от Воды | Сигнал 165 Гц Онлайн",
+    desc: "Включите звук для очистки динамика телефона от воды и пыли. Звуковой тон 165 Гц эффективно выдувает влагу из динамиков iPhone и Android.",
+    heroTitle: "Звук для <span class='gradient-text-cyan'>Очистки Динамика от Воды</span>",
+    heroSub: "Запустите звуковой тон 165 Гц для выталкивания капель воды из защитной сетки динамика.",
+    breadcrumb: "Звук Очистки Динамика"
+  },
+  hi: {
+    title: "स्पीकर से पानी निकालने वाला साउंड | 165Hz वाटर इजेक्टर टोन",
+    desc: "मोबाइल स्पीकर से पानी निकालने के लिए 165Hz साउंड चलाएं। यह सोनिक टोन स्पीकर की जाली से पानी और धूल को तुरंत बाहर निकालता है।",
+    heroTitle: "स्पीकर से <span class='gradient-text-cyan'>पानी निकालने वाला साउंड</span>",
+    heroSub: "स्पीकर की जाली में फंसे पानी की बूंदों को बाहर निकालने के लिए 165Hz सोनिक टोन चलाएं।",
+    breadcrumb: "वाटर इजेक्टर साउंड"
+  },
+  ar: {
+    title: "صوت إخراج الماء من سماعة الهاتف | نغمة طرد الماء 165 هرتز",
+    desc: "شغل صوت طرد الماء بتردد 165 هرتز لإصلاح السماعات المكتومة وإخراج الرطوبة من هواتف آيفون وأندرويد فوراً.",
+    heroTitle: "صوت <span class='gradient-text-cyan'>إخراج الماء من سماعة الهاتف</span>",
+    heroSub: "قم بتشغيل الصوت المخصص بتردد 165 هرتز لدفع قطرات الماء المحاصرة خارج شبكة السماعة.",
+    breadcrumb: "صوت طرد الماء"
+  },
+  tr: {
+    title: "Hoparlörden Su Çıkarma Sesi | 165Hz Temizleme Sesi Çal",
+    desc: "Hoparlördeki suyu çıkarmak için 165Hz frekans sesini çalın. Telefonunuzdaki boğuk sesi anında düzeltin.",
+    heroTitle: "Hoparlörden <span class='gradient-text-cyan'>Su Çıkarma Sesi</span>",
+    heroSub: "Hoparlör ızgarasına sıkışan suyu dışarı püskürtmek için 165Hz ses tonunu başlatın.",
+    breadcrumb: "Su Çıkarma Sesi"
+  },
+  ja: {
+    title: "スピーカーの水抜き音 | 165Hz 排水サウンド再生無料",
+    desc: "スマホのスピーカーに入った水を抜く165Hz専用サウンド。音圧と振動で水滴を瞬時に排出します。",
+    heroTitle: "スピーカーの<span class='gradient-text-cyan'>水抜き音（165Hz）</span>",
+    heroSub: "165Hzの排水専用サウンドを再生し、スピーカー内部の水滴を音圧で押し出します。",
+    breadcrumb: "水抜き音"
+  }
+};
+
+const loc = localizedContent[lang.code] || {
+  title: `${lang.name} Water Eject Sound | 165Hz Tone`,
+  desc: lang.metaDesc,
+  heroTitle: `Play <span class='gradient-text-cyan'>Water Eject Sound</span> (${lang.name})`,
+  heroSub: lang.heroSub,
+  breadcrumb: "Water Eject Sound"
+};
+---
+
+<BaseLayout
+  title={loc.title}
+  description={loc.desc}
+  canonicalUrl={`/${lang.code}/water-eject-sound`}
+>
+  <div class="container-custom" style="max-width: 860px; padding: 1.5rem 1rem 4rem;">
+    <!-- Breadcrumbs -->
+    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
+      <a href={`/${lang.code}`} style="color: var(--cyan-neon); text-decoration: none;">{lang.name}</a>
+      <span>/</span>
+      <span style="color: var(--text-muted);">{loc.breadcrumb}</span>
+    </nav>
+
+    <!-- Header / Hero -->
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 0.75rem;">
+        <span>🔊</span>
+        <span>165Hz Pure Oscillator Sound ({lang.name})</span>
+      </div>
+
+      <h1 style="font-size: clamp(1.9rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 0.75rem;" set:html={loc.heroTitle}></h1>
+
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 auto 0.75rem;" set:html={loc.heroSub}></p>
+    </div>
+
+    <!-- Master Interactive Audio Tool -->
+    <div style="margin-bottom: 3.5rem;">
+      <AudioEjector />
+    </div>
+
+    <!-- How It Works Step-by-Step -->
+    <HowItWorks />
+
+    <!-- Device Directory -->
+    <DeviceGrid />
+
+    <!-- FAQ Accordion -->
+    <FaqSection />
+  </div>
+</BaseLayout>
