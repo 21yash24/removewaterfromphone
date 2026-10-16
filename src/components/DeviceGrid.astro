@@ -67,7 +67,7 @@ const popularBrands = [
   <div id="deviceCardsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
     {devices.map((dev) => (
       <a 
-        href={`/clean/${dev.slug}`} 
+        href={`/clean/${dev.slug}/`} 
         class="glass-card device-item-card"
         data-name={dev.name.toLowerCase()} 
         data-brand={dev.brand}

@@ -10,21 +10,29 @@ export interface Props {
   device?: string;
   mode?: string;
   lang?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "Remove Water From Phone Speaker | 100% Free Sonic Water Ejector & Cleaner",
   description = "Eject trapped water, moisture, and dust from your iPhone, Android, AirPods, or Apple Watch speaker. 165Hz acoustic tone with synchronized mobile vibration. Free & instant.",
-  canonicalUrl = "https://removewaterfromphone.com",
+  canonicalUrl = "https://removewaterfromphone.com/",
   device,
   mode,
-  lang
+  lang,
+  noindex = false
 } = Astro.props;
 
 const siteUrl = "https://removewaterfromphone.com";
-const fullCanonical = canonicalUrl.startsWith('http') ? canonicalUrl : `${siteUrl}${canonicalUrl}`;
-const pathname = canonicalUrl.startsWith('http') ? new URL(canonicalUrl).pathname : canonicalUrl;
-const activeLang = lang || languages.find(l => pathname === `/${l.code}` || pathname.startsWith(`/${l.code}/`))?.code || '';
+let rawPath = canonicalUrl.startsWith('http') ? new URL(canonicalUrl).pathname : canonicalUrl;
+if (!rawPath.startsWith('/')) rawPath = `/${rawPath}`;
+// Ensure trailing slash on all paths to match Cloudflare Pages directory structure
+if (rawPath !== '/' && !rawPath.endsWith('/')) {
+  rawPath = `${rawPath}/`;
+}
+const fullCanonical = `${siteUrl}${rawPath}`;
+const pathname = rawPath;
+const activeLang = lang || languages.find(l => pathname === `/${l.code}/` || pathname.startsWith(`/${l.code}/`))?.code || '';
 const t = getTranslation(activeLang);
 
 const softwareSchema = {
@@ -36,19 +44,12 @@ const softwareSchema = {
   "image": `${siteUrl}/logo.png`,
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "iOS, Android, Windows, macOS",
-  "datePublished": "2024-01-15",
+  "datePublished": "2024-08-18",
   "dateModified": new Date().toISOString().split('T')[0],
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "14820",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 };
 
@@ -215,14 +216,19 @@ const webSiteSchema = {
   
   <title>{title}</title>
   <meta name="description" content={description}>
+  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"}>
   <link rel="canonical" href={fullCanonical}>
   
-  <!-- Multilingual Hreflang SEO Tags -->
-  <link rel="alternate" hreflang="x-default" href="https://removewaterfromphone.com/" />
-  <link rel="alternate" hreflang="en" href="https://removewaterfromphone.com/" />
-  {languages.map(l => (
-    <link rel="alternate" hreflang={l.code} href={`https://removewaterfromphone.com/${l.code}`} />
-  ))}
+  <!-- Multilingual Hreflang SEO Tags (Only on Root and Language Root hubs) -->
+  {(!device && (pathname === '/' || languages.some(l => pathname === `/${l.code}/`))) && (
+    <>
+      <link rel="alternate" hreflang="x-default" href="https://removewaterfromphone.com/" />
+      <link rel="alternate" hreflang="en" href="https://removewaterfromphone.com/" />
+      {languages.map(l => (
+        <link rel="alternate" hreflang={l.code} href={`https://removewaterfromphone.com/${l.code}/`} />
+      ))}
+    </>
+  )}
 
   <!-- OpenGraph / Facebook -->
   <meta property="og:type" content="website">
@@ -417,26 +423,15 @@ const webSiteSchema = {
     </div>
   </footer>
 
-  <!-- Ultra-Deferred Analytics (Zero TBT on Initial Paint) -->
+  <!-- Instant Async Google Analytics 4 (100% Visit & Bounce Recording) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTJ5DC2R1M"></script>
   <script is:inline>
-    let gaLoaded = false;
-    function loadGA() {
-      if (gaLoaded) return;
-      gaLoaded = true;
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-VTJ5DC2R1M';
-      document.head.appendChild(script);
-
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-VTJ5DC2R1M');
-    }
-
-    const events = ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'];
-    events.forEach(evt => window.addEventListener(evt, loadGA, { once: true, passive: true }));
-    setTimeout(loadGA, 4500);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VTJ5DC2R1M', {
+      send_page_view: true
+    });
   </script>
 
   <!-- PWA Install Prompt Logic (Delayed: 30s on page OR after 1 clean cycle, persistent dismissal) -->
