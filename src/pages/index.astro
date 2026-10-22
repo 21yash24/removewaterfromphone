@@ -43,7 +43,7 @@ import guides from '../data/guides.json';
           <span style="width: 0.5rem; height: 0.5rem; background: #34d399; border-radius: 50%; display: inline-block;"></span>
           100% Free & Browser-Based
         </div>
-        <a href="/speaker-test" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: var(--text-muted); text-decoration: none; padding: 0.35rem 0.75rem; border-radius: 9999px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
+        <a href="/speaker-test/" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: var(--text-muted); text-decoration: none; padding: 0.35rem 0.75rem; border-radius: 9999px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
           <span>🔊</span>
           <span style="color: var(--text-main); font-weight: 600;">Sound Diagnostics</span>
           <span style="color: #38bdf8; font-weight: 700;">(Sweep →)</span>
@@ -52,7 +52,7 @@ import guides from '../data/guides.json';
 
       <!-- Earbuds Spotlight Badge -->
       <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
-        <a href="/remove-water-from-airpods" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; font-size: 0.78rem; font-weight: 700; color: #c084fc; text-decoration: none; border-color: rgba(168, 85, 247, 0.4);">
+        <a href="/remove-water-from-airpods/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; font-size: 0.78rem; font-weight: 700; color: #c084fc; text-decoration: none; border-color: rgba(168, 85, 247, 0.4);">
           <span>🎧</span>
           <span>Water in AirPods or Galaxy Buds? Use 850Hz Ejector →</span>
         </a>
@@ -92,7 +92,7 @@ import guides from '../data/guides.json';
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
         {guides.map((g) => (
-          <a href={`/guide/${g.slug}`} class="glass-card" style="padding: 1.5rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.65rem; border: 1px solid var(--border-subtle); border-radius: 1.15rem; transition: transform 0.2s, border-color 0.2s;">
+          <a href={`/guide/${g.slug}/`} class="glass-card" style="padding: 1.5rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.65rem; border: 1px solid var(--border-subtle); border-radius: 1.15rem; transition: transform 0.2s, border-color 0.2s;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon);">{g.badge}</span>
             </div>

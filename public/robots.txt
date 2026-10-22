@@ -49,4 +49,5 @@ User-agent: DuckDuckBot
 Allow: /
 
 # Global Sitemap Index
+Sitemap: https://removewaterfromphone.com/sitemap.xml
 Sitemap: https://removewaterfromphone.com/sitemap-index.xml
