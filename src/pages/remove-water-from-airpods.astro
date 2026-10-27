@@ -160,7 +160,7 @@ const earbudFaqs = [
 
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
         {earbudDevices.map(dev => (
-          <a href={`/clean/${dev.slug}`} class="glass-card" style="padding: 1.25rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem;">
+          <a href={`/clean/${dev.slug}/`} class="glass-card" style="padding: 1.25rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size: 0.75rem; font-weight: 700; color: #c084fc; text-transform: uppercase;">{dev.brand}</span>
               <span style="font-size: 0.7rem; background: rgba(168, 85, 247, 0.15); padding: 0.2rem 0.5rem; border-radius: 9999px; color: var(--text-dim);">{dev.optimalFreq}Hz</span>

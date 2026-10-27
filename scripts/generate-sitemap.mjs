@@ -5,6 +5,7 @@ const today = new Date().toISOString().split('T')[0];
 
 const guides = JSON.parse(fs.readFileSync('src/data/guides.json', 'utf8'));
 const languages = JSON.parse(fs.readFileSync('src/data/languages.json', 'utf8'));
+const devices = JSON.parse(fs.readFileSync('src/data/devices.json', 'utf8'));
 
 // Core high-value tools and guide pages
 const core = [
@@ -50,6 +51,11 @@ guides.forEach(g => {
   sitemapXml += `  <url>\n    <loc>${baseUrl}/guide/${g.slug}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>\n`;
 });
 
+// Clean Device Models (Acoustic Ejection Profiles)
+devices.forEach(d => {
+  sitemapXml += `  <url>\n    <loc>${baseUrl}/clean/${d.slug}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+});
+
 sitemapXml += `</urlset>\n`;
 
 // Standard Google-compliant sitemap index
@@ -72,5 +78,5 @@ if (fs.existsSync('dist')) {
   fs.writeFileSync('dist/sitemap-index.xml', sitemapIndexXml);
 }
 
-console.log(`✅ Generated valid sitemap.xml with ${core.length + languages.length + guides.length} high-authority URLs.`);
+console.log(`✅ Generated valid sitemap.xml with ${core.length + languages.length + guides.length + devices.length} high-authority URLs.`);
 console.log(`✅ Generated compliant sitemap-index.xml referencing ${baseUrl}/sitemap.xml.`);

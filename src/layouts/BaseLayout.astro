@@ -203,6 +203,15 @@ const webSiteSchema = {
 <!DOCTYPE html>
 <html lang={activeLang || "en"} dir={activeLang === 'ar' ? 'rtl' : 'ltr'}>
 <head>
+  <!-- Google tag (gtag.js) Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTJ5DC2R1M"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VTJ5DC2R1M');
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -423,16 +432,6 @@ const webSiteSchema = {
     </div>
   </footer>
 
-  <!-- Instant Async Google Analytics 4 (100% Visit & Bounce Recording) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VTJ5DC2R1M"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-VTJ5DC2R1M', {
-      send_page_view: true
-    });
-  </script>
 
   <!-- PWA Install Prompt Logic (Delayed: 30s on page OR after 1 clean cycle, persistent dismissal) -->
   <script is:inline>

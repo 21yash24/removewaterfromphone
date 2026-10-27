@@ -30,7 +30,7 @@ const guideHowToSchema = {
     "position": idx + 1,
     "name": step.title,
     "text": step.detail,
-    "url": `https://removewaterfromphone.com/guide/${guide.slug}`
+    "url": `https://removewaterfromphone.com/guide/${guide.slug}/`
   }))
 };
 ---
@@ -38,7 +38,7 @@ const guideHowToSchema = {
 <BaseLayout
   title={`${guide.title} | 100% Free Guide`}
   description={guide.metaDesc}
-  canonicalUrl={`/guide/${guide.slug}`}
+  canonicalUrl={`/guide/${guide.slug}/`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(guideHowToSchema)}></script>
   <div class="container-custom">
@@ -143,7 +143,7 @@ const guideHowToSchema = {
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
         {guides.filter(g => g.slug !== guide.slug).slice(0, 4).map(rel => (
-          <a href={`/guide/${rel.slug}`} class="glass-card" style="padding: 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem; transition: transform 0.2s, border-color 0.2s;">
+          <a href={`/guide/${rel.slug}/`} class="glass-card" style="padding: 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem; transition: transform 0.2s, border-color 0.2s;">
             <div style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon);">{rel.badge}</div>
             <h4 style="font-size: 0.98rem; color: #ffffff; margin: 0; line-height: 1.35;">{rel.title}</h4>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.4;">{rel.summary}</p>

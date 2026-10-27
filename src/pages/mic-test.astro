@@ -93,7 +93,7 @@ const description = "Test your phone microphone online. Real-time oscilloscope w
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
         {guides.slice(0, 6).map((g) => (
-          <a href={`/guide/${g.slug}`} class="glass-card" style="padding: 1.5rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.65rem; border: 1px solid var(--border-subtle); border-radius: 1.15rem; transition: all 0.2s;">
+          <a href={`/guide/${g.slug}/`} class="glass-card" style="padding: 1.5rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.65rem; border: 1px solid var(--border-subtle); border-radius: 1.15rem; transition: all 0.2s;">
             <span style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon);">{g.badge}</span>
             <h3 style="font-size: 1.05rem; color: #ffffff; line-height: 1.35; margin: 0;">{g.title}</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">{g.summary}</p>

@@ -26,7 +26,7 @@ const relatedDevices = [...sameBrand, ...sameCategory].slice(0, 6);
 
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
     {relatedDevices.map((dev) => (
-      <a href={`/clean/${dev.slug}`} class="glass-card" style="padding: 1.25rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.4rem; border: 1px solid var(--border-subtle); border-radius: 1rem; transition: transform 0.2s, border-color 0.2s;">
+      <a href={`/clean/${dev.slug}/`} class="glass-card" style="padding: 1.25rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.4rem; border: 1px solid var(--border-subtle); border-radius: 1rem; transition: transform 0.2s, border-color 0.2s;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <span style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase;">{dev.brand}</span>
           <span style="font-size: 0.7rem; background: rgba(255, 255, 255, 0.06); padding: 0.2rem 0.45rem; border-radius: 9999px; color: var(--text-dim);">{dev.optimalFreq}Hz</span>
