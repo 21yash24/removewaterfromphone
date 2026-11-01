@@ -360,7 +360,7 @@ const webSiteSchema = {
         <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.8rem;">
           <a href="/" class="card-heading" style="text-decoration: none; font-weight: 700;">🇺🇸 English</a>
           {languages.map(l => (
-            <a href={`/${l.code}`} class="footer-lang-link">
+            <a href={`/${l.code}/`} class="footer-lang-link">
               {l.flag} {l.name}
             </a>
           ))}
