@@ -163,7 +163,7 @@ if (device) {
     "@type": "ListItem",
     "position": 2,
     "name": "Emergency Protocols",
-    "item": `${siteUrl}/guide/how-to-get-water-out-of-charging-port`
+    "item": `${siteUrl}/guide/how-to-get-water-out-of-charging-port/`
   });
   breadcrumbsList.push({
     "@type": "ListItem",
@@ -190,11 +190,11 @@ const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "RemoveWaterFromPhone",
-  "url": siteUrl,
+  "url": `${siteUrl}/`,
   "image": `${siteUrl}/logo.png`,
   "potentialAction": {
     "@type": "SearchAction",
-    "target": `${siteUrl}/clean/{search_term_string}`,
+    "target": `${siteUrl}/clean/{search_term_string}/`,
     "query-input": "required name=search_term_string"
   }
 };
@@ -308,7 +308,7 @@ const webSiteSchema = {
         >
           <option value="/" selected={activeLang === ''}>🌐 EN</option>
           {languages.map(l => (
-            <option value={`/${l.code}`} selected={activeLang === l.code}>{l.flag} {l.code.toUpperCase()}</option>
+            <option value={`/${l.code}/`} selected={activeLang === l.code}>{l.flag} {l.code.toUpperCase()}</option>
           ))}
         </select>
 
