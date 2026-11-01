@@ -1,5 +1,105 @@
 [
   {
+    "slug": "iphone-18-pro-max",
+    "name": "iPhone 18 Pro Max",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Sub-OLED Acoustic Resonance Stereo System",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (6m up to 30 mins)",
+    "ejectTips": "Stand iPhone 18 Pro Max upright with bottom acoustic ports facing down. Run 165Hz sonic blast at 100% volume."
+  },
+  {
+    "slug": "iphone-18-pro",
+    "name": "iPhone 18 Pro",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Spatial Audio Micro-Diaphragm Array",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (6m up to 30 mins)",
+    "ejectTips": "Position vertically on a lint-free towel. Trigger 60s water expulsion tone with synchronized vibration."
+  },
+  {
+    "slug": "iphone-18",
+    "name": "iPhone 18",
+    "brand": "Apple",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Drivers (USB-C Base + Earpiece)",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (6m up to 30 mins)",
+    "ejectTips": "Hold device upright with speaker holes angled 45 degrees downward over a clean microfiber cloth."
+  },
+  {
+    "slug": "samsung-galaxy-s26-ultra",
+    "name": "Samsung Galaxy S26 Ultra",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Dolby Atmos Acoustic Micro-Chamber Stereo",
+    "optimalFreq": 165,
+    "waterRating": "IP68 (1.5m up to 30 mins)",
+    "ejectTips": "Stand Galaxy S26 Ultra upright. Clear bottom grille moisture using 165Hz sonic pulse cycles."
+  },
+  {
+    "slug": "samsung-galaxy-s26",
+    "name": "Samsung Galaxy S26",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Stereo Tuned by AKG",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Position phone vertically. Run 165Hz tone at maximum volume to break water surface tension."
+  },
+  {
+    "slug": "google-pixel-11-pro",
+    "name": "Google Pixel 11 Pro",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Tensor Acoustic Equalized Dual Stereo",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Rest Pixel 11 Pro upright on a dry surface. Play 165Hz tone to dislodge moisture from lower acoustic ports."
+  },
+  {
+    "slug": "google-pixel-11",
+    "name": "Google Pixel 11",
+    "brand": "Google",
+    "category": "Phone",
+    "speakerType": "Dual Stereo Spatial Speakers",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Hold upright with bottom speaker openings facing down. Run 60s cycle to expel trapped droplets."
+  },
+  {
+    "slug": "oneplus-14-pro",
+    "name": "OnePlus 14 Pro",
+    "brand": "OnePlus",
+    "category": "Phone",
+    "speakerType": "Dual Stereo with Reality Sound Engine",
+    "optimalFreq": 165,
+    "waterRating": "IP68 / IP69",
+    "ejectTips": "Stand upright over a paper towel. Trigger 165Hz frequency pulse at full volume."
+  },
+  {
+    "slug": "xiaomi-16-pro",
+    "name": "Xiaomi 16 Pro",
+    "brand": "Xiaomi",
+    "category": "Phone",
+    "speakerType": "Symmetrical Dual Stereo Tuned by Harman Kardon",
+    "optimalFreq": 165,
+    "waterRating": "IP68",
+    "ejectTips": "Position phone vertically. Run high-amplitude 165Hz acoustic wave to clear speaker grille membrane."
+  },
+  {
+    "slug": "samsung-galaxy-z-fold-7",
+    "name": "Samsung Galaxy Z Fold 7",
+    "brand": "Samsung",
+    "category": "Phone",
+    "speakerType": "Quad-Driver Stereo Chamber Array",
+    "optimalFreq": 165,
+    "waterRating": "IP48 / IP68",
+    "ejectTips": "Unfold device halfway in Flex Mode with bottom grilles facing down. Play 165Hz cycle."
+  },
+  {
     "slug": "iphone-17-pro-max",
     "name": "iPhone 17 Pro Max",
     "brand": "Apple",

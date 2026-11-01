@@ -22,6 +22,8 @@
 /clean/galaxy-watch-7 /clean/galaxy-watch-7/ 301
 /clean/google-pixel-10-pro /clean/google-pixel-10-pro/ 301
 /clean/google-pixel-10 /clean/google-pixel-10/ 301
+/clean/google-pixel-11-pro /clean/google-pixel-11-pro/ 301
+/clean/google-pixel-11 /clean/google-pixel-11/ 301
 /clean/google-pixel-6a /clean/google-pixel-6a/ 301
 /clean/google-pixel-7-pro /clean/google-pixel-7-pro/ 301
 /clean/google-pixel-7a /clean/google-pixel-7a/ 301
@@ -56,6 +58,9 @@
 /clean/iphone-17-pro-max /clean/iphone-17-pro-max/ 301
 /clean/iphone-17-pro /clean/iphone-17-pro/ 301
 /clean/iphone-17 /clean/iphone-17/ 301
+/clean/iphone-18-pro-max /clean/iphone-18-pro-max/ 301
+/clean/iphone-18-pro /clean/iphone-18-pro/ 301
+/clean/iphone-18 /clean/iphone-18/ 301
 /clean/iphone-se-3 /clean/iphone-se-3/ 301
 /clean/iphone-se-4 /clean/iphone-se-4/ 301
 /clean/iphone-xr /clean/iphone-xr/ 301
@@ -76,6 +81,7 @@
 /clean/oneplus-12 /clean/oneplus-12/ 301
 /clean/oneplus-12r /clean/oneplus-12r/ 301
 /clean/oneplus-13 /clean/oneplus-13/ 301
+/clean/oneplus-14-pro /clean/oneplus-14-pro/ 301
 /clean/oneplus-buds-pro-3 /clean/oneplus-buds-pro-3/ 301
 /clean/oneplus-nord-3 /clean/oneplus-nord-3/ 301
 /clean/oneplus-nord-4 /clean/oneplus-nord-4/ 301
@@ -120,9 +126,12 @@
 /clean/samsung-galaxy-s25-plus /clean/samsung-galaxy-s25-plus/ 301
 /clean/samsung-galaxy-s25-ultra /clean/samsung-galaxy-s25-ultra/ 301
 /clean/samsung-galaxy-s25 /clean/samsung-galaxy-s25/ 301
+/clean/samsung-galaxy-s26-ultra /clean/samsung-galaxy-s26-ultra/ 301
+/clean/samsung-galaxy-s26 /clean/samsung-galaxy-s26/ 301
 /clean/samsung-galaxy-tab-s9-ultra /clean/samsung-galaxy-tab-s9-ultra/ 301
 /clean/samsung-galaxy-z-flip-6 /clean/samsung-galaxy-z-flip-6/ 301
 /clean/samsung-galaxy-z-fold-6 /clean/samsung-galaxy-z-fold-6/ 301
+/clean/samsung-galaxy-z-fold-7 /clean/samsung-galaxy-z-fold-7/ 301
 /clean/sharp-aquos-sense8 /clean/sharp-aquos-sense8/ 301
 /clean/sony-wf-1000xm5 /clean/sony-wf-1000xm5/ 301
 /clean/sony-xperia-1-vi /clean/sony-xperia-1-vi/ 301
@@ -136,6 +145,7 @@
 /clean/xiaomi-14 /clean/xiaomi-14/ 301
 /clean/xiaomi-15-pro /clean/xiaomi-15-pro/ 301
 /clean/xiaomi-15 /clean/xiaomi-15/ 301
+/clean/xiaomi-16-pro /clean/xiaomi-16-pro/ 301
 /contact /contact/ 301
 /de /de/ 301
 /disclaimer /disclaimer/ 301
