@@ -3,6 +3,36 @@ import { execFileSync } from 'child_process';
 
 const baseUrl = 'https://removewaterfromphone.com';
 
+// On shallow CI clones (e.g. Cloudflare Workers Builds --depth=1), git log reports
+// HEAD date for every file. Preserve the committed public/sitemap.xml with real dates.
+function isShallowClone() {
+  try {
+    const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (shallow === 'true') return true;
+    const count = parseInt(
+      execFileSync('git', ['rev-list', '--count', 'HEAD'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim(),
+      10
+    );
+    return !Number.isFinite(count) || count <= 5;
+  } catch {
+    return true;
+  }
+}
+
+if (isShallowClone() && fs.existsSync('public/sitemap.xml')) {
+  if (fs.existsSync('dist')) {
+    fs.copyFileSync('public/sitemap.xml', 'dist/sitemap.xml');
+  }
+  console.log('Shallow clone detected — preserved committed public/sitemap.xml with real historical lastmod dates.');
+  process.exit(0);
+}
+
 function gitLastMod(relPath, fallback = '2026-11-01') {
   try {
     const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', relPath], {
