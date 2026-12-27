@@ -26,7 +26,6 @@ const {
 const siteUrl = "https://removewaterfromphone.com";
 let rawPath = canonicalUrl.startsWith('http') ? new URL(canonicalUrl).pathname : canonicalUrl;
 if (!rawPath.startsWith('/')) rawPath = `/${rawPath}`;
-// Ensure trailing slash on all paths to match Cloudflare Pages directory structure
 if (rawPath !== '/' && !rawPath.endsWith('/')) {
   rawPath = `${rawPath}/`;
 }
@@ -141,6 +140,7 @@ const howToSchema = {
     }
   ]
 };
+
 const breadcrumbsList = [
   {
     "@type": "ListItem",
@@ -194,6 +194,7 @@ const webSiteSchema = {
 };
 
 const isHomePage = pathname === '/' || pathname === '';
+const isCurrent = (path: string) => (pathname === path ? 'page' : undefined);
 ---
 
 <!DOCTYPE html>
@@ -209,21 +210,40 @@ const isHomePage = pathname === '/' || pathname === '';
   </script>
 
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script is:inline>
+    (function() {
+      try {
+        const saved = localStorage.getItem('rwfp-theme');
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (saved === 'light' || saved === 'dark') {
+          if (meta) meta.setAttribute('content', saved);
+          document.documentElement.classList.toggle('light', saved === 'light');
+        } else {
+          if (meta) meta.setAttribute('content', 'light dark');
+          const sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.classList.toggle('light', sysLight);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="icon" type="image/png" href="/favicon.png">
-  
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#06b6d4">
+  <meta name="theme-color" content="#060b14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Water Eject">
-  
+
   <title>{title}</title>
   <meta name="description" content={description}>
   <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"}>
   <link rel="canonical" href={fullCanonical}>
-  
+
   <!-- Multilingual Hreflang SEO Tags (Only on Root and Language Root hubs) -->
   {(!device && (pathname === '/' || languages.some(l => pathname === `/${l.code}/`))) && (
     <>
@@ -244,7 +264,7 @@ const isHomePage = pathname === '/' || pathname === '';
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="RemoveWaterFromPhone.com — Free Sonic Water Ejector">
-  
+
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content={fullCanonical}>
@@ -252,17 +272,6 @@ const isHomePage = pathname === '/' || pathname === '';
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={`${siteUrl}/og-image.png`}>
   <meta name="twitter:site" content="@rwfpcom">
-  
-  <script is:inline>
-    (function() {
-      try {
-        const t = localStorage.getItem('rwfp-theme');
-        if (t === 'light') {
-          document.documentElement.classList.add('light');
-        }
-      } catch (e) {}
-    })();
-  </script>
 
   <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
@@ -275,92 +284,217 @@ const isHomePage = pathname === '/' || pathname === '';
   )}
 </head>
 <body>
-  <!-- Ultra-Sleek Floating Frosted Glass Navbar -->
-  <header style="position: sticky; top: 0.75rem; z-index: 100; padding: 0 1rem; margin-bottom: 1rem;">
-    <div class="glass-nav-container" style="max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 3.5rem; padding: 0 1.25rem; border-radius: 9999px; background: rgba(10, 16, 30, 0.75); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);">
-      
+  <!-- Single-Layer Floating Frosted Navigation Pill -->
+  <header class="site-header" id="siteHeader">
+    <div class="glass-nav-container" id="headerInner">
       <!-- Brand Logo -->
-      <a href="/" style="display: flex; align-items: center; gap: 0.65rem; text-decoration: none; flex-shrink: 0;" aria-label="Remove Water From Phone Home">
-        <img src="/logo.png" alt="RemoveWaterFromPhone Logo" width="34" height="34" style="display: block; border-radius: 0.65rem; box-shadow: 0 0 16px rgba(59, 130, 246, 0.45); object-fit: cover;" />
-        <span class="logo-title" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; color: #ffffff; letter-spacing: -0.02em; line-height: 1;">
-          Remove<span style="color: var(--cyan-neon);">Water</span>
-        </span>
+      <a href="/" class="site-logo" aria-label="Remove Water From Phone Home">
+        <img src="/logo.png" alt="RemoveWaterFromPhone Logo" width="30" height="30" class="site-logo-img" />
+        <span class="logo-title">Remove<span class="logo-accent">Water</span></span>
       </a>
 
-      <!-- Desktop Nav Items (Clean, uncluttered, smooth hover) -->
-      <nav class="desktop-nav" style="display: flex; align-items: center; gap: 1.25rem;">
-        <a href="/remove-water-from-airpods/" class="nav-text-link">🎧 {t.nav.airpods}</a>
-        <a href="/tone-generator/" class="nav-text-link">🎛️ {t.nav.toneGen}</a>
-        <a href="/drying-time-calculator/" class="nav-text-link">⏱️ {t.nav.dryingTime}</a>
-        <a href="/speaker-test/" class="nav-text-link">🔊 {t.nav.soundTest}</a>
-        <a href="/mic-test/" class="nav-text-link">🎙️ {t.nav.micTest}</a>
-        <a href="/#guides" class="nav-text-link">📖 {t.nav.guides}</a>
+      <!-- Adaptive Primary Nav (Popover on narrow, inline on wide) -->
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-label="Open menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li class="site-menu-header">
+            <span>Tools &amp; Guides</span>
+            <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">✕</button>
+          </li>
+          <li>
+            <a href="/remove-water-from-airpods/" class="nav-text-link" aria-current={isCurrent('/remove-water-from-airpods/')}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              </svg>
+              <span>{t.nav.airpods}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/tone-generator/" class="nav-text-link" aria-current={isCurrent('/tone-generator/')}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h3l2.5-6 4 12 3-8 2.5 4H22" />
+              </svg>
+              <span>{t.nav.toneGen}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/drying-time-calculator/" class="nav-text-link" aria-current={isCurrent('/drying-time-calculator/')}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 1.5M9 2h6" />
+              </svg>
+              <span>{t.nav.dryingTime}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/speaker-test/" class="nav-text-link" aria-current={isCurrent('/speaker-test/')}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>{t.nav.soundTest}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/mic-test/" class="nav-text-link" aria-current={isCurrent('/mic-test/')}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8" />
+              </svg>
+              <span>{t.nav.micTest}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/#guides" class="nav-text-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span>{t.nav.guides}</span>
+            </a>
+          </li>
+        </ul>
       </nav>
 
-      <!-- Right Action Items -->
-      <div style="display: flex; align-items: center; gap: 0.5rem;">
-        <!-- Compact Language Switcher -->
-        <select 
+      <!-- Right Action Controls -->
+      <div class="header-actions">
+        <select
+          id="langSelect"
+          name="lang"
           class="lang-select"
-          onchange="if(this.value) window.location.href = this.value" 
+          onchange="if(this.value) window.location.href = this.value"
           aria-label="Select Language"
-          style="padding: 0.35rem 0.65rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-main); outline: none; cursor: pointer;"
         >
-          <option value="/" selected={activeLang === ''}>🌐 EN</option>
+          <option value="/" selected={activeLang === ''}>EN</option>
           {languages.map(l => (
             <option value={`/${l.code}/`} selected={activeLang === l.code}>{l.flag} {l.code.toUpperCase()}</option>
           ))}
         </select>
 
-        <!-- Theme Toggle Button -->
-        <button 
+        <button
           id="themeToggleBtn"
           type="button"
           title="Toggle light / dark mode (D)"
-          aria-label="Toggle theme"
-          style="width: 2.1rem; height: 2.1rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-main); cursor: pointer; font-size: 0.85rem;"
+          aria-label="Toggle color theme"
         >
-          <span id="themeIcon">🌙</span>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
         </button>
       </div>
-
     </div>
   </header>
 
+  <!-- Thumb-Friendly Mobile Quick-Tool Rail (scrolls naturally with content) -->
+  <div class="mobile-tool-rail-wrap">
+    <nav class="mobile-tool-rail" aria-label="Quick tools">
+      <a href="/" class="rail-chip" aria-current={isCurrent('/')}>Water Eject</a>
+      <a href="/remove-water-from-airpods/" class="rail-chip" aria-current={isCurrent('/remove-water-from-airpods/')}>AirPods 850Hz</a>
+      <a href="/drying-time-calculator/" class="rail-chip" aria-current={isCurrent('/drying-time-calculator/')}>Drying Calc</a>
+      <a href="/speaker-test/" class="rail-chip" aria-current={isCurrent('/speaker-test/')}>Speaker Test</a>
+      <a href="/mic-test/" class="rail-chip" aria-current={isCurrent('/mic-test/')}>Mic Test</a>
+      <a href="/tone-generator/" class="rail-chip" aria-current={isCurrent('/tone-generator/')}>Tone Gen</a>
+    </nav>
+  </div>
+
+  <!-- Adaptive Header Layout Script (Popover <-> Inline based on real row width) -->
+  <script is:inline>
+    (function() {
+      const header = document.getElementById('siteHeader');
+      const inner = document.getElementById('headerInner');
+      const menu = document.getElementById('site-menu');
+      if (!header || !inner || !menu) return;
+
+      let lastWidth = 0;
+
+      function syncNav() {
+        const wasOpen = menu.matches ? (function(){ try { return menu.matches(':popover-open'); } catch(e){ return false; } })() : false;
+        header.classList.add('is-measuring');
+        header.classList.add('is-wide');
+        menu.removeAttribute('popover');
+
+        const fits = inner.scrollWidth <= inner.clientWidth + 1;
+
+        if (!fits) {
+          header.classList.remove('is-wide');
+          menu.setAttribute('popover', 'auto');
+          if (wasOpen && typeof menu.showPopover === 'function') {
+            try { menu.showPopover(); } catch (e) {}
+          }
+        }
+
+        requestAnimationFrame(() => header.classList.remove('is-measuring'));
+        lastWidth = header.clientWidth;
+      }
+
+      if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        const s = document.createElement('script');
+        s.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+        document.head.appendChild(s);
+      }
+
+      syncNav();
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+          const w = header.clientWidth;
+          if (header.classList.contains('is-wide') || w > lastWidth) {
+            syncNav();
+          }
+          lastWidth = w;
+        });
+        ro.observe(header);
+      } else {
+        window.addEventListener('resize', syncNav);
+      }
+    })();
+  </script>
+
   <!-- PWA Install Prompt Banner -->
-  <div id="pwa-banner" style="display: none; position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 9999; width: min(calc(100% - 2rem), 480px);">
-    <div style="background: rgba(6, 10, 20, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(6, 182, 212, 0.4); border-radius: 1.25rem; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(6,182,212,0.1);">
-      <div style="width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 16px rgba(6,182,212,0.35);">
-        <img src="/logo.png" alt="RWFP" width="44" height="44" style="display: block; border-radius: 0.75rem; object-fit: cover;" />
-      </div>
+  <div id="pwa-banner">
+    <div class="pwa-banner-inner">
+      <img src="/logo.png" alt="RWFP" width="42" height="42" style="display: block; border-radius: 0.7rem; object-fit: cover; flex-shrink: 0;" />
       <div style="flex: 1; min-width: 0;">
-        <div style="font-weight: 700; font-size: 0.9rem; color: #ffffff; margin-bottom: 0.15rem;">{t.nav.pwaTitle}</div>
-        <div style="font-size: 0.78rem; color: var(--text-muted);">{t.nav.pwaSub}</div>
+        <div style="font-weight: 700; font-size: 0.88rem; color: var(--text-strong); margin-bottom: 0.1rem;">{t.nav.pwaTitle}</div>
+        <div style="font-size: 0.76rem; color: var(--text-muted);">{t.nav.pwaSub}</div>
       </div>
-      <div style="display: flex; gap: 0.5rem; flex-shrink: 0;">
-        <button id="pwa-install-btn" style="background: linear-gradient(135deg, #06b6d4, #2563eb); color: white; border: none; border-radius: 0.65rem; padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 700; cursor: pointer;">{t.nav.install}</button>
-        <button id="pwa-dismiss-btn" style="background: rgba(255,255,255,0.08); color: var(--text-muted); border: none; border-radius: 0.65rem; padding: 0.5rem 0.65rem; font-size: 0.85rem; cursor: pointer;">✕</button>
+      <div style="display: flex; gap: 0.45rem; flex-shrink: 0;">
+        <button id="pwa-install-btn" style="background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #ffffff; border: none; border-radius: 0.65rem; min-height: 38px; padding: 0.4rem 0.9rem; font-size: 0.82rem; font-weight: 700; cursor: pointer;">{t.nav.install}</button>
+        <button id="pwa-dismiss-btn" aria-label="Dismiss install banner" style="background: var(--bg-pill); color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 0.65rem; min-width: 38px; min-height: 38px; font-size: 0.85rem; cursor: pointer;">✕</button>
       </div>
     </div>
   </div>
 
   <!-- Main Content -->
-  <main style="flex: 1; padding: 1.25rem 0 3.5rem;">
+  <main class="site-main">
     <slot />
   </main>
 
-  <!-- Footer with International Language Directory -->
-  <footer style="border-top: 1px solid var(--border-subtle); padding: 3.5rem 0 2.5rem; margin-top: auto;">
+  <!-- Footer -->
+  <footer class="site-footer">
     <div class="container-custom">
       <!-- Global Languages Bar -->
-      <div class="glass-card" style="border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
-        <span style="font-size: 0.82rem; font-weight: 700; color: var(--cyan-neon); display: flex; align-items: center; gap: 0.35rem;">
+      <div class="glass-card footer-lang-bar">
+        <span style="font-size: 0.78rem; font-weight: 700; color: var(--cyan-neon); display: inline-flex; align-items: center; gap: 0.35rem;">
           <span>🌐</span> {t.nav.globalEditions}
         </span>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.8rem;">
-          <a href="/" class="card-heading" style="text-decoration: none; font-weight: 700;">🇺🇸 English</a>
+        <div class="footer-lang-list">
+          <a href="/" class="footer-lang-link footer-lang-link--active">🇺🇸 English</a>
           {languages.map(l => (
-            <a href={`/${l.code}/`} class="footer-lang-link">
+            <a href={`/${l.code}/`} class={`footer-lang-link ${activeLang === l.code ? 'footer-lang-link--active' : ''}`}>
               {l.flag} {l.name}
             </a>
           ))}
@@ -369,23 +503,21 @@ const isHomePage = pathname === '/' || pathname === '';
 
       <!-- Aligned 4-Column Footer Grid -->
       <div class="footer-main-grid">
-        <!-- Col 1: Brand Info -->
         <div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+          <div style="display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.8rem;">
             <img src="/logo.png" alt="RemoveWaterFromPhone" width="28" height="28" style="display: block; border-radius: 0.5rem; object-fit: cover;" />
-            <span class="card-heading" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem;">RemoveWaterFromPhone</span>
+            <span class="card-heading" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem;">RemoveWaterFromPhone</span>
           </div>
-          <p class="footer-desc">The 100% free browser-based acoustic water ejector. Safely clears moisture and dust using calibrated 165Hz sound waves and mobile vibration.</p>
+          <p class="footer-desc">Free browser-based acoustic water ejector. Clears surface moisture and dust from speaker grilles using calibrated tones and mobile vibration — no app download required.</p>
         </div>
 
-        <!-- Col 2: Emergency Guides -->
         <div>
-          <div class="footer-col-title">Emergency Guides</div>
+          <div class="footer-col-title">Tools &amp; Guides</div>
           <ul class="footer-links-list">
-            <li><a href="/remove-water-from-airpods/" class="footer-link" style="color: #38bdf8; font-weight: 700;">🎧 AirPods &amp; Earbuds Eject</a></li>
-            <li><a href="/drying-time-calculator/" class="footer-link" style="color: #10b981; font-weight: 700;">⏱️ Drying Time Calculator</a></li>
-            <li><a href="/speaker-test/" class="footer-link" style="color: #60a5fa; font-weight: 700;">🔊 Speaker Sound Diagnostics</a></li>
-            <li><a href="/mic-test/" class="footer-link" style="color: #34d399; font-weight: 700;">🎙️ Mic Water &amp; Clarity Test</a></li>
+            <li><a href="/remove-water-from-airpods/" class="footer-link footer-link--purple">AirPods &amp; Earbuds Eject (850Hz)</a></li>
+            <li><a href="/drying-time-calculator/" class="footer-link footer-link--emerald">Drying Time Calculator</a></li>
+            <li><a href="/speaker-test/" class="footer-link footer-link--cyan">Speaker Sound Diagnostics</a></li>
+            <li><a href="/mic-test/" class="footer-link footer-link--emerald">Mic Water &amp; Clarity Test</a></li>
             <li><a href="/guide/how-to-get-water-out-of-charging-port/" class="footer-link">Water in Charging Port</a></li>
             <li><a href="/guide/iphone-water-eject-shortcut/" class="footer-link">iPhone Water Eject Shortcut</a></li>
             <li><a href="/guide/samsung-clear-speaker-setting/" class="footer-link">Samsung &amp; Xiaomi Clear Speaker</a></li>
@@ -400,19 +532,18 @@ const isHomePage = pathname === '/' || pathname === '';
           </ul>
         </div>
 
-        <!-- Col 3: Top Devices -->
         <div>
           <div class="footer-col-title">Top Devices</div>
           <ul class="footer-links-list">
+            <li><a href="/clean/iphone-17-pro-max/" class="footer-link">iPhone 17 Pro Max</a></li>
             <li><a href="/clean/iphone-16-pro-max/" class="footer-link">iPhone 16 Pro Max</a></li>
             <li><a href="/clean/iphone-15-pro/" class="footer-link">iPhone 15 Pro</a></li>
+            <li><a href="/clean/samsung-galaxy-s25-ultra/" class="footer-link">Samsung S25 Ultra</a></li>
             <li><a href="/clean/samsung-galaxy-s24-ultra/" class="footer-link">Samsung S24 Ultra</a></li>
-            <li><a href="/clean/redmi-note-13-pro-plus/" class="footer-link">Redmi Note 13 Pro+</a></li>
             <li><a href="/clean/airpods-pro-2/" class="footer-link">AirPods Pro 2</a></li>
           </ul>
         </div>
 
-        <!-- Col 4: Legal & Contact -->
         <div>
           <div class="footer-col-title">Legal &amp; Contact</div>
           <ul class="footer-links-list">
@@ -427,13 +558,12 @@ const isHomePage = pathname === '/' || pathname === '';
 
       <div class="footer-bottom-bar">
         <p>© 2026 RemoveWaterFromPhone.com. All rights reserved.</p>
-        <p>100% Free Hardware-Safe Frequency Oscillator.</p>
+        <p>Free browser-local acoustic utility · Hardware-safe frequencies.</p>
       </div>
     </div>
   </footer>
 
-
-  <!-- PWA Install Prompt Logic (Delayed: 30s on page OR after 1 clean cycle, persistent dismissal) -->
+  <!-- PWA Install Prompt Logic -->
   <script is:inline>
     (function() {
       let deferredPrompt = null;
@@ -441,19 +571,12 @@ const isHomePage = pathname === '/' || pathname === '';
       const banner = document.getElementById('pwa-banner');
       const installBtn = document.getElementById('pwa-install-btn');
       const dismissBtn = document.getElementById('pwa-dismiss-btn');
-      
-      function isDismissed() {
-        try {
-          return localStorage.getItem('pwa-dismissed') === 'true';
-        } catch (e) {
-          return false;
-        }
-      }
 
+      function isDismissed() {
+        try { return localStorage.getItem('pwa-dismissed') === 'true'; } catch (e) { return false; }
+      }
       function setDismissed() {
-        try {
-          localStorage.setItem('pwa-dismissed', 'true');
-        } catch (e) {}
+        try { localStorage.setItem('pwa-dismissed', 'true'); } catch (e) {}
       }
 
       if (!banner || isDismissed()) return;
@@ -469,72 +592,90 @@ const isHomePage = pathname === '/' || pathname === '';
         deferredPrompt = e;
       });
 
-      // Trigger 1: After 30 seconds on page
-      setTimeout(() => {
-        if (!isDismissed()) showBanner();
-      }, 30000);
+      function isPlayingNow() {
+        const btn = document.getElementById('ejectBtn');
+        return Boolean(btn && btn.classList.contains('is-active'));
+      }
 
-      // Trigger 2: After user completes one cleaning cycle
+      setTimeout(() => { if (!isDismissed() && !isPlayingNow()) showBanner(); }, 90000);
       window.addEventListener('rwfp-clean-complete', () => {
-        if (!isDismissed()) showBanner();
+        setTimeout(() => { if (!isDismissed() && !isPlayingNow()) showBanner(); }, 2500);
       });
 
       if (installBtn) {
         installBtn.addEventListener('click', async () => {
-          if (!deferredPrompt) {
-            banner.style.display = 'none';
-            setDismissed();
-            return;
-          }
+          if (!deferredPrompt) { banner.style.display = 'none'; setDismissed(); return; }
           deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
+          await deferredPrompt.userChoice;
           deferredPrompt = null;
           banner.style.display = 'none';
           setDismissed();
         });
       }
-
       if (dismissBtn) {
-        dismissBtn.addEventListener('click', () => {
-          banner.style.display = 'none';
-          setDismissed();
-        });
+        dismissBtn.addEventListener('click', () => { banner.style.display = 'none'; setDismissed(); });
       }
-
-      window.addEventListener('appinstalled', () => {
-        banner.style.display = 'none';
-        setDismissed();
-      });
+      window.addEventListener('appinstalled', () => { banner.style.display = 'none'; setDismissed(); });
     })();
   </script>
 
-  <!-- Theme Toggle Logic (Light / Dark with D shortcut) -->
+  <!-- System-Aware Theme Toggle Logic (Light / Dark with D shortcut + cross-tab sync) -->
   <script is:inline>
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themeIcon = document.getElementById('themeIcon');
+    (function() {
+      const btn = document.getElementById('themeToggleBtn');
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
-    function updateThemeIcon() {
-      const isLight = document.documentElement.classList.contains('light');
-      if (themeIcon) themeIcon.textContent = isLight ? '☀️' : '🌙';
-    }
-
-    function toggleTheme() {
-      const isLight = document.documentElement.classList.toggle('light');
-      localStorage.setItem('rwfp-theme', isLight ? 'light' : 'dark');
-      updateThemeIcon();
-    }
-
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', toggleTheme);
-      updateThemeIcon();
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (['input', 'textarea', 'select'].includes(document.activeElement?.tagName?.toLowerCase())) return;
-      if (e.key === 'd' || e.key === 'D') {
-        toggleTheme();
+      function applyTheme(stored) {
+        if (stored === 'light' || stored === 'dark') {
+          if (meta) meta.setAttribute('content', stored);
+          document.documentElement.classList.toggle('light', stored === 'light');
+        } else {
+          if (meta) meta.setAttribute('content', 'light dark');
+          document.documentElement.classList.toggle('light', Boolean(mq && mq.matches));
+        }
       }
-    });
+
+      function getCurrentRendered() {
+        return document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      }
+
+      function toggleTheme() {
+        const target = getCurrentRendered() === 'light' ? 'dark' : 'light';
+        const sys = mq && mq.matches ? 'light' : 'dark';
+        try {
+          if (target === sys) {
+            localStorage.removeItem('rwfp-theme');
+            applyTheme(null);
+          } else {
+            localStorage.setItem('rwfp-theme', target);
+            applyTheme(target);
+          }
+        } catch (e) {
+          document.documentElement.classList.toggle('light', target === 'light');
+          if (meta) meta.setAttribute('content', target);
+        }
+      }
+
+      if (btn) btn.addEventListener('click', toggleTheme);
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', () => {
+          try {
+            if (!localStorage.getItem('rwfp-theme')) applyTheme(null);
+          } catch (e) {}
+        });
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'rwfp-theme') applyTheme(e.newValue);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (['input', 'textarea', 'select'].includes(document.activeElement?.tagName?.toLowerCase())) return;
+        if (e.key === 'd' || e.key === 'D') toggleTheme();
+      });
+    })();
   </script>
 </body>
 </html>

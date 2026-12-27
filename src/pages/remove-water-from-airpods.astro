@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioEjector from '../components/AudioEjector.astro';
-import FaqSection from '../components/FaqSection.astro';
 import devices from '../data/devices.json';
 
 const earbudDevices = devices.filter(d => d.category === 'Earbuds');
@@ -9,23 +8,23 @@ const earbudDevices = devices.filter(d => d.category === 'Earbuds');
 const earbudFaqs = [
   {
     q: "Can water permanently ruin AirPods or wireless earbuds?",
-    a: "AirPods Pro and modern earbuds have IPX4 water resistance (sweat/splash resistant), but they are not fully waterproof. When dropped in sinks, toilets, or heavy rain, liquid enters the acoustic chamber. Playing an 850Hz high-frequency tone creates acoustic displacement that forces moisture out through the speaker mesh before internal corrosion sets in."
+    a: "AirPods Pro and modern earbuds have IPX4 to IP54 splash resistance, not full waterproofing. When dropped in water or soaked with sweat, liquid enters the acoustic chamber. Playing an 850Hz high-frequency tone creates acoustic displacement that helps force moisture out through the speaker mesh before corrosion sets in."
   },
   {
     q: "Why is 850Hz used instead of 165Hz for AirPods?",
-    a: "Smartphone speakers have larger 15mm-25mm dynamic diaphragms tuned to 165Hz. AirPods and wireless earbuds use miniature 6mm to 11mm micro-drivers. An 850Hz to 1000Hz frequency matches the resonant impedance of miniature earbud transducers to produce maximum air displacement without driver fatigue."
+    a: "Smartphone speakers use larger 15mm–25mm dynamic diaphragms tuned to 165Hz. AirPods and wireless earbuds use miniature 6mm–11mm micro-drivers. An 850Hz to 1,000Hz tone matches the acoustic cavity of miniature earbud transducers better for dislodging droplets without driver strain."
   },
   {
     q: "How should I position AirPods while playing the sound?",
-    a: "Take both AirPods out of the charging case. Hold them with the main speaker grilles and acoustic vents pointing downward onto a clean paper towel. Turn the connected phone volume to 100% and run the 850Hz sound for 2 to 3 consecutive cycles."
+    a: "Take both AirPods out of the charging case. Hold them with the main speaker grilles and acoustic vents pointing downward onto a clean paper towel. Set your connected phone volume to 100% and run 2 to 3 cycles."
   },
   {
     q: "Can I put wet AirPods back into the charging case?",
-    a: "NO! Never put wet earbuds inside the charging case. The electrical charging contacts at the bottom of the stem will short-circuit, causing permanent battery or chip failure. Completely dry both the earbuds and stems before docking."
+    a: "No. Never place wet earbuds inside the charging case. Moisture on the electrical charging contacts at the bottom of the stem can short-circuit and permanently damage the battery or charging chip. Dry both earbuds and stems completely before docking."
   },
   {
-    q: "Does this also clean earwax out of AirPods grilles?",
-    a: "Yes! High-frequency acoustic vibrations loosen soft earwax and skin oils lodged in the micro-perforations. After playing the sound, use a dry, soft-bristle toothbrush to gently sweep away the loosened debris."
+    q: "Does this also help loosen earwax in AirPods grilles?",
+    a: "Yes. High-frequency acoustic vibrations can help loosen soft debris and skin oils lodged near the outer mesh. After playing the tone, gently sweep the grille with a clean, dry soft-bristle brush."
   }
 ];
 ---
@@ -36,138 +35,142 @@ const earbudFaqs = [
   canonicalUrl="/remove-water-from-airpods"
 >
   <div class="container-custom">
-    <!-- Hero Section -->
-    <div style="text-align: center; max-width: 720px; margin: 0 auto 1.5rem;">
-      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.35); padding: 0.35rem 0.9rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; color: #c084fc; margin-bottom: 0.75rem;">
-        <span>🎧</span>
-        <span>Calibrated 850Hz Earbud Micro-Driver Frequency</span>
+    <!-- Compact Mobile-First Hero -->
+    <div class="hero-header">
+      <div class="hero-eyebrow" style="background: var(--purple-soft); border-color: rgba(168, 85, 247, 0.35); color: var(--purple-accent);">
+        <span>850Hz Micro-Driver Profile</span>
       </div>
 
-      <h1 style="font-size: clamp(1.8rem, 4.5vw, 2.9rem); line-height: 1.15; margin-bottom: 0.6rem;">
-        Get Water Out of <span style="background: linear-gradient(135deg, #c084fc, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AirPods & Earbuds</span>
+      <h1 class="hero-title">
+        Get Water Out of <span style="background: linear-gradient(125deg, var(--purple-accent), var(--cyan-neon)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">AirPods &amp; Earbuds</span>
       </h1>
 
-      <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; max-width: 580px; margin: 0 auto;">
-        Dropped your AirPods, Galaxy Buds, or Pixel Buds in water? Play this calibrated <strong>850Hz acoustic tone</strong> designed to help vibrate trapped liquid and sweat out of micro-speaker grilles.
+      <p class="hero-subtitle">
+        Dropped your AirPods, Galaxy Buds, or Pixel Buds in water? Play the calibrated <strong>850Hz acoustic tone</strong> to help push trapped droplets out of micro-speaker grilles.
       </p>
     </div>
 
     <!-- Audio Ejector tuned for Earbuds (850Hz) -->
     <AudioEjector defaultFreq={850} />
 
-    <!-- Step-by-Step AirPods First Aid Protocol -->
-    <section style="margin-top: 4rem;">
-      <div style="text-align: center; margin-bottom: 2.5rem;">
-        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-subtle); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+    <!-- 4-Step Recovery Protocol -->
+    <section style="margin-top: 3.5rem;">
+      <div style="text-align: center; margin-bottom: 1.75rem;">
+        <div class="section-eyebrow" style="background: var(--purple-soft); border-color: rgba(168, 85, 247, 0.35); color: var(--purple-accent);">
           Emergency Protocol
         </div>
-        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;">4-Step AirPods Water Recovery Protocol</h2>
-        <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto; font-size: 0.95rem;">Follow these physical safety steps immediately to prevent permanent driver damage.</p>
+        <h2 style="font-size: clamp(1.45rem, 3.5vw, 1.95rem); font-weight: 800; margin-bottom: 0.45rem;">4-Step AirPods Water Recovery</h2>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 0.92rem;">Follow these safety steps immediately to prevent permanent driver or battery damage.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 3rem;">
-        <div class="glass-card" style="padding: 1.5rem 1.25rem;">
-          <div style="font-size: 2rem; margin-bottom: 0.75rem;">🚫</div>
-          <h3 class="card-heading" style="font-size: 1.1rem; margin-bottom: 0.5rem;">1. Keep OUT of Case</h3>
-          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Do NOT put wet earbuds into the charging case. Wet stem contacts will short-circuit and ruin the charging battery.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;">
+        <div class="glass-card" style="padding: 1.35rem 1.2rem; border-radius: 1.25rem;">
+          <div style="width: 2.3rem; height: 2.3rem; border-radius: 0.7rem; background: var(--danger-soft); border: 1px solid var(--danger-border); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 800; font-size: 0.85rem; color: var(--danger-accent); margin-bottom: 0.85rem;">01</div>
+          <h3 class="card-heading" style="font-size: 1.05rem; margin-bottom: 0.35rem;">Keep Out of Case</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.55;">Do not put wet earbuds into the charging case. Wet stem contacts can short-circuit and damage the battery.</p>
         </div>
 
-        <div class="glass-card" style="padding: 1.5rem 1.25rem;">
-          <div style="font-size: 2rem; margin-bottom: 0.75rem;">🧻</div>
-          <h3 class="card-heading" style="font-size: 1.1rem; margin-bottom: 0.5rem;">2. Remove Silicone Tips</h3>
-          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Pull off the silicone ear tips (AirPods Pro) to expose the metal acoustic grille. Wipe both the tips and grilles dry.</p>
+        <div class="glass-card" style="padding: 1.35rem 1.2rem; border-radius: 1.25rem;">
+          <div style="width: 2.3rem; height: 2.3rem; border-radius: 0.7rem; background: var(--purple-soft); border: 1px solid rgba(168, 85, 247, 0.35); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 800; font-size: 0.85rem; color: var(--purple-accent); margin-bottom: 0.85rem;">02</div>
+          <h3 class="card-heading" style="font-size: 1.05rem; margin-bottom: 0.35rem;">Remove Silicone Tips</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.55;">Pull off silicone ear tips (AirPods Pro) to expose the acoustic grille. Pat both tips and grilles dry.</p>
         </div>
 
-        <div class="glass-card" style="padding: 1.5rem 1.25rem;">
-          <div style="font-size: 2rem; margin-bottom: 0.75rem;">🔊</div>
-          <h3 class="card-heading" style="font-size: 1.1rem; margin-bottom: 0.5rem;">3. Face Grilles Down</h3>
-          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Place both earbuds on a paper towel with the speaker mesh pointing downward. Set phone volume to 100%.</p>
+        <div class="glass-card" style="padding: 1.35rem 1.2rem; border-radius: 1.25rem;">
+          <div style="width: 2.3rem; height: 2.3rem; border-radius: 0.7rem; background: var(--cyan-soft); border: 1px solid var(--border-active); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 800; font-size: 0.85rem; color: var(--cyan-neon); margin-bottom: 0.85rem;">03</div>
+          <h3 class="card-heading" style="font-size: 1.05rem; margin-bottom: 0.35rem;">Face Grilles Down</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.55;">Hold or rest both earbuds over a dry paper towel with speaker mesh facing down. Set volume to 100%.</p>
         </div>
 
-        <div class="glass-card" style="padding: 1.5rem 1.25rem;">
-          <div style="font-size: 2rem; margin-bottom: 0.75rem;">⚡</div>
-          <h3 class="card-heading" style="font-size: 1.1rem; margin-bottom: 0.5rem;">4. Play 850Hz Sound</h3>
-          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Tap Eject Water above. Let the 850Hz acoustic waves assist in vibrating trapped liquid out of the acoustic nozzle.</p>
+        <div class="glass-card" style="padding: 1.35rem 1.2rem; border-radius: 1.25rem;">
+          <div style="width: 2.3rem; height: 2.3rem; border-radius: 0.7rem; background: var(--emerald-soft); border: 1px solid rgba(16, 185, 129, 0.35); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 800; font-size: 0.85rem; color: var(--emerald-accent); margin-bottom: 0.85rem;">04</div>
+          <h3 class="card-heading" style="font-size: 1.05rem; margin-bottom: 0.35rem;">Play 850Hz Tone</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.55;">Tap Eject Water above. Run 2–3 cycles to help vibrate trapped droplets out of the acoustic nozzle.</p>
         </div>
       </div>
     </section>
 
-    <!-- Deep Acoustic Physics & Safety Breakdown -->
-    <div class="glass-card" style="padding: 2.25rem 1.75rem; max-width: 820px; margin: 3.5rem auto 0; border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 1.25rem;">
-      <h2 style="font-size: 1.6rem; color: #ffffff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem;">
-        <span>🔬</span> Why Earbuds Require 850Hz (Not 165Hz)
+    <!-- Physics & Comparison Table (Responsive Stacked Cards on Mobile, Light/Dark Safe) -->
+    <div class="glass-card" style="padding: 1.65rem 1.35rem; max-width: 820px; margin: 2.75rem auto 0; border-radius: 1.5rem;">
+      <h2 class="card-heading" style="font-size: 1.4rem; margin-bottom: 0.75rem;">
+        Why Earbuds Use 850Hz (Not 165Hz)
       </h2>
-      <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;">
-        Smartphone speakers utilize large 15mm–25mm dynamic diaphragms that displace high air volumes at low resonant frequencies (165Hz). In contrast, true wireless earbuds (like Apple AirPods, Samsung Galaxy Buds, and Sony WF-1000XM5) utilize miniature 6mm to 11mm micro-drivers housed inside narrow acoustic canal nozzles.
+      <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 0.85rem;">
+        Smartphone speakers use larger 15mm–25mm dynamic diaphragms that move high air volumes at low frequencies around 165Hz. True wireless earbuds like Apple AirPods, Samsung Galaxy Buds, and Sony WF-1000XM5 use compact 6mm–11mm micro-drivers inside narrow acoustic nozzles.
       </p>
-      <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem;">
-        Because the acoustic nozzle has a microscopic cross-sectional area, liquid droplets cling firmly due to high surface tension. An <strong>850Hz to 1,000Hz calibrated acoustic sine wave</strong> matches the resonant frequency of miniature earbud diaphragms, generating rapid micro-displacements that shatter the surface tension barrier and expel liquid droplets onto a dry cloth.
+      <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem;">
+        Because the nozzle cross-section is tiny, water droplets cling tightly through surface tension. A calibrated <strong>850Hz acoustic tone</strong> creates rapid micro-displacements suited to miniature earbud drivers.
       </p>
 
-      <div style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 0.85rem; padding: 1.25rem; margin-bottom: 1.5rem;">
-        <h3 style="font-size: 1.1rem; color: #c084fc; margin-bottom: 0.5rem;">📊 Earbuds Water Resistance & Acoustic Comparison</h3>
-        <div style="overflow-x: auto;">
-          <table style="width: 100%; font-size: 0.85rem; border-collapse: collapse; color: var(--text-muted); text-align: left;">
+      <div style="background: var(--purple-soft); border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 1.05rem; padding: 1.1rem; margin-bottom: 1.25rem;">
+        <h3 id="earbuds-table-caption" style="font-size: 1.05rem; color: var(--purple-accent); margin-bottom: 0.75rem;">
+          Earbuds Water Resistance &amp; Acoustic Comparison
+        </h3>
+        <div tabindex="0" role="region" aria-labelledby="earbuds-table-caption" class="specs-table-wrapper">
+          <table class="specs-table">
             <thead>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: #ffffff;">
-                <th style="padding: 0.6rem 0.5rem;">Earbud Model</th>
-                <th style="padding: 0.6rem 0.5rem;">IP Rating</th>
-                <th style="padding: 0.6rem 0.5rem;">Driver Size</th>
-                <th style="padding: 0.6rem 0.5rem;">Optimal Eject Freq</th>
+              <tr>
+                <th scope="col">Earbud Model</th>
+                <th scope="col">IP Rating</th>
+                <th scope="col">Driver Size</th>
+                <th scope="col">Optimal Freq</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                <td style="padding: 0.6rem 0.5rem; color: #ffffff; font-weight: 600;">AirPods Pro 2</td>
-                <td style="padding: 0.6rem 0.5rem;">IP54 (Dust & Splash)</td>
-                <td style="padding: 0.6rem 0.5rem;">11mm Custom Apple</td>
-                <td style="padding: 0.6rem 0.5rem; color: #c084fc; font-weight: 700;">850Hz</td>
-              </tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                <td style="padding: 0.6rem 0.5rem; color: #ffffff; font-weight: 600;">AirPods 4 / AirPods 3</td>
-                <td style="padding: 0.6rem 0.5rem;">IPX4 / IP54</td>
-                <td style="padding: 0.6rem 0.5rem;">11mm Dynamic</td>
-                <td style="padding: 0.6rem 0.5rem; color: #c084fc; font-weight: 700;">850Hz</td>
-              </tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                <td style="padding: 0.6rem 0.5rem; color: #ffffff; font-weight: 600;">Galaxy Buds 3 Pro</td>
-                <td style="padding: 0.6rem 0.5rem;">IP57 (Water Resistant)</td>
-                <td style="padding: 0.6rem 0.5rem;">10.5mm 2-Way</td>
-                <td style="padding: 0.6rem 0.5rem; color: #c084fc; font-weight: 700;">850Hz</td>
+              <tr>
+                <th scope="row">AirPods Pro 2</th>
+                <td>IP54 (Dust &amp; Splash)</td>
+                <td>11mm Custom Apple</td>
+                <td class="freq-cell">850Hz</td>
               </tr>
               <tr>
-                <td style="padding: 0.6rem 0.5rem; color: #ffffff; font-weight: 600;">Sony WF-1000XM5</td>
-                <td style="padding: 0.6rem 0.5rem;">IPX4 (Splash Only)</td>
-                <td style="padding: 0.6rem 0.5rem;">8.4mm Dynamic Driver X</td>
-                <td style="padding: 0.6rem 0.5rem; color: #c084fc; font-weight: 700;">850Hz</td>
+                <th scope="row">AirPods 4 / AirPods 3</th>
+                <td>IPX4 / IP54</td>
+                <td>11mm Dynamic</td>
+                <td class="freq-cell">850Hz</td>
+              </tr>
+              <tr>
+                <th scope="row">Galaxy Buds 3 Pro</th>
+                <td>IP57 (Water Resistant)</td>
+                <td>10.5mm 2-Way</td>
+                <td class="freq-cell">850Hz</td>
+              </tr>
+              <tr>
+                <th scope="row">Sony WF-1000XM5</th>
+                <td>IPX4 (Splash Only)</td>
+                <td>8.4mm Dynamic Driver X</td>
+                <td class="freq-cell">850Hz</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div style="background: rgba(239, 68, 68, 0.08); border-left: 3px solid #ef4444; padding: 1rem; border-radius: 0.5rem; font-size: 0.85rem; color: #f87171;">
-        <strong>⚠️ Critical Charging Warning:</strong> Never place moist earbuds inside the charging case. Residual water on charging stem contacts creates instant galvanic short-circuits, damaging the internal lithium-ion battery. Air dry for 2 hours before charging.
+      <div class="callout-danger">
+        <strong class="callout-danger-title">Critical Charging Warning:</strong>
+        <span style="color: var(--text-muted); font-size: 0.86rem; line-height: 1.55;">
+          Never place moist earbuds inside the charging case. Residual water on charging stem contacts can short-circuit the battery. Air-dry thoroughly before charging.
+        </span>
       </div>
     </div>
 
     <!-- Supported Earbuds Directory Grid -->
-    <section style="margin-top: 3.5rem;">
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.5rem;">Supported Earbud & Headphone Models</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Calibrated acoustic profiles for all major true wireless earbuds.</p>
+    <section style="margin-top: 3.25rem;">
+      <div style="text-align: center; margin-bottom: 1.75rem;">
+        <h2 style="font-size: clamp(1.4rem, 3.3vw, 1.85rem); font-weight: 800; margin-bottom: 0.4rem;">Supported Earbud &amp; Headphone Models</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Calibrated acoustic profiles for major true wireless earbuds.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.85rem;">
         {earbudDevices.map(dev => (
-          <a href={`/clean/${dev.slug}/`} class="glass-card" style="padding: 1.25rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-subtle); border-radius: 1rem;">
+          <a href={`/clean/${dev.slug}/`} class="glass-card" style="padding: 1.1rem 1rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.4rem; border-radius: 1.05rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 0.75rem; font-weight: 700; color: #c084fc; text-transform: uppercase;">{dev.brand}</span>
-              <span style="font-size: 0.7rem; background: rgba(168, 85, 247, 0.15); padding: 0.2rem 0.5rem; border-radius: 9999px; color: var(--text-dim);">{dev.optimalFreq}Hz</span>
+              <span style="font-size: 0.7rem; font-weight: 700; color: var(--purple-accent); text-transform: uppercase; letter-spacing: 0.05em;">{dev.brand}</span>
+              <span style="font-size: 0.69rem; font-family: var(--font-mono); font-weight: 700; background: var(--purple-soft); padding: 0.16rem 0.48rem; border-radius: 9999px; color: var(--purple-accent);">{dev.optimalFreq}Hz</span>
             </div>
-            <div class="card-heading" style="font-size: 1rem; font-weight: 700; margin: 0;">{dev.name}</div>
+            <div class="card-heading" style="font-size: 0.96rem; font-weight: 700; margin: 0;">{dev.name}</div>
             <span style="font-size: 0.75rem; color: var(--text-muted);">{dev.waterRating}</span>
-            <div style="margin-top: auto; padding-top: 0.5rem; font-size: 0.75rem; font-weight: 600; color: #c084fc;">
+            <div style="margin-top: auto; padding-top: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--purple-accent);">
               Clean {dev.name} →
             </div>
           </a>
@@ -176,19 +179,19 @@ const earbudFaqs = [
     </section>
 
     <!-- Earbuds FAQ -->
-    <section style="margin-top: 4rem;">
-      <div style="text-align: center; margin-bottom: 2.5rem;">
-        <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.5rem;">AirPods & Earbuds Water FAQs</h2>
+    <section style="margin-top: 3.5rem;">
+      <div style="text-align: center; margin-bottom: 1.75rem;">
+        <h2 style="font-size: clamp(1.4rem, 3.3vw, 1.85rem); font-weight: 800; margin-bottom: 0.4rem;">AirPods &amp; Earbuds Water FAQs</h2>
       </div>
 
-      <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+      <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem;">
         {earbudFaqs.map(faq => (
-          <details class="glass-card" style="padding: 1.25rem 1.5rem; cursor: pointer;">
-            <summary style="font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none;">
+          <details class="glass-card faq-details" style="padding: 1.1rem 1.25rem; border-radius: 1.1rem; cursor: pointer;">
+            <summary style="font-weight: 700; font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; user-select: none; min-height: 36px;">
               <span class="card-heading">{faq.q}</span>
-              <span style="color: #c084fc; font-size: 1.25rem; font-weight: 400;">+</span>
+              <span class="faq-plus" style="background: var(--purple-soft); color: var(--purple-accent);" aria-hidden="true">+</span>
             </summary>
-            <p style="margin-top: 0.85rem; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
+            <p style="margin-top: 0.8rem; color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 0.8rem;">
               {faq.a}
             </p>
           </details>

@@ -27,64 +27,59 @@ const pageDescription = `Remove trapped water from your ${device.name} speaker i
 >
   <div class="container-custom">
     <!-- Breadcrumbs -->
-    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
-      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
-      <span>/</span>
-      <a href="/#devices" style="color: var(--cyan-neon); text-decoration: none;">Devices</a>
-      <span>/</span>
-      <span style="color: var(--cyan-neon);">{device.brand}</span>
-      <span>/</span>
-      <span style="color: var(--text-muted);">{device.name}</span>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.85rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none; font-weight: 600;">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#devices" style="color: var(--cyan-neon); text-decoration: none; font-weight: 600;">Devices</a>
+      <span aria-hidden="true">/</span>
+      <span style="color: var(--text-muted);">{device.brand}</span>
+      <span aria-hidden="true">/</span>
+      <span style="color: var(--text-main); font-weight: 600;">{device.name}</span>
     </nav>
 
-    <!-- Header / Hero -->
-    <div style="text-align: center; max-width: 780px; margin: 0 auto 2.5rem;">
-      <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.4rem 1rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; color: var(--cyan-neon); margin-bottom: 1.25rem;">
-        <span>📱</span>
-        <span>{device.brand} Acoustic Profile & Water Removal</span>
+    <!-- Compact Mobile-First Header -->
+    <div class="hero-header">
+      <div class="hero-eyebrow">
+        <span class="hero-status-dot" aria-hidden="true"></span>
+        <span>{device.brand} · {device.optimalFreq}Hz Profile</span>
       </div>
 
-      <h1 style="font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; margin-bottom: 1rem;">
-        {device.name} <span class="gradient-text-cyan">Speaker Water Ejector</span>
+      <h1 class="hero-title">
+        {device.name} <span class="gradient-text-cyan">Water Ejector</span>
       </h1>
 
-      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 650px; margin: 0 auto;">
-        Calibrated for <strong>{device.name}</strong> ({device.speakerType}). Generates a <strong>{device.optimalFreq}Hz sonic pulse</strong> designed to help dislodge liquid droplets and restore speaker volume.
+      <p class="hero-subtitle">
+        Tuned for <strong>{device.name}</strong> — {device.speakerType}. Plays a calibrated <strong>{device.optimalFreq}Hz tone</strong> to help push moisture out.
       </p>
     </div>
 
     <!-- Master Interactive Tool with Pre-tuned frequency -->
     <AudioEjector defaultFreq={device.optimalFreq} deviceName={device.name} category={device.category} />
 
-    <!-- Unique Device-Specific Acoustic Guidance & Physics Analysis -->
-    <div class="glass-card" style="padding: 2.25rem 1.75rem; max-width: 780px; margin: 3rem auto 0; border: 1px solid var(--border-active);">
-      <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
-        <span style="font-size: 1.5rem;">🔬</span>
-        <h2 style="font-size: 1.35rem; color: #ffffff; margin: 0;">{guidance.heading}</h2>
-      </div>
+    <!-- Device-Specific Acoustic Guidance -->
+    <div class="glass-card" style="padding: 1.6rem 1.35rem; max-width: 780px; margin: 2.25rem auto 0; border-radius: 1.5rem;">
+      <h2 class="card-heading" style="font-size: 1.28rem; margin-bottom: 0.75rem;">{guidance.heading}</h2>
 
-      <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;">
+      <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 0.85rem;">
         {guidance.overview}
       </p>
 
-      <p style="font-size: 0.925rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem;">
         {guidance.architectureDetails}
       </p>
 
-      <!-- Step-by-step Physical Positioning for this exact device -->
-      <h3 style="font-size: 1.1rem; color: var(--cyan-neon); margin-bottom: 0.75rem;">
-        📐 Physical Handling & Positioning Steps
+      <h3 style="font-size: 1.02rem; color: var(--cyan-neon); margin-bottom: 0.6rem;">
+        Physical Positioning Steps
       </h3>
-      <ol style="margin-left: 1.25rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+      <ol style="margin-left: 1.25rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.58;">
         {guidance.drainageSteps.map((step) => (
           <li>{step}</li>
         ))}
       </ol>
 
-      <!-- Precautions Box -->
-      <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 0.75rem; padding: 1rem 1.25rem;">
-        <strong style="color: #f87171; display: block; font-size: 0.9rem; margin-bottom: 0.5rem;">⚠️ Important Device Precautions:</strong>
-        <ul style="margin-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--text-muted);">
+      <div class="callout-danger">
+        <strong class="callout-danger-title" style="display: block; font-size: 0.88rem; margin-bottom: 0.4rem;">Device Precautions</strong>
+        <ul style="margin-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.84rem; color: var(--text-muted); line-height: 1.5;">
           {guidance.precautions.map((prec) => (
             <li>{prec}</li>
           ))}
@@ -92,103 +87,97 @@ const pageDescription = `Remove trapped water from your ${device.name} speaker i
       </div>
     </div>
 
-    <!-- Device Specific Physical Drainage Specs Table -->
-    <div class="glass-card" style="padding: 2rem 1.5rem; max-width: 780px; margin: 2rem auto 0; border: 1px solid var(--border-subtle);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: #ffffff; display: flex; align-items: center; gap: 0.5rem;">
-        <span>🛠️</span> Technical Specs for {device.name}
+    <!-- Technical Specs -->
+    <div class="glass-card" style="padding: 1.5rem 1.35rem; max-width: 780px; margin: 1.5rem auto 0; border-radius: 1.35rem;">
+      <h3 class="card-heading" style="font-size: 1.15rem; margin-bottom: 1rem;">
+        Technical Specs for {device.name}
       </h3>
-      
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; font-size: 0.88rem; margin-bottom: 1.15rem;">
         <div>
-          <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.25rem;">Water Resistance</span>
-          <strong style="color: #ffffff;">{device.waterRating}</strong>
+          <span style="font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">Water Resistance</span>
+          <strong class="card-heading">{device.waterRating}</strong>
         </div>
         <div>
-          <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.25rem;">Acoustic Architecture</span>
-          <strong style="color: #ffffff;">{device.speakerType}</strong>
+          <span style="font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">Acoustic Architecture</span>
+          <strong class="card-heading">{device.speakerType}</strong>
         </div>
         <div>
-          <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.25rem;">Optimal Frequency</span>
-          <strong style="color: var(--cyan-neon);">{device.optimalFreq} Hz</strong>
+          <span style="font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">Optimal Frequency</span>
+          <strong style="color: var(--cyan-neon); font-family: var(--font-mono);">{device.optimalFreq} Hz</strong>
         </div>
       </div>
 
-      <div style="background: rgba(6, 182, 212, 0.08); border-left: 3px solid var(--cyan-neon); padding: 0.85rem 1rem; border-radius: 0.5rem; font-size: 0.9rem; color: #f8fafc; line-height: 1.5;">
-        <strong>💡 Pro Drainage Tip:</strong> {device.ejectTips}
+      <div style="background: var(--cyan-soft); border-left: 3px solid var(--cyan-neon); padding: 0.8rem 1rem; border-radius: 0.55rem; font-size: 0.88rem; color: var(--text-main); line-height: 1.5;">
+        <strong>Drainage Tip:</strong> {device.ejectTips}
       </div>
     </div>
 
-    <!-- Related Devices from same brand/category (Silo Linking) -->
+    <!-- Related Devices from same brand/category -->
     <RelatedDevices currentSlug={device.slug} brand={device.brand} category={device.category} />
 
     <!-- Contextual Emergency Guides Linking Silo -->
-    <div class="glass-card" style="padding: 1.5rem; max-width: 780px; margin: 2rem auto 0; border: 1px solid var(--border-subtle); border-radius: 1rem;">
-      <div style="font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
-        <span>📖</span> Recommended Guides for {device.brand} Users
+    <div class="glass-card" style="padding: 1.35rem; max-width: 780px; margin: 2rem auto 0; border-radius: 1.25rem;">
+      <div style="font-size: 0.74rem; font-weight: 700; color: var(--cyan-neon); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.7rem;">
+        Recommended Guides for {device.brand} Users
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem;">
         {device.brand === 'Apple' && (
           <>
-            <a href="/guide/liquid-detected-in-lightning-connector/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              ⚡ Liquid Detected in Connector Fix →
+            <a href="/guide/liquid-detected-in-lightning-connector/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Liquid Detected in Connector</span><span aria-hidden="true">→</span>
             </a>
-            <a href="/guide/iphone-speaker-low-volume-after-water/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              🍎 iPhone Low Volume Recovery →
+            <a href="/guide/iphone-speaker-low-volume-after-water/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>iPhone Low Volume Fix</span><span aria-hidden="true">→</span>
             </a>
           </>
         )}
         {device.brand === 'Samsung' && (
           <>
-            <a href="/guide/moisture-detected-samsung-usb-port/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              💧 Moisture Detected Samsung USB Fix →
+            <a href="/guide/moisture-detected-samsung-usb-port/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Moisture Detected USB Fix</span><span aria-hidden="true">→</span>
             </a>
-            <a href="/guide/samsung-speaker-not-working-after-water/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              📱 Samsung Speaker Recovery Protocol →
+            <a href="/guide/samsung-speaker-not-working-after-water/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Samsung Speaker Recovery</span><span aria-hidden="true">→</span>
             </a>
           </>
         )}
         {device.category === 'earbuds' ? (
           <>
-            <a href="/guide/how-to-clean-earwax-out-of-airpods/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              🎧 Earwax & Muffled Earbuds Cleaning →
+            <a href="/guide/how-to-clean-earwax-out-of-airpods/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Earwax &amp; Muffled Earbuds</span><span aria-hidden="true">→</span>
             </a>
-            <a href="/remove-water-from-airpods/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              🌊 Dedicated 850Hz Earbuds Ejector →
+            <a href="/remove-water-from-airpods/" class="trending-chip trending-chip--purple" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>850Hz Earbuds Ejector</span><span aria-hidden="true">→</span>
             </a>
-            <a href="/drying-time-calculator/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              ⏱️ Earbud Drying Time Calculator →
+            <a href="/drying-time-calculator/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Drying Time Calculator</span><span aria-hidden="true">→</span>
             </a>
           </>
         ) : (
           <>
-            <a href="/guide/how-to-get-water-out-of-charging-port/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              🔌 How to Dry Charging Port Safely →
+            <a href="/guide/how-to-get-water-out-of-charging-port/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Dry Charging Port Safely</span><span aria-hidden="true">→</span>
             </a>
-            <a href="/guide/fix-muffled-phone-speaker/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              🔊 Fix Distorted/Muffled Speaker →
+            <a href="/guide/fix-muffled-phone-speaker/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Fix Muffled Speaker</span><span aria-hidden="true">→</span>
             </a>
-            <a href="/drying-time-calculator/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              ⏱️ Safe Phone Drying Time Calculator →
+            <a href="/drying-time-calculator/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Drying Time Calculator</span><span aria-hidden="true">→</span>
             </a>
-            <a href="/speaker-test/" style="color: var(--text-main); font-size: 0.85rem; text-decoration: none; padding: 0.5rem; border-radius: 0.5rem; background: rgba(255,255,255,0.03); display: block; border: 1px solid rgba(255,255,255,0.05);">
-              🎵 Stereo L/R Sound Quality Check →
+            <a href="/speaker-test/" class="trending-chip" style="border-radius: 0.75rem; justify-content: space-between;">
+              <span>Stereo L/R Sound Test</span><span aria-hidden="true">→</span>
             </a>
           </>
         )}
       </div>
     </div>
 
-    <!-- Compact link back to full device directory & general FAQ (avoids duplicating 141 cards + identical blocks on every device page) -->
-    <div style="text-align: center; margin: 2.5rem auto 0; max-width: 680px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
-      <a href="/#how-it-works" class="glass-pill" style="padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--text-main); text-decoration: none;">
-        Step-by-Step Guide →
-      </a>
-      <a href="/#devices" class="glass-pill" style="padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--cyan-neon); text-decoration: none;">
-        Browse All Devices →
-      </a>
-      <a href="/#faq" class="glass-pill" style="padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--text-main); text-decoration: none;">
-        Safety &amp; Water Damage FAQ →
-      </a>
+    <!-- Compact Navigation Back to Full Hub -->
+    <div style="text-align: center; margin: 2rem auto 0; max-width: 680px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;">
+      <a href="/#how-it-works" class="trending-chip">Step-by-Step Guide →</a>
+      <a href="/#devices" class="trending-chip trending-chip--featured">Browse All Devices →</a>
+      <a href="/#faq" class="trending-chip">Safety &amp; Damage FAQ →</a>
     </div>
   </div>
 </BaseLayout>

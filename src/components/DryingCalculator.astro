@@ -2,116 +2,120 @@
 // Interactive Phone Drying Time & Liquid Damage Risk Calculator
 ---
 
-<div class="glass-card" style="padding: 2rem 1.5rem; max-width: 720px; margin: 2rem auto; border: 1px solid var(--border-active); border-radius: 1.25rem;">
-  <div style="text-align: center; margin-bottom: 1.5rem;">
-    <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; color: #34d399; margin-bottom: 0.5rem;">
-      <span>⏱️ Scientific Algorithm</span>
-      <span>• Liquid Damage Estimator</span>
+<section class="glass-card" style="padding: 1.5rem 1.25rem; max-width: 760px; margin: 2.5rem auto 0; border-radius: 1.5rem;" aria-labelledby="calc-heading">
+  <div style="text-align: center; margin-bottom: 1.35rem;">
+    <div class="section-eyebrow" style="color: var(--emerald-accent); background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.32);">
+      Liquid Damage Estimator
     </div>
-    <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.35rem;">
+    <h2 id="calc-heading" style="font-size: clamp(1.35rem, 3.2vw, 1.7rem); font-weight: 800; color: var(--text-strong); margin-bottom: 0.35rem;">
       Phone Drying Time &amp; Risk Calculator
     </h2>
     <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 500px; margin: 0 auto; line-height: 1.5;">
-      Calculate the exact required drying duration and chemical corrosion risk based on liquid type and exposure depth.
+      Estimate safe drying duration and corrosion risk from the liquid type, exposure depth, and device seal rating.
     </p>
   </div>
 
-  <!-- Interactive Controls Form -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-    
-    <!-- 1. Liquid Type -->
+  <!-- Controls -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem;">
     <div>
-      <label for="calc-liquid" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
+      <label for="calc-liquid" style="display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem;">
         1. Liquid Type
       </label>
-      <select id="calc-liquid" aria-label="Select Liquid Type" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
-        <option value="fresh" selected>💧 Fresh Water / Rain / Shower</option>
-        <option value="toilet">🚽 Toilet Water / Pool Chlorine</option>
-        <option value="salt">🌊 Salt Water / Ocean / Sea</option>
-        <option value="sugar">☕ Coffee / Soda / Beer (Sugary)</option>
-        <option value="laundry">🧼 Washing Machine (Detergent)</option>
+      <select id="calc-liquid" aria-label="Select Liquid Type" class="calc-select">
+        <option value="fresh" selected>Fresh Water / Rain / Shower</option>
+        <option value="toilet">Toilet Water / Pool Chlorine</option>
+        <option value="salt">Salt Water / Ocean / Sea</option>
+        <option value="sugar">Coffee / Soda / Beer (Sugary)</option>
+        <option value="laundry">Washing Machine (Detergent)</option>
       </select>
     </div>
 
-    <!-- 2. Exposure Depth / Duration -->
     <div>
-      <label for="calc-exposure" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
+      <label for="calc-exposure" style="display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem;">
         2. Exposure Severity
       </label>
-      <select id="calc-exposure" aria-label="Select Exposure Severity" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
-        <option value="splash" selected>💦 Surface Splash / Rain (&lt; 5s)</option>
-        <option value="brief">🤿 Shallow Submersion (&lt; 15s)</option>
-        <option value="deep">⚓ Deep / Prolonged (&gt; 30s)</option>
+      <select id="calc-exposure" aria-label="Select Exposure Severity" class="calc-select">
+        <option value="splash" selected>Surface Splash / Rain (&lt; 5s)</option>
+        <option value="brief">Shallow Submersion (&lt; 15s)</option>
+        <option value="deep">Deep / Prolonged (&gt; 30s)</option>
       </select>
     </div>
 
-    <!-- 3. Hardware Rating -->
     <div>
-      <label for="calc-rating" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
+      <label for="calc-rating" style="display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem;">
         3. Device Rating
       </label>
-      <select id="calc-rating" aria-label="Select Device Water Resistance Rating" class="lang-select" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; color: #ffffff; background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle); outline: none;">
-        <option value="ip68" selected>📱 IP68 (iPhone 12-16 / Galaxy S21-S24)</option>
-        <option value="ip67">📱 IP67 / Older Water Resistant</option>
-        <option value="none">⚠️ Non-Rated or Cracked Screen</option>
-        <option value="earbuds">🎧 AirPods / Wireless Earbuds</option>
+      <select id="calc-rating" aria-label="Select Device Water Resistance Rating" class="calc-select">
+        <option value="ip68" selected>IP68 (iPhone 12–17 / Galaxy S21–S25)</option>
+        <option value="ip67">IP67 / Older Water Resistant</option>
+        <option value="none">Non-Rated or Cracked Screen</option>
+        <option value="earbuds">AirPods / Wireless Earbuds</option>
       </select>
     </div>
   </div>
 
-  <!-- Dynamic Results Panel -->
-  <div style="background: var(--bg-card); border: 1px solid var(--border-active); border-radius: 1rem; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;">
-    
-    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1rem;">
+  <!-- Results Panel -->
+  <div style="background: var(--bg-inset); border: 1px solid var(--border-subtle); border-radius: 1.1rem; padding: 1.2rem; margin-bottom: 1rem;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.9rem; margin-bottom: 0.9rem;">
       <div>
-        <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700;">Corrosion Risk Level</div>
-        <div id="risk-badge" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.95rem; font-weight: 800; color: #34d399; margin-top: 0.2rem;">
-          <span>🟢</span> <span>LOW RISK</span>
+        <div style="font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Corrosion Risk</div>
+        <div id="risk-badge" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; font-weight: 800; color: var(--emerald-accent); margin-top: 0.2rem;">
+          LOW RISK
         </div>
       </div>
 
-      <div>
-        <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; text-align: right;">Recommended Drying Time</div>
-        <div id="drying-time-output" style="font-size: 1.35rem; font-family: var(--font-mono); font-weight: 800; color: var(--cyan-neon); text-align: right;">
+      <div style="text-align: right;">
+        <div style="font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Recommended Drying</div>
+        <div id="drying-time-output" style="font-size: 1.35rem; font-family: var(--font-mono); font-weight: 800; color: var(--cyan-neon); font-variant-numeric: tabular-nums;">
           30 Minutes
         </div>
       </div>
     </div>
 
-    <!-- Step 1 Golden Rule Protocol -->
-    <div style="margin-bottom: 1rem;">
-      <div style="font-size: 0.9rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem;">
-        <span>🎯</span> <span id="calc-action-title">First Step: 165Hz Acoustic Ejection</span>
+    <div style="margin-bottom: 0.9rem;">
+      <div id="calc-action-title" style="font-size: 0.92rem; font-weight: 800; color: var(--text-strong); margin-bottom: 0.3rem;">
+        Step 1: 165Hz Acoustic Ejection
       </div>
-      <p id="calc-action-detail" style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; margin: 0;">
-        Run the 165Hz Water Eject tone on this page 3 times. Stand phone vertically with speaker holes facing downward onto a microfiber towel.
+      <p id="calc-action-detail" style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; margin: 0;">
+        Run the 165Hz Water Eject tone 3 times. Stand your phone vertically with speaker openings facing down onto a microfiber cloth.
       </p>
     </div>
 
-    <!-- Critical Warning Tag -->
-    <div id="calc-warning-box" style="background: rgba(239, 68, 68, 0.12); border-left: 3px solid #ef4444; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.82rem; color: #f87171; font-weight: 600;">
-      <strong>⚠️ Do NOT charge:</strong> Moisture in ports causes galvanic pin corrosion. Wait until drying completes before plugging in cables.
+    <div id="calc-warning-box" class="callout-danger" style="border-radius: 0.7rem; padding: 0.7rem 0.95rem; font-size: 0.82rem; color: var(--danger-accent); font-weight: 600;">
+      Do NOT charge while moist: residual liquid in ports causes galvanic pin corrosion.
     </div>
   </div>
 
-  <!-- Interactive Countdown Timer Widget -->
-  <div style="text-align: center; padding: 1.25rem 1rem; background: rgba(6, 182, 212, 0.05); border: 1px solid var(--border-subtle); border-radius: 1rem;">
-    <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; margin-bottom: 0.35rem;">
-      Live Drying Countdown Timer
+  <!-- Live Countdown Timer -->
+  <div style="text-align: center; padding: 1.15rem 1rem; background: var(--cyan-soft); border: 1px solid var(--border-subtle); border-radius: 1.1rem;">
+    <div style="font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 0.25rem;">
+      Live Drying Countdown
     </div>
-    <div id="countdown-clock" style="font-size: clamp(2rem, 6vw, 2.75rem); font-family: var(--font-mono); font-weight: 900; color: var(--cyan-neon); letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+    <div id="countdown-clock" style="font-size: clamp(2rem, 6vw, 2.65rem); font-family: var(--font-mono); font-weight: 900; color: var(--cyan-neon); letter-spacing: 0.04em; margin-bottom: 0.75rem; font-variant-numeric: tabular-nums;">
       00:30:00
     </div>
-    <div style="display: flex; justify-content: center; gap: 0.5rem;">
-      <button id="start-timer-btn" class="glass-pill" style="background: linear-gradient(135deg, #06b6d4, #2563eb); color: #ffffff; border: none; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1.35rem; cursor: pointer; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);">
-        ▶ Start Drying Timer
+    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem;">
+      <button
+        id="start-timer-btn"
+        type="button"
+        style="background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #ffffff; border: none; border-radius: 9999px; font-weight: 700; font-size: 0.86rem; min-height: 44px; padding: 0.55rem 1.4rem; cursor: pointer; box-shadow: 0 6px 20px -6px rgba(14, 165, 233, 0.5);"
+      >
+        Start Drying Timer
       </button>
-      <button id="reset-timer-btn" class="glass-pill" style="border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 0.85rem; padding: 0.55rem 1rem; cursor: pointer;">
-        ↺ Reset
+      <button
+        id="reset-timer-btn"
+        type="button"
+        class="glass-pill"
+        style="font-size: 0.85rem; font-weight: 600; min-height: 44px; padding: 0.55rem 1.1rem; cursor: pointer;"
+      >
+        Reset
       </button>
     </div>
+    <div id="timer-done-msg" style="display: none; margin-top: 0.65rem; font-size: 0.84rem; font-weight: 700; color: var(--emerald-accent);">
+      Drying countdown finished — test your speaker volume now.
+    </div>
   </div>
-</div>
+</section>
 
 <script is:inline>
   (function() {
@@ -128,8 +132,9 @@
     const clockEl = document.getElementById('countdown-clock');
     const startBtn = document.getElementById('start-timer-btn');
     const resetBtn = document.getElementById('reset-timer-btn');
+    const doneMsg = document.getElementById('timer-done-msg');
 
-    let totalSeconds = 1800; // 30 mins default
+    let totalSeconds = 1800;
     let remainingSeconds = 1800;
     let timerInterval = null;
     let isTimerRunning = false;
@@ -148,59 +153,53 @@
 
       let hours = 0.5;
       let risk = 'LOW RISK';
-      let riskColor = '#34d399';
-      let icon = '🟢';
+      let riskColor = 'var(--emerald-accent)';
+      let dotColor = '#10b981';
       let title = 'Step 1: 165Hz Acoustic Ejection';
-      let detail = 'Run the 165Hz Water Eject tone on this page 3 times. Stand phone vertically with speaker holes facing downward onto a microfiber towel.';
-      let warning = '⚠️ Do NOT charge: Moisture in ports causes galvanic pin corrosion. Wait until drying completes.';
+      let detail = 'Run the 165Hz Water Eject tone 3 times. Stand your phone vertically with speaker openings facing down onto a microfiber towel.';
+      let warning = 'Do NOT charge while moist: residual liquid in ports causes galvanic pin corrosion. Wait until drying completes.';
 
       if (liquid === 'salt') {
-        risk = 'CRITICAL EMERGENCY (CORROSIVE SALT)';
-        riskColor = '#ef4444';
-        icon = '🔴';
+        risk = 'CRITICAL (CORROSIVE SALT)';
+        riskColor = 'var(--danger-accent)';
+        dotColor = '#f43f5e';
         hours = exposure === 'deep' ? 36 : 12;
-        title = '🚨 CRITICAL FIRST STEP: Fresh Tap Water Rinse (3 Seconds)';
-        detail = 'Salt crystals destroy circuits when dried. Counter-intuitively, you MUST gently rinse external ports under slow-running fresh tap water for 3 seconds to wash away salt brine, dry exterior, then run 165Hz acoustic ejector.';
-        warning = '⛔ DANGER: Salt water conducts electricity 100x faster. Never plug in charger for at least 24 hours.';
+        title = 'First Step: Gentle Fresh Tap Rinse (3 Seconds)';
+        detail = 'Salt crystals corrode electronics as they dry. Gently rinse external ports under slow fresh tap water for 3 seconds to dilute salt brine, dry the exterior, then run the 165Hz ejector.';
+        warning = 'Salt water conducts electricity far faster than tap water. Do not plug in a charger for at least 24 hours.';
       } else if (liquid === 'sugar') {
-        risk = 'HIGH RISK (STICKY SYRUP & ACID)';
-        riskColor = '#f59e0b';
-        icon = '🟠';
+        risk = 'HIGH RISK (STICKY RESIDUE)';
+        riskColor = 'var(--amber-accent)';
+        dotColor = '#f59e0b';
         hours = exposure === 'deep' ? 24 : 6;
-        title = 'Step 1: Wipe with Damp Microfiber (Not Soap)';
-        detail = 'Coffee/beer syrups harden into solid glue inside speaker coils. Wipe the speaker grille with a damp warm microfiber cloth, then immediately run the 165Hz tone at max volume to expel syrup before it crystallizes.';
-        warning = '⚠️ Sticky residue permanently mutes diaphragms if allowed to dry inside the acoustic mesh.';
+        title = 'Step 1: Wipe with Damp Microfiber Cloth';
+        detail = 'Coffee, soda, and beer harden inside speaker meshes. Wipe the grille with a slightly damp microfiber cloth, then run 165Hz at max volume before residue dries.';
+        warning = 'Sticky sugars can permanently dampen speaker diaphragms if allowed to crystallize inside the mesh.';
       } else if (liquid === 'toilet' || liquid === 'laundry') {
-        risk = 'HIGH RISK (CHEMICALS & CONTAMINATION)';
-        riskColor = '#f59e0b';
-        icon = '🟠';
+        risk = 'HIGH RISK (CHEMICALS)';
+        riskColor = 'var(--amber-accent)';
+        dotColor = '#f59e0b';
         hours = exposure === 'deep' ? 24 : 8;
-        title = 'Step 1: Disinfect Exterior with 70% Alcohol Wipe';
-        detail = 'Sanitize exterior casing with an alcohol wipe (do not soak ports). Run 165Hz Water Eject tone to blow out chlorinated pool/toilet liquid, then prop vertically near a fan.';
-        warning = '⚠️ Chlorine degrades rubber waterproof gaskets. Allow full drying near a breeze.';
+        title = 'Step 1: Wipe Exterior & Air-Dry Near a Fan';
+        detail = 'Gently wipe the exterior casing with a 70% alcohol wipe (avoid soaking ports). Run 165Hz to clear liquid, then prop vertically in moving air.';
+        warning = 'Chlorine and detergents degrade rubber seals over time. Allow full drying before charging.';
       } else {
-        // Fresh water
         if (exposure === 'deep') {
           risk = 'MODERATE RISK';
-          riskColor = '#38bdf8';
-          icon = '🔵';
+          riskColor = 'var(--cyan-neon)';
+          dotColor = '#0ea5e9';
           hours = rating === 'none' ? 24 : 4;
         } else if (exposure === 'brief') {
           risk = 'MILD RISK';
-          riskColor = '#34d399';
-          icon = '🟢';
+          riskColor = 'var(--emerald-accent)';
+          dotColor = '#10b981';
           hours = rating === 'none' ? 12 : 2;
-        } else {
-          risk = 'LOW RISK';
-          riskColor = '#34d399';
-          icon = '🟢';
-          hours = 0.5;
         }
       }
 
       if (rating === 'earbuds') {
-        title = '🎧 Earbuds Protocol: Use 850Hz Ejector';
-        detail = 'Earbud speaker drivers require 850Hz high-frequency vibration. Remove silicone tips, point speaker mesh down, and trigger 850Hz tone.';
+        title = 'Earbuds Protocol: Use 850Hz Ejector';
+        detail = 'Remove silicone ear tips, point the speaker mesh downward onto a cloth, and run the 850Hz tone — never dock wet earbuds in their charging case.';
       }
 
       totalSeconds = Math.round(hours * 3600);
@@ -210,7 +209,7 @@
       }
 
       if (riskBadge) {
-        riskBadge.innerHTML = `<span>${icon}</span> <span>${risk}</span>`;
+        riskBadge.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:${dotColor};display:inline-block;"></span><span>${risk}</span>`;
         riskBadge.style.color = riskColor;
       }
 
@@ -220,7 +219,7 @@
 
       if (actionTitle) actionTitle.textContent = title;
       if (actionDetail) actionDetail.textContent = detail;
-      if (warningBox) warningBox.innerHTML = `<strong>${warning}</strong>`;
+      if (warningBox) warningBox.textContent = warning;
     }
 
     [liquidEl, exposureEl, ratingEl].forEach(el => {
@@ -229,16 +228,17 @@
 
     if (startBtn) {
       startBtn.addEventListener('click', () => {
+        if (doneMsg) doneMsg.style.display = 'none';
         if (isTimerRunning) {
           clearInterval(timerInterval);
           isTimerRunning = false;
-          startBtn.textContent = '▶ Resume Drying Timer';
-          startBtn.style.background = 'linear-gradient(135deg, #06b6d4, #2563eb)';
+          startBtn.textContent = 'Resume Drying Timer';
+          startBtn.style.background = 'linear-gradient(135deg, #0ea5e9, #2563eb)';
         } else {
           isTimerRunning = true;
-          startBtn.textContent = '⏸ Pause Timer';
-          startBtn.style.background = 'rgba(239, 68, 68, 0.8)';
-          
+          startBtn.textContent = 'Pause Timer';
+          startBtn.style.background = 'linear-gradient(135deg, #e11d48, #be123c)';
+
           timerInterval = setInterval(() => {
             if (remainingSeconds > 0) {
               remainingSeconds--;
@@ -246,9 +246,9 @@
             } else {
               clearInterval(timerInterval);
               isTimerRunning = false;
-              startBtn.textContent = '✅ Drying Complete!';
-              startBtn.style.background = '#10b981';
-              alert('🎉 Phone drying countdown finished! Check your speaker volume now.');
+              startBtn.textContent = 'Drying Complete';
+              startBtn.style.background = '#059669';
+              if (doneMsg) doneMsg.style.display = 'block';
             }
           }, 1000);
         }
@@ -260,10 +260,11 @@
         clearInterval(timerInterval);
         isTimerRunning = false;
         remainingSeconds = totalSeconds;
+        if (doneMsg) doneMsg.style.display = 'none';
         if (clockEl) clockEl.textContent = formatTime(remainingSeconds);
         if (startBtn) {
-          startBtn.textContent = '▶ Start Drying Timer';
-          startBtn.style.background = 'linear-gradient(135deg, #06b6d4, #2563eb)';
+          startBtn.textContent = 'Start Drying Timer';
+          startBtn.style.background = 'linear-gradient(135deg, #0ea5e9, #2563eb)';
         }
       });
     }

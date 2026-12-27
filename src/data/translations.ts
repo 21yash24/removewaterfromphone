@@ -181,7 +181,7 @@ export const translations: Record<string, TranslationSchema> = {
       title: "Select Your Device for",
       titleHighlight: "Calibrated Ejection",
       sub: "Search your specific smartphone, smartwatch, or earbuds model for hardware-calibrated frequency resonance and custom physical drainage tips.",
-      searchPlaceholder: "🔍 Type model (e.g. iPhone 17, S25, Pixel, AirPods)...",
+      searchPlaceholder: "iPhone 17, Galaxy S25, Pixel, AirPods...",
       filterAll: "All",
       filterEarbuds: "🎧 Earbuds & AirPods",
       filterWatch: "Watch",
