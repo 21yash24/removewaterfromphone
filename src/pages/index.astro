@@ -4,7 +4,6 @@ import AudioEjector from '../components/AudioEjector.astro';
 import DryingCalculator from '../components/DryingCalculator.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import CompetitorComparison from '../components/CompetitorComparison.astro';
-import ReviewsSection from '../components/ReviewsSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import DeviceGrid from '../components/DeviceGrid.astro';
 import guides from '../data/guides.json';
@@ -85,64 +84,49 @@ import guides from '../data/guides.json';
         Select your phone or audio device below for custom-tuned acoustic frequencies (165Hz–850Hz) and step-by-step speaker ejection protocols:
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-        <a href="/clean/iphone-18-pro-max/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
-          <span>📱</span>
-          <span>iPhone 18 Pro Max</span>
-          <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">NEW</span>
-        </a>
-        <a href="/clean/iphone-18-pro/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
-          <span>📱</span>
-          <span>iPhone 18 Pro</span>
-          <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">NEW</span>
-        </a>
-        <a href="/clean/iphone-18/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
-          <span>📱</span>
-          <span>iPhone 18</span>
-          <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">NEW</span>
-        </a>
-        <a href="/clean/iphone-17-pro-max/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
+        <a href="/clean/iphone-17-pro-max/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
           <span>📱</span>
           <span>iPhone 17 Pro Max</span>
+        </a>
+        <a href="/clean/iphone-17-pro/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
+          <span>📱</span>
+          <span>iPhone 17 Pro</span>
         </a>
         <a href="/clean/iphone-16-pro-max/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
           <span>📱</span>
           <span>iPhone 16 Pro Max</span>
         </a>
-        <a href="/clean/iphone-15-pro/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
+        <a href="/clean/iphone-15-pro-max/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
           <span>📱</span>
-          <span>iPhone 15 Pro</span>
+          <span>iPhone 15 Pro Max</span>
         </a>
-        <a href="/clean/samsung-galaxy-s26-ultra/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
+        <a href="/clean/samsung-galaxy-s25-ultra/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
           <span>🌌</span>
-          <span>Galaxy S26 Ultra</span>
-          <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">NEW</span>
-        </a>
-        <a href="/clean/samsung-galaxy-s26/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
-          <span>🌌</span>
-          <span>Galaxy S26</span>
-          <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">NEW</span>
+          <span>Galaxy S25 Ultra</span>
         </a>
         <a href="/clean/samsung-galaxy-s24-ultra/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
           <span>🌌</span>
           <span>Galaxy S24 Ultra</span>
         </a>
-        <a href="/clean/google-pixel-11-pro/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
-          <span>💎</span>
-          <span>Pixel 11 Pro</span>
-          <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">NEW</span>
+        <a href="/clean/samsung-galaxy-s24/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
+          <span>🌌</span>
+          <span>Galaxy S24</span>
         </a>
         <a href="/clean/google-pixel-10/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
           <span>💎</span>
           <span>Pixel 10</span>
         </a>
-        <a href="/clean/oneplus-14-pro/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(56, 189, 248, 0.4); transition: all 0.2s;">
+        <a href="/clean/redmi-note-12-pro-plus/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
           <span>⚡</span>
-          <span>OnePlus 14 Pro</span>
-          <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">NEW</span>
+          <span>Redmi Note 12 Pro+</span>
         </a>
         <a href="/clean/poco-f6/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
           <span>🚀</span>
           <span>Poco F6</span>
+        </a>
+        <a href="/clean/motorola-edge-60-fusion/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; color: #f1f5f9; text-decoration: none; border-color: rgba(255, 255, 255, 0.15); transition: all 0.2s;">
+          <span>📱</span>
+          <span>Moto Edge 60 Fusion</span>
         </a>
         <a href="/remove-water-from-airpods/" class="glass-pill" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 700; color: #c084fc; text-decoration: none; border-color: rgba(168, 85, 247, 0.4); transition: all 0.2s;">
           <span>🎧</span>
@@ -163,9 +147,6 @@ import guides from '../data/guides.json';
 
     <!-- Competitor Comparison Section (Why We're Better) -->
     <CompetitorComparison />
-
-    <!-- User Reviews Section (Star Ratings for Google CTR) -->
-    <ReviewsSection />
 
     <!-- Emergency Guides Section (Charging Alerts / Water Emergencies) -->
     <section id="guides" style="margin-top: 4rem;">

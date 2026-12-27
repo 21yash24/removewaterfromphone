@@ -44,8 +44,7 @@ const softwareSchema = {
   "image": `${siteUrl}/logo.png`,
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "iOS, Android, Windows, macOS",
-  "datePublished": "2024-08-18",
-  "dateModified": new Date().toISOString().split('T')[0],
+  "datePublished": "2026-08-20",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -147,7 +146,7 @@ const breadcrumbsList = [
     "@type": "ListItem",
     "position": 1,
     "name": "Home",
-    "item": siteUrl
+    "item": `${siteUrl}/`
   }
 ];
 
@@ -191,13 +190,10 @@ const webSiteSchema = {
   "@type": "WebSite",
   "name": "RemoveWaterFromPhone",
   "url": `${siteUrl}/`,
-  "image": `${siteUrl}/logo.png`,
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": `${siteUrl}/clean/{search_term_string}/`,
-    "query-input": "required name=search_term_string"
-  }
+  "image": `${siteUrl}/logo.png`
 };
+
+const isHomePage = pathname === '/' || pathname === '';
 ---
 
 <!DOCTYPE html>
@@ -271,8 +267,12 @@ const webSiteSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)}></script>
+  {isHomePage && (
+    <>
+      <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+      <script type="application/ld+json" set:html={JSON.stringify(howToSchema)}></script>
+    </>
+  )}
 </head>
 <body>
   <!-- Ultra-Sleek Floating Frosted Glass Navbar -->

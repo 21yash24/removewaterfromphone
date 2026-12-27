@@ -70,29 +70,6 @@ const avgRating = 4.9;
 const totalRatings = 14820;
 ---
 
-<!-- Reviews Schema for Google star ratings in search results -->
-<script type="application/ld+json" set:html={JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Remove Water From Phone Speaker Tool",
-  "url": "https://removewaterfromphone.com",
-  "description": "Free acoustic water ejector for phones, earbuds, and smartwatches using calibrated 165Hz sonic frequency.",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": avgRating.toString(),
-    "reviewCount": totalRatings.toString(),
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "review": reviews.slice(0, 5).map(r => ({
-    "@type": "Review",
-    "author": { "@type": "Person", "name": r.name },
-    "datePublished": r.date,
-    "reviewRating": { "@type": "Rating", "ratingValue": r.rating.toString(), "bestRating": "5" },
-    "reviewBody": r.text
-  }))
-})} />
-
 <section id="reviews" style="margin-top: 4rem;">
   <!-- Section Header -->
   <div style="text-align: center; margin-bottom: 2rem;">

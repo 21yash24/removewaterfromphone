@@ -1,10 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AudioEjector from '../../components/AudioEjector.astro';
-import HowItWorks from '../../components/HowItWorks.astro';
-import FaqSection from '../../components/FaqSection.astro';
 import RelatedDevices from '../../components/RelatedDevices.astro';
-import DeviceGrid from '../../components/DeviceGrid.astro';
 import devices from '../../data/devices.json';
 import { getDeviceSpecificGuidance } from '../../data/deviceGuidance';
 
@@ -181,13 +178,17 @@ const pageDescription = `Remove trapped water from your ${device.name} speaker i
       </div>
     </div>
 
-    <!-- Step-By-Step Emergency Guide -->
-    <HowItWorks />
-
-    <!-- Explore all other devices -->
-    <DeviceGrid />
-
-    <!-- FAQ -->
-    <FaqSection />
+    <!-- Compact link back to full device directory & general FAQ (avoids duplicating 141 cards + identical blocks on every device page) -->
+    <div style="text-align: center; margin: 2.5rem auto 0; max-width: 680px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
+      <a href="/#how-it-works" class="glass-pill" style="padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--text-main); text-decoration: none;">
+        Step-by-Step Guide →
+      </a>
+      <a href="/#devices" class="glass-pill" style="padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--cyan-neon); text-decoration: none;">
+        Browse All Devices →
+      </a>
+      <a href="/#faq" class="glass-pill" style="padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--text-main); text-decoration: none;">
+        Safety &amp; Water Damage FAQ →
+      </a>
+    </div>
   </div>
 </BaseLayout>

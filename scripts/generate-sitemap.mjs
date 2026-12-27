@@ -1,82 +1,78 @@
 import fs from 'fs';
+import { execFileSync } from 'child_process';
 
 const baseUrl = 'https://removewaterfromphone.com';
-const today = new Date().toISOString().split('T')[0];
+
+function gitLastMod(relPath, fallback = '2026-11-01') {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', relPath], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 const guides = JSON.parse(fs.readFileSync('src/data/guides.json', 'utf8'));
 const languages = JSON.parse(fs.readFileSync('src/data/languages.json', 'utf8'));
 const devices = JSON.parse(fs.readFileSync('src/data/devices.json', 'utf8'));
 
-// Core high-value tools and guide pages
+// Real per-source lastmod dates from git history (never fake uniform "today")
 const core = [
-  { url: '/', p: '1.0', f: 'daily' },
-  { url: '/water-eject/', p: '0.9', f: 'weekly' },
-  { url: '/dust-cleaner/', p: '0.8', f: 'weekly' },
-  { url: '/earbuds-cleaner/', p: '0.8', f: 'weekly' },
-  { url: '/speaker-test/', p: '0.9', f: 'weekly' },
-  { url: '/mic-test/', p: '0.9', f: 'weekly' },
-  { url: '/tone-generator/', p: '0.9', f: 'weekly' },
-  { url: '/drying-time-calculator/', p: '0.9', f: 'weekly' },
-  { url: '/how-to-remove-water-from-phone/', p: '0.95', f: 'weekly' },
-  { url: '/water-eject-sound/', p: '0.95', f: 'weekly' },
-  { url: '/phone-speaker-cleaner/', p: '0.95', f: 'weekly' },
-  { url: '/fix-my-speakers/', p: '0.95', f: 'weekly' },
-  { url: '/water-eject-shortcut/', p: '0.95', f: 'weekly' },
-  { url: '/water-eject-android/', p: '0.95', f: 'weekly' },
-  { url: '/water-eject-vibration/', p: '0.9', f: 'weekly' },
-  { url: '/vibrate-to-remove-water-from-phone/', p: '0.9', f: 'weekly' },
-  { url: '/remove-water-from-airpods/', p: '0.95', f: 'weekly' },
-  { url: '/about/', p: '0.7', f: 'monthly' },
-  { url: '/contact/', p: '0.7', f: 'monthly' },
-  { url: '/privacy-policy/', p: '0.5', f: 'monthly' },
-  { url: '/terms-of-service/', p: '0.5', f: 'monthly' },
-  { url: '/disclaimer/', p: '0.5', f: 'monthly' }
+  { url: '/', src: 'src/pages/index.astro', p: '1.0', f: 'weekly' },
+  { url: '/water-eject/', src: 'src/pages/[mode].astro', p: '0.9', f: 'monthly' },
+  { url: '/dust-cleaner/', src: 'src/pages/[mode].astro', p: '0.8', f: 'monthly' },
+  { url: '/earbuds-cleaner/', src: 'src/pages/[mode].astro', p: '0.8', f: 'monthly' },
+  { url: '/speaker-test/', src: 'src/pages/speaker-test.astro', p: '0.9', f: 'monthly' },
+  { url: '/mic-test/', src: 'src/pages/mic-test.astro', p: '0.9', f: 'monthly' },
+  { url: '/tone-generator/', src: 'src/pages/tone-generator.astro', p: '0.9', f: 'monthly' },
+  { url: '/drying-time-calculator/', src: 'src/pages/drying-time-calculator.astro', p: '0.9', f: 'monthly' },
+  { url: '/how-to-remove-water-from-phone/', src: 'src/pages/how-to-remove-water-from-phone.astro', p: '0.95', f: 'monthly' },
+  { url: '/water-eject-sound/', src: 'src/pages/water-eject-sound.astro', p: '0.9', f: 'monthly' },
+  { url: '/phone-speaker-cleaner/', src: 'src/pages/phone-speaker-cleaner.astro', p: '0.9', f: 'monthly' },
+  { url: '/fix-my-speakers/', src: 'src/pages/fix-my-speakers.astro', p: '0.9', f: 'monthly' },
+  { url: '/water-eject-shortcut/', src: 'src/pages/water-eject-shortcut.astro', p: '0.95', f: 'monthly' },
+  { url: '/water-eject-android/', src: 'src/pages/water-eject-android.astro', p: '0.95', f: 'monthly' },
+  { url: '/water-eject-vibration/', src: 'src/pages/water-eject-vibration.astro', p: '0.9', f: 'monthly' },
+  { url: '/vibrate-to-remove-water-from-phone/', src: 'src/pages/vibrate-to-remove-water-from-phone.astro', p: '0.9', f: 'monthly' },
+  { url: '/remove-water-from-airpods/', src: 'src/pages/remove-water-from-airpods.astro', p: '0.95', f: 'monthly' },
+  { url: '/about/', src: 'src/pages/about.astro', p: '0.6', f: 'yearly' },
+  { url: '/contact/', src: 'src/pages/contact.astro', p: '0.6', f: 'yearly' },
+  { url: '/privacy-policy/', src: 'src/pages/privacy-policy.astro', p: '0.4', f: 'yearly' },
+  { url: '/terms-of-service/', src: 'src/pages/terms-of-service.astro', p: '0.4', f: 'yearly' },
+  { url: '/disclaimer/', src: 'src/pages/disclaimer.astro', p: '0.4', f: 'yearly' },
 ];
+
+const langMod = gitLastMod('src/data/languages.json');
+const guidesMod = gitLastMod('src/data/guides.json');
+const devicesMod = gitLastMod('src/data/devices.json');
 
 let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
-// Core pages (all normalized with trailing slashes)
-core.forEach(c => {
+core.forEach((c) => {
   const fullUrl = c.url === '/' ? `${baseUrl}/` : `${baseUrl}${c.url}`;
-  sitemapXml += `  <url>\n    <loc>${fullUrl}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${c.f}</changefreq>\n    <priority>${c.p}</priority>\n  </url>\n`;
+  sitemapXml += `  <url>\n    <loc>${fullUrl}</loc>\n    <lastmod>${gitLastMod(c.src)}</lastmod>\n    <changefreq>${c.f}</changefreq>\n    <priority>${c.p}</priority>\n  </url>\n`;
 });
 
-// High-value international language landing hubs
-languages.forEach(l => {
-  sitemapXml += `  <url>\n    <loc>${baseUrl}/${l.code}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.95</priority>\n  </url>\n`;
+languages.forEach((l) => {
+  sitemapXml += `  <url>\n    <loc>${baseUrl}/${l.code}/</loc>\n    <lastmod>${langMod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
 });
 
-// Emergency guides
-guides.forEach(g => {
-  sitemapXml += `  <url>\n    <loc>${baseUrl}/guide/${g.slug}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>\n`;
+guides.forEach((g) => {
+  sitemapXml += `  <url>\n    <loc>${baseUrl}/guide/${g.slug}/</loc>\n    <lastmod>${guidesMod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.85</priority>\n  </url>\n`;
 });
 
-// Clean Device Models (Acoustic Ejection Profiles)
-devices.forEach(d => {
-  sitemapXml += `  <url>\n    <loc>${baseUrl}/clean/${d.slug}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+devices.forEach((d) => {
+  sitemapXml += `  <url>\n    <loc>${baseUrl}/clean/${d.slug}/</loc>\n    <lastmod>${devicesMod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
 });
 
 sitemapXml += `</urlset>\n`;
 
-// Standard Google-compliant sitemap index
-const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>${baseUrl}/sitemap.xml</loc>
-    <lastmod>${today}</lastmod>
-  </sitemap>
-</sitemapindex>
-`;
-
-// Write to public/
 fs.writeFileSync('public/sitemap.xml', sitemapXml);
-fs.writeFileSync('public/sitemap-index.xml', sitemapIndexXml);
-
-// Write to dist/ as well if it exists
 if (fs.existsSync('dist')) {
   fs.writeFileSync('dist/sitemap.xml', sitemapXml);
-  fs.writeFileSync('dist/sitemap-index.xml', sitemapIndexXml);
 }
 
-console.log(`✅ Generated valid sitemap.xml with ${core.length + languages.length + guides.length + devices.length} high-authority URLs.`);
-console.log(`✅ Generated compliant sitemap-index.xml referencing ${baseUrl}/sitemap.xml.`);
+console.log(`Generated sitemap.xml with ${core.length + languages.length + guides.length + devices.length} URLs using real git lastmod dates.`);
