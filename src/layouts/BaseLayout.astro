@@ -200,6 +200,26 @@ const isCurrent = (path: string) => (pathname === path ? 'page' : undefined);
 <!DOCTYPE html>
 <html lang={activeLang || "en"} dir={activeLang === 'ar' ? 'rtl' : 'ltr'}>
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script is:inline>
+    (function() {
+      try {
+        const saved = localStorage.getItem('rwfp-theme');
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (saved === 'light' || saved === 'dark') {
+          if (meta) meta.setAttribute('content', saved);
+          document.documentElement.classList.toggle('light', saved === 'light');
+        } else {
+          if (meta) meta.setAttribute('content', 'light dark');
+          const sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.classList.toggle('light', sysLight);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Google Analytics (non-blocking: queues events inline, loads gtag.js after paint/idle or first interaction) -->
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
@@ -226,26 +246,6 @@ const isCurrent = (path: string) => (pathname === path ? 'page' : undefined);
           setTimeout(loadGA, 1800);
         }
       }, { once: true });
-    })();
-  </script>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <script is:inline>
-    (function() {
-      try {
-        const saved = localStorage.getItem('rwfp-theme');
-        const meta = document.querySelector('meta[name="color-scheme"]');
-        if (saved === 'light' || saved === 'dark') {
-          if (meta) meta.setAttribute('content', saved);
-          document.documentElement.classList.toggle('light', saved === 'light');
-        } else {
-          if (meta) meta.setAttribute('content', 'light dark');
-          const sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          document.documentElement.classList.toggle('light', sysLight);
-        }
-      } catch (e) {}
     })();
   </script>
 
@@ -441,6 +441,12 @@ const isCurrent = (path: string) => (pathname === path ? 'page' : undefined);
       let lastWidth = 0;
 
       function syncNav() {
+        if (window.innerWidth < 760) {
+          header.classList.remove('is-wide');
+          menu.setAttribute('popover', 'auto');
+          lastWidth = header.clientWidth;
+          return;
+        }
         const wasOpen = menu.matches ? (function(){ try { return menu.matches(':popover-open'); } catch(e){ return false; } })() : false;
         header.classList.add('is-measuring');
         header.classList.add('is-wide');
