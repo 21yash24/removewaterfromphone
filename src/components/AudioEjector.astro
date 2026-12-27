@@ -120,7 +120,6 @@ const waterLabel = t.audioEjector.waterTab.includes('(')
       id="ejectBtn"
       type="button"
       class="sonic-button"
-      aria-label="Eject Water from Speaker"
       aria-pressed="false"
     >
       <span id="btnIcon" class="btn-icon-wrap" aria-hidden="true">
@@ -613,7 +612,7 @@ const waterLabel = t.audioEjector.waterTab.includes('(')
       });
     }
 
-    drawIdleLine();
-    window.addEventListener('resize', () => { if (!isPlaying) drawIdleLine(); });
+    requestAnimationFrame(() => { if (!isPlaying) drawIdleLine(); });
+    window.addEventListener('resize', () => { if (!isPlaying) requestAnimationFrame(drawIdleLine); });
   })();
 </script>

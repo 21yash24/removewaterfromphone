@@ -4,50 +4,74 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Contact Us & Feedback | RemoveWaterFromPhone.com"
-  description="Contact the acoustic engineering team behind RemoveWaterFromPhone.com. Send feedback, request device profiles, or report bugs."
+  description="Contact the team behind RemoveWaterFromPhone.com. Send feedback, request device profiles, or report bugs."
   canonicalUrl="/contact"
 >
-  <div class="container-custom" style="max-width: 840px; padding: 2rem 1.25rem 4rem;">
-    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Contact Our Team</h1>
-    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">Have a question about speaker cleaning, want to request a new device profile, or reporting a bug? We respond within 24 hours.</p>
+  <div class="container-custom" style="max-width: 840px; padding: 1.25rem 1rem 3.5rem;">
+    <h1 style="font-size: clamp(1.9rem, 4.5vw, 2.5rem); margin-bottom: 0.65rem;">Contact Us</h1>
+    <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 1.75rem;">
+      Have a question about speaker cleaning, want to request a device profile, or spotting a bug? Reach out anytime.
+    </p>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-      <div class="glass-card" style="padding: 2rem;">
-        <h2 style="font-size: 1.35rem; color: #ffffff; margin-bottom: 1rem;">Get In Touch</h2>
-        <div style="display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.95rem; color: var(--text-muted);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+      <div class="glass-card" style="padding: 1.6rem;">
+        <h2 class="card-heading" style="font-size: 1.25rem; margin-bottom: 1rem;">Get In Touch</h2>
+        <div style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 0.92rem; color: var(--text-muted);">
           <div>
-            <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">📧 Email Support:</strong>
-            <a href="mailto:support@removewaterfromphone.com" style="color: var(--cyan-neon); text-decoration: none;">support@removewaterfromphone.com</a>
+            <strong class="card-heading" style="display: block; margin-bottom: 0.2rem;">Email Support</strong>
+            <a href="mailto:support@removewaterfromphone.com" style="color: var(--cyan-neon); text-decoration: none; font-weight: 600;">support@removewaterfromphone.com</a>
           </div>
           <div>
-            <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">⚡ Bug Reports & Feedback:</strong>
-            <a href="mailto:bugs@removewaterfromphone.com" style="color: var(--cyan-neon); text-decoration: none;">bugs@removewaterfromphone.com</a>
+            <strong class="card-heading" style="display: block; margin-bottom: 0.2rem;">Bug Reports &amp; Feedback</strong>
+            <a href="mailto:bugs@removewaterfromphone.com" style="color: var(--cyan-neon); text-decoration: none; font-weight: 600;">bugs@removewaterfromphone.com</a>
           </div>
           <div>
-            <strong style="color: #ffffff; display: block; margin-bottom: 0.25rem;">🏢 Headquarters:</strong>
-            <span>SonicWave Audio Labs, Digital Media Network</span>
+            <strong class="card-heading" style="display: block; margin-bottom: 0.2rem;">Brand</strong>
+            <span>RemoveWaterFromPhone.com</span>
           </div>
         </div>
       </div>
 
-      <div class="glass-card" style="padding: 2rem;">
-        <h2 style="font-size: 1.35rem; color: #ffffff; margin-bottom: 1rem;">Quick Feedback Form</h2>
-        <form style="display: flex; flex-direction: column; gap: 1rem;" onsubmit="event.preventDefault(); alert('Thank you for your feedback! Our team has received your message.'); this.reset();">
+      <div class="glass-card" style="padding: 1.6rem;">
+        <h2 class="card-heading" style="font-size: 1.25rem; margin-bottom: 1rem;">Draft a Message</h2>
+        <form id="contactForm" style="display: flex; flex-direction: column; gap: 0.9rem;">
           <div>
-            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.35rem;">Your Email</label>
-            <input type="email" required placeholder="you@example.com" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.8); color: #fff; outline: none;">
+            <label for="contactEmail" class="rwfp-label">Your Email</label>
+            <input id="contactEmail" name="email" type="email" required placeholder="you@example.com" class="rwfp-input" />
           </div>
           <div>
-            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.35rem;">Device Model (Optional)</label>
-            <input type="text" placeholder="e.g. iPhone 15 Pro, Galaxy S24" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.8); color: #fff; outline: none;">
+            <label for="contactDevice" class="rwfp-label">Device Model (Optional)</label>
+            <input id="contactDevice" name="device" type="text" placeholder="e.g. iPhone 16 Pro, Galaxy S24" class="rwfp-input" />
           </div>
           <div>
-            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.35rem;">Message</label>
-            <textarea rows="3" required placeholder="Tell us about your audio issue or feature request..." style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background: rgba(10, 15, 26, 0.8); color: #fff; outline: none;"></textarea>
+            <label for="contactMsg" class="rwfp-label">Message</label>
+            <textarea id="contactMsg" name="message" rows="3" required placeholder="Tell us about your audio issue or request..." class="rwfp-input" style="resize: vertical;"></textarea>
           </div>
-          <button type="submit" style="padding: 0.75rem; border-radius: 0.75rem; border: none; background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; font-weight: 700; cursor: pointer;">Send Message</button>
+          <button type="submit" class="btn-primary-pill" style="width: 100%;">Open in Email App</button>
+          <p id="contactNote" style="display: none; font-size: 0.82rem; font-weight: 600; color: var(--emerald-accent); text-align: center; margin: 0;"></p>
         </form>
       </div>
     </div>
   </div>
+
+  <script is:inline>
+    (function() {
+      const form = document.getElementById('contactForm');
+      const note = document.getElementById('contactNote');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('contactEmail').value.trim();
+        const device = document.getElementById('contactDevice').value.trim();
+        const msg = document.getElementById('contactMsg').value.trim();
+        const subject = encodeURIComponent(`RemoveWaterFromPhone Feedback${device ? ` — ${device}` : ''}`);
+        const body = encodeURIComponent(`From: ${email}\nDevice: ${device || 'Not specified'}\n\n${msg}`);
+        window.location.href = `mailto:support@removewaterfromphone.com?subject=${subject}&body=${body}`;
+        if (note) {
+          note.textContent = 'Opening your email app with this message ready to send.';
+          note.style.display = 'block';
+        }
+      });
+    })();
+  </script>
 </BaseLayout>

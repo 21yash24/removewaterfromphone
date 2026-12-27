@@ -10,102 +10,70 @@ const title = "Microphone Test & Clarity Diagnostic | Check Phone Mic Online Fre
 const description = "Test your phone microphone online. Real-time oscilloscope waveform, decibel dB meter, 5-second voice record & playback clarity diagnosis after water exposure.";
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  canonicalUrl="/mic-test"
->
+<BaseLayout title={title} description={description} canonicalUrl="/mic-test">
   <div class="container-custom">
-    <!-- Breadcrumbs -->
-    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
-      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
-      <span>/</span>
-      <span style="color: var(--text-muted);">Microphone Clarity Diagnostic</span>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.85rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none; font-weight: 600;">Home</a>
+      <span aria-hidden="true">/</span>
+      <span style="color: var(--text-muted);">Microphone Test</span>
     </nav>
 
-    <!-- Header / Hero -->
-    <div style="text-align: center; max-width: 760px; margin: 0 auto 2.5rem;">
-      <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.4rem 1rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; color: #34d399; margin-bottom: 1.25rem;">
-        <span>🎙️</span>
-        <span>Hardware Microphone Health Checker</span>
+    <div class="hero-header">
+      <div class="hero-eyebrow" style="color: var(--emerald-accent); background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.35);">
+        Microphone Health Checker
       </div>
-
-      <h1 style="font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; margin-bottom: 1rem;">
-        Phone Microphone <span class="gradient-text-cyan">Clarity & Water Test</span>
-      </h1>
-
-      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 650px; margin: 0 auto;">
-        Did liquid enter your phone's microphone pinhole? Test your input sensitivity in real-time, view live acoustic waveforms, and record a 5-second clarity playback test.
-      </p>
+      <h1 class="hero-title">Phone Microphone <span class="gradient-text-cyan">Clarity Test</span></h1>
+      <p class="hero-subtitle">Check mic sensitivity in real time with a live waveform, dB meter, and 5-second local playback.</p>
     </div>
 
-    <!-- Master Interactive Mic Diagnostic Suite -->
     <MicDiagnostic />
 
-    <!-- Secondary Acoustic Ejector in case mic is muffled by water -->
-    <div style="margin-top: 4rem; text-align: center;">
-      <h2 style="font-size: 1.65rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;">
-        Microphone Sounding Muffled or Distant?
-      </h2>
-      <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 580px; margin: 0 auto 2rem;">
-        Liquid droplets trapped in the microphone opening can be dislodged using acoustic vibrations. Run the 165Hz sonic cleaner below:
+    <div style="margin-top: 3.5rem; text-align: center;">
+      <h2 class="card-heading" style="font-size: 1.5rem; margin-bottom: 0.4rem;">Mic Sounding Muffled or Distant?</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 540px; margin: 0 auto 1.5rem;">
+        Run the 165Hz sonic pulse below to help dislodge droplets near the bottom port.
       </p>
       <AudioEjector defaultFreq={165} />
     </div>
 
-    <!-- Diagnostic Interpretation Guide -->
-    <div class="glass-card" style="padding: 2.25rem 1.75rem; max-width: 780px; margin: 3.5rem auto 0; border: 1px solid var(--border-subtle);">
-      <h3 style="font-size: 1.35rem; color: #ffffff; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-        <span>🔍</span> How to Troubleshoot Water in Your Microphone
-      </h3>
-      
-      <div style="display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.925rem; color: var(--text-muted); line-height: 1.7;">
-        <div style="background: rgba(255,255,255,0.02); padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--border-subtle);">
-          <strong style="color: #ffffff; display: block; margin-bottom: 0.35rem;">1. Bottom Microphone Pinhole Obstruction:</strong>
-          Smartphones have a tiny microphone pinhole next to the USB-C or Lightning port. Surface tension can cause a single water droplet to bridge this opening, completely muffling voice calls. Hold the phone vertically with ports down and tap gently against your palm on a microfiber cloth.
+    <div class="glass-card" style="padding: 1.65rem 1.35rem; max-width: 780px; margin: 3rem auto 0; border-radius: 1.5rem;">
+      <h3 class="card-heading" style="font-size: 1.25rem; margin-bottom: 1rem;">How to Troubleshoot Water in Your Mic</h3>
+      <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.89rem; color: var(--text-muted); line-height: 1.6;">
+        <div class="info-box">
+          <strong class="card-heading" style="display: block; margin-bottom: 0.25rem;">1. Bottom Microphone Pinhole Obstruction</strong>
+          A single droplet can bridge the tiny pinhole next to USB-C/Lightning. Hold ports facing down and gently tap against your palm over a cloth.
         </div>
-
-        <div style="background: rgba(255,255,255,0.02); padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--border-subtle);">
-          <strong style="color: #f59e0b; display: block; margin-bottom: 0.35rem;">2. Secondary Noise-Canceling Mic Check:</strong>
-          Most modern phones have top and rear microphones for ambient noise cancellation. If video recording sounds fine but phone calls are muffled, the primary bottom mic driver is the one affected.
+        <div class="info-box">
+          <strong class="band-amber" style="display: block; margin-bottom: 0.25rem;">2. Secondary Noise-Canceling Mic Check</strong>
+          If video recording sounds clear but calls are muffled, the bottom primary mic is the one holding moisture.
         </div>
-
-        <div style="background: rgba(255,255,255,0.02); padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--border-subtle);">
-          <strong style="color: #34d399; display: block; margin-bottom: 0.35rem;">3. Safe Evaporation Protocol:</strong>
-          Never insert needles, SIM ejector pins, or cotton swabs into the microphone hole—you will puncture the internal waterproof acoustic membrane. Let air circulate freely or use a cool-air fan for 30 minutes.
+        <div class="info-box">
+          <strong class="band-emerald" style="display: block; margin-bottom: 0.25rem;">3. Safe Evaporation</strong>
+          Never push pins or cotton swabs into the mic hole. Air-dry with a gentle room-temperature fan.
         </div>
       </div>
     </div>
 
-    <!-- Step-by-Step Recovery Section -->
     <HowItWorks />
 
-    <!-- Related Emergency Protocols -->
     <section style="margin-top: 4rem;">
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <h2 style="font-size: 1.75rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;">
-          Emergency Audio Recovery Guides
-        </h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Detailed step-by-step instructions for specific water emergency scenarios.
-        </p>
+      <div style="text-align: center; margin-bottom: 1.75rem;">
+        <h2 class="card-heading" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Emergency Audio Recovery Guides</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Step-by-step instructions for specific liquid exposure scenarios.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem;">
         {guides.slice(0, 6).map((g) => (
-          <a href={`/guide/${g.slug}/`} class="glass-card" style="padding: 1.5rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.65rem; border: 1px solid var(--border-subtle); border-radius: 1.15rem; transition: all 0.2s;">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon);">{g.badge}</span>
-            <h3 style="font-size: 1.05rem; color: #ffffff; line-height: 1.35; margin: 0;">{g.title}</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">{g.summary}</p>
-            <div style="margin-top: auto; padding-top: 0.5rem; display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: #38bdf8;">
-              <span>Read Protocol</span> <span>→</span>
-            </div>
+          <a href={`/guide/${g.slug}/`} class="glass-card" style="padding: 1.35rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.55rem; border-radius: 1.25rem;">
+            <span style="font-size: 0.74rem; font-weight: 700; color: var(--cyan-neon);">{g.badge}</span>
+            <h3 class="card-heading" style="font-size: 1.02rem; line-height: 1.35; margin: 0;">{g.title}</h3>
+            <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin: 0;">{g.summary}</p>
+            <span style="margin-top: auto; padding-top: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon);">Read Protocol →</span>
           </a>
         ))}
       </div>
     </section>
 
-    <!-- FAQ Section -->
     <FaqSection />
   </div>
 </BaseLayout>

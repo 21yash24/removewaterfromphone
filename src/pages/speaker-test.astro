@@ -10,103 +10,68 @@ const title = "Speaker Test & Audio Diagnostics (Stereo Left/Right & Frequency S
 const description = "Test your phone, earbud, and laptop speakers online. Run left/right stereo channel checks, 20Hz-20kHz frequency sweeps, and crackle tests after water exposure.";
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  canonicalUrl="/speaker-test"
->
+<BaseLayout title={title} description={description} canonicalUrl="/speaker-test">
   <div class="container-custom">
-    <!-- Breadcrumbs -->
-    <nav style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem;">
-      <a href="/" style="color: var(--cyan-neon); text-decoration: none;">Home</a>
-      <span>/</span>
-      <span style="color: var(--text-muted);">Speaker Sound Diagnostics</span>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.85rem;">
+      <a href="/" style="color: var(--cyan-neon); text-decoration: none; font-weight: 600;">Home</a>
+      <span aria-hidden="true">/</span>
+      <span style="color: var(--text-muted);">Speaker Diagnostics</span>
     </nav>
 
-    <!-- Header / Hero -->
-    <div style="text-align: center; max-width: 760px; margin: 0 auto 2.5rem;">
-      <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); padding: 0.4rem 1rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; color: #60a5fa; margin-bottom: 1.25rem;">
-        <span>🔊</span>
-        <span>Acoustic Health & Clarity Checker</span>
-      </div>
-
-      <h1 style="font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; margin-bottom: 1rem;">
-        Phone Speaker <span class="gradient-text-cyan">Sound Diagnostics</span>
-      </h1>
-
-      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 650px; margin: 0 auto;">
-        Test your device's audio health following water or dust exposure. Isolate the top earpiece, bottom woofer, run full-spectrum frequency sweeps, and detect coil distortion.
-      </p>
+    <div class="hero-header">
+      <div class="hero-eyebrow">Acoustic Health Checker</div>
+      <h1 class="hero-title">Phone Speaker <span class="gradient-text-cyan">Sound Diagnostics</span></h1>
+      <p class="hero-subtitle">Isolate left/right channels, run a 40Hz–15kHz sweep, and spot muffled sound or coil rattle after water exposure.</p>
     </div>
 
-    <!-- Master Interactive Diagnostic Suite -->
     <SpeakerDiagnostic />
 
-    <!-- Secondary Acoustic Ejector in case moisture is detected -->
-    <div style="margin-top: 4rem; text-align: center;">
-      <h2 style="font-size: 1.65rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;">
-        Detected Muffled Audio or Buzzing?
-      </h2>
-      <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 580px; margin: 0 auto 2rem;">
-        Run the high-intensity 165Hz ejection wave below to dislodge remaining water droplets before testing again.
+    <div style="margin-top: 3.5rem; text-align: center;">
+      <h2 class="card-heading" style="font-size: 1.5rem; margin-bottom: 0.4rem;">Detected Muffled Audio or Buzzing?</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 540px; margin: 0 auto 1.5rem;">
+        Run the 165Hz ejection wave below to push out remaining droplets, then test again.
       </p>
       <AudioEjector defaultFreq={165} />
     </div>
 
-    <!-- Diagnostic Interpretation Guide -->
-    <div class="glass-card" style="padding: 2.25rem 1.75rem; max-width: 780px; margin: 3.5rem auto 0; border: 1px solid var(--border-subtle);">
-      <h3 style="font-size: 1.35rem; color: #ffffff; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-        <span>🔍</span> How to Interpret Your Sound Test Results
-      </h3>
-      
-      <div style="display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.925rem; color: var(--text-muted); line-height: 1.7;">
-        <div style="background: rgba(255,255,255,0.02); padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--border-subtle);">
-          <strong style="color: #ffffff; display: block; margin-bottom: 0.35rem;">1. Quiet or Distant Audio (Muffled Sound):</strong>
-          Surface tension is holding liquid droplets against the fine acoustic mesh. Running 2–3 cycles of the 165Hz wave while shaking the phone with ports facing downwards usually clears this completely.
+    <div class="glass-card" style="padding: 1.65rem 1.35rem; max-width: 780px; margin: 3rem auto 0; border-radius: 1.5rem;">
+      <h3 class="card-heading" style="font-size: 1.25rem; margin-bottom: 1rem;">How to Interpret Your Results</h3>
+      <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.89rem; color: var(--text-muted); line-height: 1.6;">
+        <div class="info-box">
+          <strong class="card-heading" style="display: block; margin-bottom: 0.25rem;">1. Quiet or Muffled Sound</strong>
+          Surface tension holds liquid against the fine acoustic mesh. Run 2–3 cycles of 165Hz while holding ports facing down onto a cloth.
         </div>
-
-        <div style="background: rgba(255,255,255,0.02); padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--border-subtle);">
-          <strong style="color: #f59e0b; display: block; margin-bottom: 0.35rem;">2. Crackling or Buzzing at Specific Frequencies:</strong>
-          Indicates micro-debris or mineral deposits (especially common with pool or tap water). Switch between the Left Channel and Right Channel tests to locate which physical driver contains residue.
+        <div class="info-box">
+          <strong class="band-amber" style="display: block; margin-bottom: 0.25rem;">2. Crackling or Buzzing at Specific Frequencies</strong>
+          Often caused by mineral residue or tiny droplets. Toggle Left and Right channels to isolate which speaker is affected.
         </div>
-
-        <div style="background: rgba(255,255,255,0.02); padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--border-subtle);">
-          <strong style="color: #ef4444; display: block; margin-bottom: 0.35rem;">3. Total Silence on One Channel:</strong>
-          If the top earpiece or bottom speaker emits zero tone during the channel sweep, inspect whether headphones or Bluetooth devices are connected. If not, liquid may have reached the internal audio amplifier circuit—leave the phone turned off in a warm, dry room for 24 hours.
+        <div class="info-box">
+          <strong class="band-danger" style="display: block; margin-bottom: 0.25rem;">3. Total Silence on One Channel</strong>
+          Confirm no Bluetooth audio device is connected. If silence persists, power off and air-dry for 24 hours or seek repair inspection.
         </div>
       </div>
     </div>
 
-    <!-- Step-by-Step Recovery Section -->
     <HowItWorks />
 
-    <!-- Related Emergency Protocols -->
     <section style="margin-top: 4rem;">
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <h2 style="font-size: 1.75rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;">
-          Emergency Audio Recovery Guides
-        </h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Detailed step-by-step instructions for specific water emergency scenarios.
-        </p>
+      <div style="text-align: center; margin-bottom: 1.75rem;">
+        <h2 class="card-heading" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Emergency Audio Recovery Guides</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Step-by-step instructions for specific liquid exposure scenarios.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem;">
         {guides.slice(0, 6).map((g) => (
-          <a href={`/guide/${g.slug}/`} class="glass-card" style="padding: 1.5rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.65rem; border: 1px solid var(--border-subtle); border-radius: 1.15rem; transition: all 0.2s;">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--cyan-neon);">{g.badge}</span>
-            <h3 style="font-size: 1.05rem; color: #ffffff; line-height: 1.35; margin: 0;">{g.title}</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">{g.summary}</p>
-            <div style="margin-top: auto; padding-top: 0.5rem; display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: #38bdf8;">
-              <span>Read Guide</span>
-              <span>→</span>
-            </div>
+          <a href={`/guide/${g.slug}/`} class="glass-card" style="padding: 1.35rem 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.55rem; border-radius: 1.25rem;">
+            <span style="font-size: 0.74rem; font-weight: 700; color: var(--cyan-neon);">{g.badge}</span>
+            <h3 class="card-heading" style="font-size: 1.02rem; line-height: 1.35; margin: 0;">{g.title}</h3>
+            <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin: 0;">{g.summary}</p>
+            <span style="margin-top: auto; padding-top: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--cyan-neon);">Read Guide →</span>
           </a>
         ))}
       </div>
     </section>
 
-    <!-- FAQs -->
     <FaqSection />
   </div>
 </BaseLayout>

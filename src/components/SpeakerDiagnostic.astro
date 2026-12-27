@@ -2,75 +2,76 @@
 // Interactive Speaker Audio Clarity & Stereo Diagnostic Suite
 ---
 
-<div class="glass-card" style="padding: 2rem 1.5rem; max-width: 720px; margin: 2rem auto; border: 1px solid var(--border-active); border-radius: 1.25rem;">
-  <div style="text-align: center; margin-bottom: 1.5rem;">
-    <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; color: #60a5fa; margin-bottom: 0.5rem;">
-      <span>🔊 Stereo &amp; Clarity Diagnostics</span>
-      <span>• 20Hz - 20kHz</span>
-    </div>
-    <h3 style="font-size: 1.5rem; font-weight: 800; color: #ffffff; margin-bottom: 0.35rem;">
+<div class="glass-card tool-card">
+  <div style="text-align: center; margin-bottom: 1.25rem;">
+    <div class="section-eyebrow">Stereo &amp; Clarity Diagnostics · 20Hz–20kHz</div>
+    <h2 class="card-heading" style="font-size: clamp(1.25rem, 3vw, 1.55rem); margin-bottom: 0.3rem;">
       Speaker Audio Clarity &amp; Balance Test
-    </h3>
-    <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 520px; margin: 0 auto;">
-      Verify if your speaker driver survived water exposure. Test left/right stereo channels, sub-bass rumble, and vocal distortion.
+    </h2>
+    <p style="font-size: 0.86rem; color: var(--text-muted); max-width: 500px; margin: 0 auto;">
+      Check left/right stereo channels, frequency range, and rattle or crackle after water exposure.
     </p>
   </div>
 
-  <!-- Test Mode Tabs Grid -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem;">
-    <button class="test-tab-btn active" data-test="left" style="background: rgba(6, 182, 212, 0.15); border: 1px solid var(--cyan-neon); color: #ffffff; padding: 0.65rem 0.5rem; border-radius: 0.75rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.2rem;">
-      <span>👈 Left Channel</span>
-      <span style="font-size: 0.68rem; color: var(--cyan-neon); font-weight: 500;">Earpiece / Left</span>
+  <!-- Mode Tabs -->
+  <div class="diag-tab-grid" role="tablist" aria-label="Speaker diagnostic tests">
+    <button type="button" role="tab" aria-selected="true" class="diag-tab-btn active" data-test="left">
+      <span>Left Channel</span>
+      <span class="diag-tab-sub">Earpiece / Left</span>
     </button>
-    <button class="test-tab-btn" data-test="right" style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 0.65rem 0.5rem; border-radius: 0.75rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.2rem;">
-      <span>Right Channel 👉</span>
-      <span style="font-size: 0.68rem; color: var(--text-dim); font-weight: 500;">Bottom Woofer</span>
+    <button type="button" role="tab" aria-selected="false" class="diag-tab-btn" data-test="right">
+      <span>Right Channel</span>
+      <span class="diag-tab-sub">Bottom Woofer</span>
     </button>
-    <button class="test-tab-btn" data-test="sweep" style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 0.65rem 0.5rem; border-radius: 0.75rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.2rem;">
-      <span>📈 Sweep (20-20k)</span>
-      <span style="font-size: 0.68rem; color: var(--text-dim); font-weight: 500;">Frequency Range</span>
+    <button type="button" role="tab" aria-selected="false" class="diag-tab-btn" data-test="sweep">
+      <span>Sweep 40–15k</span>
+      <span class="diag-tab-sub">Full Range</span>
     </button>
-    <button class="test-tab-btn" data-test="harmonic" style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 0.65rem 0.5rem; border-radius: 0.75rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.2rem;">
-      <span>🎵 Harmonic Chord</span>
-      <span style="font-size: 0.68rem; color: var(--text-dim); font-weight: 500;">Crackle Detection</span>
+    <button type="button" role="tab" aria-selected="false" class="diag-tab-btn" data-test="harmonic">
+      <span>528Hz Clarity</span>
+      <span class="diag-tab-sub">Crackle Check</span>
     </button>
   </div>
 
-  <!-- Big Interactive Play Button & Audio Visualizer Screen -->
+  <!-- Diagnostic Stage -->
   <div class="diag-stage-screen">
-    <div id="diag-channel-indicator" style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--cyan-neon); font-weight: 700; margin-bottom: 0.75rem;">
-      [ CHANNEL: LEFT ONLY (440Hz) ]
+    <div id="diag-channel-indicator" style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--cyan-neon); font-weight: 700; margin-bottom: 0.9rem; letter-spacing: 0.04em;">
+      CHANNEL: LEFT ONLY (440Hz)
     </div>
 
-    <!-- Interactive Button -->
-    <button id="diag-play-btn" style="background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #ffffff; border: none; border-radius: 9999px; padding: 0.85rem 2rem; font-size: 1rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 25px rgba(6, 182, 212, 0.4); display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.15s;">
-      <span id="diag-btn-icon">▶</span>
-      <span id="diag-btn-text">PLAY DIAGNOSTIC TONE</span>
+    <button id="diag-play-btn" type="button" class="btn-primary-pill">
+      <span id="diag-btn-icon" aria-hidden="true">▶</span>
+      <span id="diag-btn-text">Play Test Tone</span>
     </button>
 
-    <!-- Frequency indicator badge -->
-    <div id="diag-freq-status" style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.75rem;">
-      Volume set to 80% • Listen for buzz or crackles
+    <div id="diag-freq-status" style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.85rem;">
+      Volume set to 70% · Listen for buzz or crackles
     </div>
   </div>
 
-  <!-- Interactive Before / After Sound Clarity Rating -->
-  <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1.25rem; text-align: center;">
-    <div style="font-size: 0.8rem; font-weight: 700; color: #ffffff; margin-bottom: 0.35rem;">
+  <!-- Clarity Self-Rating -->
+  <div class="info-box" style="text-align: center;">
+    <div class="card-heading" style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem;">
       How does your speaker sound now?
     </div>
-    <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-      Rate audio clarity to calibrate future ejection cycles:
+    <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+      Log your local audio clarity score:
     </p>
 
-    <div id="star-rating" style="display: flex; justify-content: center; gap: 0.5rem; font-size: 1.5rem; cursor: pointer; user-select: none;">
-      <span class="star" data-rating="1">★</span>
-      <span class="star" data-rating="2">★</span>
-      <span class="star" data-rating="3">★</span>
-      <span class="star" data-rating="4">★</span>
-      <span class="star" data-rating="5">★</span>
+    <div id="star-rating" style="display: flex; justify-content: center; gap: 0.35rem;" role="group" aria-label="Rate speaker clarity">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <button
+          type="button"
+          class="star"
+          data-rating={n}
+          aria-label={`Rate ${n} out of 5`}
+          style="width: 42px; height: 42px; border-radius: 9999px; border: 1px solid var(--border-subtle); background: var(--bg-pill); color: var(--text-dim); font-size: 1.2rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;"
+        >
+          ★
+        </button>
+      ))}
     </div>
-    <div id="rating-feedback" style="font-size: 0.78rem; font-weight: 700; color: #34d399; margin-top: 0.5rem; min-height: 1.2rem;">
+    <div id="rating-feedback" style="font-size: 0.8rem; font-weight: 700; color: var(--emerald-accent); margin-top: 0.55rem; min-height: 1.2rem;">
       Tap a star to log clarity
     </div>
   </div>
@@ -91,7 +92,7 @@
     const btnText = document.getElementById('diag-btn-text');
     const channelIndicator = document.getElementById('diag-channel-indicator');
     const freqStatus = document.getElementById('diag-freq-status');
-    const testBtns = document.querySelectorAll('.test-tab-btn');
+    const testBtns = document.querySelectorAll('.diag-tab-btn');
     const stars = document.querySelectorAll('.star');
     const ratingFeedback = document.getElementById('rating-feedback');
 
@@ -100,24 +101,16 @@
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContext();
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
     function stopSound() {
-      if (osc) {
-        try { osc.stop(); osc.disconnect(); } catch(e) {}
-        osc = null;
-      }
-      if (sweepInterval) {
-        clearInterval(sweepInterval);
-        sweepInterval = null;
-      }
+      if (osc) { try { osc.stop(); osc.disconnect(); } catch(e) {} osc = null; }
+      if (sweepInterval) { clearInterval(sweepInterval); sweepInterval = null; }
       isPlaying = false;
       if (btnIcon) btnIcon.textContent = '▶';
-      if (btnText) btnText.textContent = 'PLAY DIAGNOSTIC TONE';
-      if (playBtn) playBtn.style.background = 'linear-gradient(135deg, #06b6d4, #3b82f6)';
+      if (btnText) btnText.textContent = 'Play Test Tone';
+      if (playBtn) playBtn.classList.remove('is-stop');
     }
 
     function startTest() {
@@ -125,9 +118,9 @@
       stopSound();
       isPlaying = true;
 
-      if (btnIcon) btnIcon.textContent = '⏹';
-      if (btnText) btnText.textContent = 'STOP TEST';
-      if (playBtn) playBtn.style.background = 'rgba(239, 68, 68, 0.9)';
+      if (btnIcon) btnIcon.textContent = '■';
+      if (btnText) btnText.textContent = 'Stop Test';
+      if (playBtn) playBtn.classList.add('is-stop');
 
       osc = audioCtx.createOscillator();
       gain = audioCtx.createGain();
@@ -147,35 +140,34 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(440, audioCtx.currentTime);
         if (panner) panner.pan.setValueAtTime(-1, audioCtx.currentTime);
-        channelIndicator.textContent = '[ CHANNEL: 100% LEFT (440Hz) ]';
-        freqStatus.textContent = 'Playing pure 440Hz tone on LEFT channel only.';
+        channelIndicator.textContent = 'CHANNEL: 100% LEFT (440Hz)';
+        freqStatus.textContent = 'Playing pure 440Hz tone on left channel only.';
       } else if (currentTest === 'right') {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(440, audioCtx.currentTime);
         if (panner) panner.pan.setValueAtTime(1, audioCtx.currentTime);
-        channelIndicator.textContent = '[ CHANNEL: 100% RIGHT (440Hz) ]';
-        freqStatus.textContent = 'Playing pure 440Hz tone on RIGHT channel only.';
+        channelIndicator.textContent = 'CHANNEL: 100% RIGHT (440Hz)';
+        freqStatus.textContent = 'Playing pure 440Hz tone on right channel only.';
       } else if (currentTest === 'sweep') {
         osc.type = 'sine';
         let f = 40;
         osc.frequency.setValueAtTime(f, audioCtx.currentTime);
         if (panner) panner.pan.setValueAtTime(0, audioCtx.currentTime);
-        channelIndicator.textContent = `[ FREQUENCY SWEEP: ${f}Hz ]`;
-
+        channelIndicator.textContent = `FREQUENCY SWEEP: ${f}Hz`;
         sweepInterval = setInterval(() => {
           if (!isPlaying) return;
           f = Math.round(f * 1.08);
           if (f > 15000) f = 40;
           if (osc) osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-          channelIndicator.textContent = `[ FREQUENCY SWEEP: ${f}Hz ]`;
+          channelIndicator.textContent = `FREQUENCY SWEEP: ${f}Hz`;
         }, 120);
-        freqStatus.textContent = 'Gliding from 40Hz deep bass to 15kHz high treble to detect membrane rattle.';
-      } else if (currentTest === 'harmonic') {
+        freqStatus.textContent = 'Gliding 40Hz to 15kHz to spot rattle or buzzing.';
+      } else {
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(528, audioCtx.currentTime);
         if (panner) panner.pan.setValueAtTime(0, audioCtx.currentTime);
-        channelIndicator.textContent = '[ HARMONIC 528Hz CLARITY CHORD ]';
-        freqStatus.textContent = '528Hz Solfeggio clarity frequency — check if speech sounds crisp and untangled.';
+        channelIndicator.textContent = 'HARMONIC 528Hz CLARITY TONE';
+        freqStatus.textContent = 'Check whether midrange sound feels crisp and even.';
       }
 
       osc.start();
@@ -183,11 +175,8 @@
 
     if (playBtn) {
       playBtn.addEventListener('click', () => {
-        if (isPlaying) {
-          stopSound();
-        } else {
-          startTest();
-        }
+        if (isPlaying) stopSound();
+        else startTest();
       });
     }
 
@@ -195,50 +184,46 @@
       btn.addEventListener('click', () => {
         testBtns.forEach(b => {
           b.classList.remove('active');
-          b.style.background = 'rgba(255, 255, 255, 0.04)';
-          b.style.borderColor = 'var(--border-subtle)';
-          b.style.color = 'var(--text-muted)';
+          b.setAttribute('aria-selected', 'false');
         });
         btn.classList.add('active');
-        btn.style.background = 'rgba(6, 182, 212, 0.15)';
-        btn.style.borderColor = 'var(--cyan-neon)';
-        btn.style.color = '#ffffff';
-
+        btn.setAttribute('aria-selected', 'true');
         currentTest = btn.dataset.test;
-        if (isPlaying) {
-          startTest();
-        } else {
-          channelIndicator.textContent = `[ READY: ${btn.querySelector('span').textContent} ]`;
-        }
+        if (isPlaying) startTest();
+        else channelIndicator.textContent = `READY: ${btn.querySelector('span').textContent.toUpperCase()}`;
       });
     });
 
-    // Star rating
+    function paintStars(rating) {
+      stars.forEach((s, idx) => {
+        const active = idx < rating;
+        s.style.color = active ? '#f59e0b' : 'var(--text-dim)';
+        s.style.borderColor = active ? 'rgba(245, 158, 11, 0.5)' : 'var(--border-subtle)';
+      });
+    }
+
     stars.forEach((star, idx) => {
       star.addEventListener('click', () => {
         const rating = idx + 1;
-        stars.forEach((s, sIdx) => {
-          s.style.color = sIdx < rating ? '#fbbf24' : 'var(--text-dim)';
-        });
+        paintStars(rating);
         if (rating >= 4) {
-          ratingFeedback.textContent = `🎉 Score ${rating}/5: Speaker audio restored to crystal clarity!`;
-          ratingFeedback.style.color = '#34d399';
+          ratingFeedback.textContent = `Score ${rating}/5: Speaker audio sounds clear.`;
+          ratingFeedback.style.color = 'var(--emerald-accent)';
         } else {
-          ratingFeedback.textContent = `⚠️ Score ${rating}/5: Moisture may still linger. Run 165Hz Ejector 2 more times!`;
-          ratingFeedback.style.color = '#f59e0b';
+          ratingFeedback.textContent = `Score ${rating}/5: Try 2 more 165Hz cycles with speaker facing down.`;
+          ratingFeedback.style.color = 'var(--amber-accent)';
         }
-        localStorage.setItem('rwfp_clarity_score', rating);
+        try { localStorage.setItem('rwfp_clarity_score', String(rating)); } catch (e) {}
       });
     });
 
-    // Restore rating
-    const savedScore = localStorage.getItem('rwfp_clarity_score');
-    if (savedScore) {
-      const r = parseInt(savedScore);
-      stars.forEach((s, sIdx) => {
-        s.style.color = sIdx < r ? '#fbbf24' : 'var(--text-dim)';
-      });
-      ratingFeedback.textContent = `Last logged score: ${r}/5`;
-    }
+    try {
+      const savedScore = localStorage.getItem('rwfp_clarity_score');
+      if (savedScore) {
+        const r = parseInt(savedScore, 10);
+        paintStars(r);
+        ratingFeedback.textContent = `Last logged score: ${r}/5`;
+      }
+    } catch (e) {}
   })();
 </script>
