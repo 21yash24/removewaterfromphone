@@ -1,7 +1,8 @@
 # Canonical 301 Permanent Redirects for Cloudflare Pages
 # Ensure Googlebot permanently resolves slash-less hits to canonical trailing slash URLs
 /sitemap.XML /sitemap.xml 301
-/sitemap_index.xml /sitemap-index.xml 301
+/sitemap_index.xml /sitemap.xml 301
+/sitemap-index.xml /sitemap.xml 301
 
 /about /about/ 301
 /ar /ar/ 301
